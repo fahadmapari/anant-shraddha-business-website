@@ -1,0 +1,438 @@
+---
+/* The enquiry form. One script below drives every instance on the page. */
+import { legal, project, site } from '../data/site';
+import Icon from './Icon.astro';
+import Ph from './Ph.astro';
+
+interface Props {
+  /** Unique per form on a page; used to build field ids. */
+  id: string;
+  heading?: string;
+  message?: boolean;
+  /** The card pinned in a first viewport: name, mobile, consent and the button. */
+  compact?: boolean;
+}
+
+const { id, heading = 'Register your interest', message = false, compact = false } = Astro.props;
+const connected = site.form.accessKey.trim().length > 0;
+---
+
+<div class:list={['enquiry on-white', { 'enquiry--compact': compact }]} id={id}>
+  <form
+    class="enquiry__form"
+    action={site.form.endpoint}
+    method="POST"
+    data-enquiry
+    data-endpoint={site.form.endpoint}
+    data-key={site.form.accessKey}
+  >
+    <h2 class="enquiry__title">{heading}</h2>
+    <p class="enquiry__sub">{project.name}, {project.locality}</p>
+
+    <input type="hidden" name="access_key" value={site.form.accessKey} />
+    <input type="hidden" name="subject" value={`New enquiry: ${project.name}, ${project.locality}`} />
+    <input type="hidden" name="from_name" value={`${site.name} website`} />
+    <input type="hidden" name="project" value={`${project.name}, ${project.locality}`} />
+    <input type="hidden" name="page" value={Astro.url.pathname} />
+    <div class="enquiry__trap" aria-hidden="true">
+      <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+    </div>
+
+    <div class="field">
+      <label for={`${id}-name`}>Full name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required aria-describedby={`${id}-name-error`} />
+      <p class="field__error" id={`${id}-name-error`} hidden></p>
+    </div>
+
+    <div class="field">
+      <label for={`${id}-phone`}>Mobile number</label>
+      <input
+        id={`${id}-phone`}
+        name="phone"
+        type="tel"
+        inputmode="tel"
+        autocomplete="tel"
+        placeholder="10-digit mobile number"
+        required
+        aria-describedby={`${id}-phone-error`}
+      />
+      <p class="field__error" id={`${id}-phone-error`} hidden></p>
+    </div>
+
+    {
+      !compact && (
+        <div class="field">
+          <label for={`${id}-email`}>
+            Email <span class="field__optional">optional</span>
+          </label>
+          <input id={`${id}-email`} name="email" type="email" autocomplete="email" aria-describedby={`${id}-email-error`} />
+          <p class="field__error" id={`${id}-email-error`} hidden />
+        </div>
+      )
+    }
+
+    {
+      message && (
+        <div class="field">
+          <label for={`${id}-message`}>
+            Message <span class="field__optional">optional</span>
+          </label>
+          <textarea id={`${id}-message`} name="message" rows="3" />
+        </div>
+      )
+    }
+
+    <div class="field field--check">
+      <input id={`${id}-consent`} name="consent" type="checkbox" value="yes" required aria-describedby={`${id}-consent-error`} />
+      <label for={`${id}-consent`}>{legal.consent}</label>
+      <p class="field__error" id={`${id}-consent-error`} hidden></p>
+    </div>
+
+    <button class="btn btn--primary btn--block" type="submit" data-submit>
+      <span data-submit-label>Request a call back</span>
+      <Icon name="arrow" size={18} />
+    </button>
+
+    <p class="enquiry__status" data-status role="status" aria-live="polite"></p>
+
+    {
+      !connected && site.showPlaceholderMarks && (
+        <p class="enquiry__setup">Form not connected yet. Add the access key in src/data/site.ts.</p>
+      )
+    }
+  </form>
+
+  <div class="enquiry__done" data-done hidden tabindex="-1">
+    <span class="enquiry__tick"><Icon name="check" size={26} /></span>
+    <h2 class="enquiry__title" data-done-title>Thank you.</h2>
+    <p>We have your number and will call you about {project.name}.</p>
+    <p class="enquiry__call">
+      Prefer to talk now? <a href={`tel:+${site.contact.phoneDigits}`}><Ph v={site.contact.phoneDisplay} /></a>
+    </p>
+  </div>
+</div>
+
+<script>
+  const PHONE_HELP = 'Enter a 10-digit Indian mobile number.';
+
+  function cleanPhone(raw: string): string | null {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) digits = digits.slice(2);
+    if (digits.length === 11 && digits.startsWith('0')) digits = digits.slice(1);
+    return /^[6-9]\d{9}$/.test(digits) ? digits : null;
+  }
+
+  function setError(input: HTMLInputElement, text: string) {
+    const error = document.getElementById(`${input.id}-error`);
+    if (!error) return;
+    error.textContent = text;
+    error.hidden = text === '';
+    if (text) input.setAttribute('aria-invalid', 'true');
+    else input.removeAttribute('aria-invalid');
+  }
+
+  document.querySelectorAll<HTMLFormElement>('form[data-enquiry]').forEach((form) => {
+    form.noValidate = true;
+    const root = form.closest('.enquiry')!;
+    const done = root.querySelector<HTMLElement>('[data-done]')!;
+    const doneTitle = root.querySelector<HTMLElement>('[data-done-title]')!;
+    const status = form.querySelector<HTMLElement>('[data-status]')!;
+    const button = form.querySelector<HTMLButtonElement>('[data-submit]')!;
+    const label = form.querySelector<HTMLElement>('[data-submit-label]')!;
+    const name = form.elements.namedItem('name') as HTMLInputElement;
+    const phone = form.elements.namedItem('phone') as HTMLInputElement;
+    const email = form.elements.namedItem('email') as HTMLInputElement | null;
+    const consent = form.elements.namedItem('consent') as HTMLInputElement;
+    const fields = [name, phone, email, consent].filter((input): input is HTMLInputElement => input !== null);
+
+    function validate(): HTMLInputElement | null {
+      let first: HTMLInputElement | null = null;
+      const fail = (input: HTMLInputElement, text: string) => {
+        setError(input, text);
+        first ??= input;
+      };
+      fields.forEach((input) => setError(input, ''));
+
+      if (name.value.trim().length < 2) fail(name, 'Enter your name.');
+      if (!cleanPhone(phone.value)) fail(phone, PHONE_HELP);
+      if (email && email.value.trim() && !/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(email.value.trim())) {
+        fail(email, 'Check the email address, or leave it empty.');
+      }
+      if (!consent.checked) fail(consent, 'Tick the box so we are allowed to call you.');
+      return first;
+    }
+
+    fields.forEach((input) => {
+      input.addEventListener('input', () => {
+        if (input.hasAttribute('aria-invalid')) setError(input, '');
+      });
+    });
+
+    function showDone() {
+      const first = name.value.trim().split(/\s+/)[0];
+      doneTitle.textContent = first ? `Thank you, ${first}.` : 'Thank you.';
+      form.hidden = true;
+      done.hidden = false;
+      done.focus();
+    }
+
+    function showFailure(text: string) {
+      status.textContent = text;
+      status.dataset.state = 'error';
+    }
+
+    form.addEventListener('submit', async (event) => {
+      event.preventDefault();
+      status.textContent = '';
+      delete status.dataset.state;
+
+      const invalid = validate();
+      if (invalid) {
+        invalid.focus();
+        return;
+      }
+
+      const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
+      if (data.botcheck) return;
+      delete data.botcheck;
+      data.phone = `+91 ${cleanPhone(phone.value)}`;
+
+      if (!form.dataset.key) {
+        if (import.meta.env.DEV) {
+          console.info('Enquiry form is not connected. This is what would be sent:', data);
+          showDone();
+        } else {
+          showFailure('We could not send this just now. Please call us instead.');
+        }
+        return;
+      }
+
+      button.disabled = true;
+      label.textContent = 'Sending';
+      try {
+        const response = await fetch(form.dataset.endpoint!, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify(data),
+        });
+        if (!response.ok) throw new Error(String(response.status));
+        showDone();
+      } catch {
+        showFailure('That did not go through. Check your connection and try again, or call us.');
+      } finally {
+        button.disabled = false;
+        label.textContent = 'Request a call back';
+      }
+    });
+  });
+</script>
+
+<style>
+  .enquiry {
+    padding: clamp(1.5rem, 3vw, 2.25rem);
+    border-top: 3px solid var(--amber-500);
+    box-shadow: var(--shadow-card);
+    scroll-margin-top: calc(var(--header-h) + 1.5rem);
+  }
+
+  .enquiry__title {
+    font-size: 1.75rem;
+    color: var(--navy-800);
+  }
+
+  .enquiry__sub {
+    margin-top: 0.35rem;
+    margin-bottom: 1.25rem;
+    color: var(--ink-soft);
+    font-size: 0.9375rem;
+  }
+
+  .enquiry__trap {
+    position: absolute;
+    left: -100vw;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
+
+  .field {
+    margin-bottom: 1rem;
+  }
+
+  .field label {
+    display: block;
+    margin-bottom: 0.35rem;
+    font-size: 0.875rem;
+    font-weight: 600;
+    color: var(--ink);
+  }
+
+  .field__optional {
+    font-weight: 400;
+    color: var(--ink-soft);
+  }
+
+  .field input[type='text'],
+  .field input[type='tel'],
+  .field input[type='email'],
+  .field textarea {
+    width: 100%;
+    min-height: 3rem;
+    padding: 0.7rem 0.9rem;
+    border: 1px solid var(--steel-200);
+    border-radius: 2px;
+    background: var(--white);
+    color: var(--ink);
+    font: inherit;
+    transition:
+      border-color 0.2s var(--ease-out),
+      box-shadow 0.2s var(--ease-out);
+  }
+
+  .field textarea {
+    resize: vertical;
+  }
+
+  .field input::placeholder {
+    color: #5b7482;
+  }
+
+  .field input:hover,
+  .field textarea:hover {
+    border-color: var(--steel-500);
+  }
+
+  .field input:focus-visible,
+  .field textarea:focus-visible {
+    outline: none;
+    border-color: var(--navy-800);
+    box-shadow: 0 0 0 3px rgba(248, 168, 0, 0.45);
+  }
+
+  .field input[aria-invalid='true'] {
+    border-color: var(--danger);
+  }
+
+  .field__error {
+    margin-top: 0.35rem;
+    color: var(--danger);
+    font-size: 0.875rem;
+    line-height: 1.4;
+  }
+
+  .field--check {
+    display: grid;
+    grid-template-columns: auto 1fr;
+    column-gap: 0.7rem;
+    align-items: start;
+    margin-bottom: 1.4rem;
+  }
+
+  .field--check input {
+    width: 1.15rem;
+    height: 1.15rem;
+    margin: 0.2rem 0 0;
+    accent-color: var(--navy-800);
+  }
+
+  .field--check label {
+    margin: 0;
+    font-size: 0.8125rem;
+    font-weight: 400;
+    line-height: 1.5;
+    color: var(--ink-soft);
+  }
+
+  .field--check .field__error {
+    grid-column: 2;
+  }
+
+  .enquiry__status:empty {
+    display: none;
+  }
+
+  .enquiry__status {
+    margin-top: 0.9rem;
+    font-size: 0.9375rem;
+    color: var(--danger);
+  }
+
+  .enquiry__setup {
+    margin-top: 0.9rem;
+    padding: 0.5rem 0.7rem;
+    border: 1px dashed var(--amber-600);
+    font-size: 0.8125rem;
+    line-height: 1.45;
+    color: var(--ink-soft);
+  }
+
+  .enquiry__done {
+    padding-block: 1.5rem;
+    outline: none;
+  }
+
+  .enquiry__done p {
+    margin-top: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .enquiry__tick {
+    display: inline-grid;
+    place-items: center;
+    width: 3.25rem;
+    height: 3.25rem;
+    margin-bottom: 1.25rem;
+    border-radius: 50%;
+    background: var(--navy-800);
+    color: var(--amber-500);
+  }
+
+  .enquiry__call a {
+    color: var(--navy-800);
+    font-weight: 600;
+    white-space: nowrap;
+  }
+
+  /* A laptop screen is often only 620 to 700 pixels tall once the browser's
+     own bars are counted. The pinned card tightens so its button stays in view. */
+  @media (min-width: 60rem) and (max-height: 46rem) {
+    .enquiry--compact {
+      padding: 1.5rem;
+    }
+
+    .enquiry--compact .enquiry__title {
+      font-size: 1.5rem;
+    }
+
+    .enquiry--compact .enquiry__sub {
+      margin-bottom: 0.9rem;
+    }
+
+    .enquiry--compact .field {
+      margin-bottom: 0.75rem;
+    }
+
+    .enquiry--compact .field label {
+      margin-bottom: 0.25rem;
+    }
+
+    .enquiry--compact .field input[type='text'],
+    .enquiry--compact .field input[type='tel'] {
+      min-height: 2.75rem;
+      padding-block: 0.55rem;
+    }
+
+    .enquiry--compact .field--check {
+      margin-bottom: 1rem;
+    }
+
+    .enquiry--compact :global(.btn) {
+      min-height: 3rem;
+    }
+
+    .enquiry--compact .enquiry__setup {
+      margin-top: 0.7rem;
+      padding: 0.4rem 0.6rem;
+    }
+  }
+</style>

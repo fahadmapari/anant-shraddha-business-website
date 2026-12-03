@@ -1,0 +1,163 @@
+---
+import { legal, project, reraRegistered, site } from '../data/site';
+import Ph from './Ph.astro';
+
+const year = new Date().getFullYear();
+---
+
+<footer class="footer on-deep">
+  <div class="wrap footer__grid">
+    <div class="footer__brand">
+      <img src="/brand/lockup-on-dark.png" width="541" height="195" alt="Aditya Group" loading="lazy" />
+      <p class="quiet">A new name in Mumbai real estate, built on experience across Thane, Kalyan and Mumbai.</p>
+    </div>
+
+    <nav class="footer__col" aria-label="Footer">
+      <h2 class="label">Explore</h2>
+      <ul>
+        {
+          site.nav.map((item) => (
+            <li>
+              <a href={item.href}>{item.label}</a>
+            </li>
+          ))
+        }
+        <li><a href="/disclaimer/">Disclaimer</a></li>
+      </ul>
+    </nav>
+
+    <div class="footer__col">
+      <h2 class="label">Talk to us</h2>
+      <ul>
+        <li>
+          <a href={`tel:+${site.contact.phoneDigits}`}><Ph v={site.contact.phoneDisplay} /></a>
+        </li>
+        <li>
+          <a
+            href={`https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIComponent(site.contact.whatsappMessage)}`}
+            rel="noopener"
+            target="_blank"><Ph v={site.contact.whatsappDigits}>WhatsApp</Ph></a
+          >
+        </li>
+        <li>
+          <a href={`mailto:${site.contact.email}`}><Ph v={site.contact.email} /></a>
+        </li>
+      </ul>
+    </div>
+
+    <div class="footer__col">
+      <h2 class="label">Office</h2>
+      <address>
+        {
+          site.contact.officeAddress.map((line) => (
+            <span>
+              <Ph v={line} />
+            </span>
+          ))
+        }
+        <span><Ph v={site.contact.hours} /></span>
+      </address>
+    </div>
+  </div>
+
+  <div class="wrap footer__legal">
+    {
+      reraRegistered ? (
+        <p>
+          {project.name} is registered with MahaRERA under registration number {project.rera.number}. Details are available at{' '}
+          <a href={project.rera.website} rel="noopener" target="_blank">
+            maharera.maharashtra.gov.in
+          </a>
+          . {legal.imagery}
+        </p>
+      ) : (
+        <p>
+          {legal.preRegistration} {legal.imagery}
+        </p>
+      )
+    }
+    <p class="footer__copy">&copy; {year} Aditya Group. All rights reserved.</p>
+  </div>
+</footer>
+
+<style>
+  .footer {
+    padding-top: clamp(3.5rem, 7vw, 5.5rem);
+    padding-bottom: 2.5rem;
+    border-top: 1px solid rgba(157, 183, 196, 0.18);
+    font-size: 0.9375rem;
+  }
+
+  .footer__grid {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .footer__brand img {
+    width: auto;
+    height: 3.5rem;
+    margin-bottom: 1.25rem;
+  }
+
+  .footer__brand p {
+    max-width: 22rem;
+  }
+
+  .footer__col h2 {
+    margin-bottom: 1rem;
+    font-family: var(--font-body);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    color: var(--amber-500);
+  }
+
+  .footer__col ul {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    display: grid;
+    gap: 0.6rem;
+  }
+
+  .footer__col a {
+    text-decoration: none;
+  }
+
+  .footer__col a:hover {
+    color: var(--amber-500);
+  }
+
+  address {
+    display: grid;
+    gap: 0.35rem;
+    font-style: normal;
+  }
+
+  .footer__legal {
+    margin-top: clamp(2.5rem, 6vw, 4rem);
+    padding-top: 1.75rem;
+    border-top: 1px solid rgba(157, 183, 196, 0.18);
+    color: var(--steel-300);
+    font-size: 0.8125rem;
+    line-height: 1.6;
+  }
+
+  .footer__legal p {
+    max-width: 62rem;
+  }
+
+  .footer__legal a {
+    color: var(--steel-100);
+  }
+
+  .footer__copy {
+    margin-top: 1rem;
+  }
+
+  @media (min-width: 48rem) {
+    .footer__grid {
+      grid-template-columns: 1.6fr 1fr 1fr 1.2fr;
+      gap: 3rem;
+    }
+  }
+</style>

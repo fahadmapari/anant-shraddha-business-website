@@ -1,0 +1,602 @@
+---
+import ArtCities from '../components/art/ArtCities.astro';
+import ArtDusk from '../components/art/ArtDusk.astro';
+import EnquiryForm from '../components/EnquiryForm.astro';
+import Icon from '../components/Icon.astro';
+import Media from '../components/Media.astro';
+import Ph from '../components/Ph.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import { about, pastProjects, project, site, trackRecord } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
+const featured = [pastProjects[0], pastProjects[2], pastProjects[4]];
+---
+
+<Base title="Aditya Group | Anant Shradda, Bhandup. Coming soon.">
+  <section class="hero" aria-labelledby="hero-title">
+    <Media name="hero-dusk" alt="" eager decorative class="hero__media" sizes="100vw">
+      <ArtDusk />
+    </Media>
+    <div class="hero__scrim"></div>
+
+    <div class="wrap hero__grid">
+      <div class="hero__copy">
+        <div class="hero__title">
+          <h1 id="hero-title">{project.name}</h1>
+          <span class="rule rule--center hero__rule"></span>
+          <p class="hero__sub">{project.status} to {project.locality}, {project.city}</p>
+          <p class="hero__by">The first project from Aditya Group.</p>
+          <div class="hero__actions">
+            <a class="btn btn--ghost" href={`tel:+${site.contact.phoneDigits}`}>
+              <Icon name="phone" size={18} />
+              <span>Call <Ph v={site.contact.phoneDisplay} /></span>
+            </a>
+            <a class="btn btn--ghost" href={whatsapp} rel="noopener" target="_blank">
+              <Icon name="chat" size={18} />
+              <Ph v={site.contact.whatsappDigits}>WhatsApp</Ph>
+            </a>
+          </div>
+        </div>
+
+        <dl class="record">
+          {
+            trackRecord.map((item) => (
+              <div>
+                <dt>{item.label}</dt>
+                <dd>
+                  <Ph v={item.value} />
+                </dd>
+              </div>
+            ))
+          }
+        </dl>
+      </div>
+
+      <div class="hero__form">
+        <EnquiryForm id="hero-enquire" compact />
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-light about" id="about" aria-labelledby="about-title">
+    <div class="wrap about__grid">
+      <div class="about__copy">
+        <h2 id="about-title" data-reveal="title">{about.heading}</h2>
+        <span class="rule" data-reveal="rule"></span>
+        <p class="lede" data-reveal>{about.paragraphs[0]}</p>
+        <p class="measure about__more" data-reveal style="--delay: 0.1s">{about.paragraphs[1]}</p>
+        <a class="more" href="/past-work/" data-reveal style="--delay: 0.2s">
+          See what our partners have built
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <figure class="about__figure" data-reveal style="--delay: 0.2s">
+        <Media
+          name="three-cities"
+          alt="Three city blocks, standing for Thane, Kalyan and Mumbai"
+          fit="contain"
+          class="about__art"
+          sizes="(min-width: 60rem) 46vw, 92vw"
+        >
+          <ArtCities />
+        </Media>
+        <figcaption class="about__cities">
+          <span>Thane</span>
+          <span>Kalyan</span>
+          <span>Mumbai</span>
+        </figcaption>
+      </figure>
+    </div>
+
+    <div class="wrap">
+      <ul class="commitments">
+        {
+          about.commitments.map((item, i) => (
+            <li data-reveal="row" style={`--delay: ${i * 0.14}s`}>
+              <h3>
+                <Ph v={item.title} />
+              </h3>
+              <p class="quiet">
+                <Ph v={item.text} />
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+
+  <section class="section on-dark feature" aria-labelledby="feature-title">
+    <div class="wrap feature__grid">
+      <div data-reveal="image">
+        <Media
+          name="anant-shradda-teaser"
+          alt="Bhandup in the evening light"
+          class="feature__image"
+          sizes="(min-width: 60rem) 40vw, 92vw"
+        >
+          <ArtDusk tone="gold" seed={29} />
+        </Media>
+      </div>
+      <div class="feature__copy">
+        <h2 id="feature-title" data-reveal="title">{project.name}</h2>
+        <p class="feature__where" data-reveal>
+          {project.locality}, {project.city}
+          <span class="feature__status">{project.status}</span>
+        </p>
+        <span class="rule" data-reveal="rule"></span>
+        <p class="lede" data-reveal>{project.teaser}</p>
+        <p class="quiet feature__note" data-reveal style="--delay: 0.1s">{project.teaserNote}</p>
+        <div class="feature__actions" data-reveal style="--delay: 0.2s">
+          <a class="btn btn--primary" href="#enquire">
+            Register your interest
+            <Icon name="arrow" size={18} />
+          </a>
+          <a class="feature__call" href={`tel:+${site.contact.phoneDigits}`}>
+            <Icon name="phone" size={18} />
+            <Ph v={site.contact.phoneDisplay} />
+          </a>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section on-white past" aria-labelledby="past-title">
+    <div class="wrap">
+      <div class="past__head">
+        <div>
+          <h2 id="past-title" data-reveal="title">Built before Aditya Group.</h2>
+          <span class="rule" data-reveal="rule"></span>
+          <p class="lede" data-reveal>
+            Homes our partners delivered through their earlier firms. This is the experience Aditya Group starts with.
+          </p>
+        </div>
+        <a class="more" href="/past-work/" data-reveal>
+          All past work
+          <Icon name="arrow" size={18} />
+        </a>
+      </div>
+      <div class="past__grid">
+        {featured.map((item, i) => <ProjectTile {...item} index={pastProjects.indexOf(item)} />)}
+      </div>
+    </div>
+  </section>
+</Base>
+
+<style>
+  /* ---------- Hero ---------- */
+  .hero {
+    position: relative;
+    isolation: isolate;
+    background: var(--navy-900);
+    color: var(--steel-100);
+  }
+
+  .hero :global(.hero__media),
+  .hero__scrim {
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: max(36rem, calc(100svh - var(--bar-h)));
+    z-index: -1;
+  }
+
+  .hero :global(.hero__media .media__tag) {
+    top: calc(var(--header-h) + 0.75rem);
+    right: 0.75rem;
+    bottom: auto;
+    left: auto;
+  }
+
+  .hero__scrim {
+    background:
+      linear-gradient(180deg, rgba(3, 26, 38, 0.8) 0%, rgba(3, 26, 38, 0.25) 30%, rgba(3, 26, 38, 0.3) 64%, rgba(3, 26, 38, 0.95) 100%);
+  }
+
+  .hero__grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-bottom: 3rem;
+  }
+
+  .hero__copy {
+    display: flex;
+    flex-direction: column;
+    min-height: max(36rem, calc(100svh - var(--bar-h)));
+    padding-top: var(--header-h);
+    text-align: center;
+  }
+
+  .hero__title {
+    margin-block: auto;
+    padding-block: 2rem;
+  }
+
+  .hero h1 {
+    font-size: clamp(2.75rem, 1rem + 6.2vw, 5.5rem);
+    color: var(--white);
+    letter-spacing: 0;
+  }
+
+  .hero__rule {
+    margin-block: 1.5rem;
+  }
+
+  .hero__sub {
+    font-family: var(--font-display);
+    font-size: clamp(1.25rem, 0.9rem + 1.4vw, 1.875rem);
+    line-height: 1.25;
+    color: var(--white);
+  }
+
+  .hero__by {
+    margin-top: 0.6rem;
+    color: var(--steel-100);
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 34rem) {
+    .hero__actions {
+      flex-direction: column;
+      align-items: center;
+    }
+
+    .hero__actions .btn {
+      width: min(100%, 19rem);
+    }
+  }
+
+  .record {
+    position: relative;
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 1rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    padding-bottom: 1.5rem;
+  }
+
+  /* The amber hairline the figures stand on. */
+  .record::before {
+    content: '';
+    position: absolute;
+    inset: 0 0 auto 0;
+    height: 1px;
+    background: var(--amber-500);
+    transform-origin: left center;
+  }
+
+  .record div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .record dd {
+    order: -1;
+    margin: 0;
+    font-family: var(--font-figures);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.75rem);
+    line-height: 1.1;
+    color: var(--amber-500);
+  }
+
+  .record dt {
+    font-size: 0.8125rem;
+    line-height: 1.35;
+    letter-spacing: 0.04em;
+    color: var(--steel-100);
+  }
+
+  @media (min-width: 60rem) {
+    .hero :global(.hero__media),
+    .hero__scrim {
+      height: 100%;
+    }
+
+    .hero__scrim {
+      background:
+        linear-gradient(90deg, rgba(3, 26, 38, 0.35) 0%, rgba(3, 26, 38, 0) 55%, rgba(3, 26, 38, 0.4) 100%),
+        linear-gradient(180deg, rgba(3, 26, 38, 0.82) 0%, rgba(3, 26, 38, 0.22) 30%, rgba(3, 26, 38, 0.18) 72%, rgba(3, 26, 38, 0.9) 100%);
+    }
+
+    .hero__grid {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: center;
+      min-height: max(36rem, 100svh);
+      padding-bottom: 0;
+    }
+
+    .hero__copy {
+      align-self: stretch;
+      min-height: 0;
+    }
+
+    .hero__form {
+      padding-top: calc(var(--header-h) + 0.5rem);
+      padding-bottom: 1.5rem;
+    }
+
+    .record {
+      grid-template-columns: repeat(4, 1fr);
+      padding-bottom: 2.25rem;
+    }
+  }
+
+  /* Short laptop screens: keep the name, the figures and the card's button
+     inside the first screen. */
+  @media (min-width: 60rem) and (max-height: 46rem) {
+    /* The title block drops onto the horizon glow at this height, so the
+       middle of the scrim deepens to keep the words and buttons readable. */
+    .hero__scrim {
+      background:
+        linear-gradient(90deg, rgba(3, 26, 38, 0.35) 0%, rgba(3, 26, 38, 0) 55%, rgba(3, 26, 38, 0.4) 100%),
+        linear-gradient(180deg, rgba(3, 26, 38, 0.84) 0%, rgba(3, 26, 38, 0.46) 30%, rgba(3, 26, 38, 0.56) 74%, rgba(3, 26, 38, 0.92) 100%);
+    }
+
+    .hero h1 {
+      font-size: clamp(2.75rem, 1rem + 4.6vw, 4.5rem);
+    }
+
+    .hero__title {
+      padding-block: 1rem;
+    }
+
+    .hero__rule {
+      margin-block: 1.1rem;
+    }
+
+    .hero__actions {
+      margin-top: 1.5rem;
+    }
+
+    .hero__form {
+      padding-top: calc(var(--header-h) + 0.25rem);
+      padding-bottom: 1rem;
+    }
+
+    .record {
+      padding-top: 1rem;
+      padding-bottom: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .hero :global(.hero__media > *:first-child) {
+      animation: settle 2.8s var(--ease-out) both;
+    }
+
+    .hero h1 {
+      animation: rise 1.1s var(--ease-out) 0.15s both;
+    }
+
+    .hero__rule {
+      animation: draw 1.1s var(--ease-out) 0.55s both;
+    }
+
+    .hero__sub,
+    .hero__by,
+    .hero__actions {
+      animation: rise 1s var(--ease-out) 0.7s both;
+    }
+
+    .hero__actions {
+      animation-delay: 0.85s;
+    }
+
+    /* The figures and the enquiry card are there from the first frame: the
+       card is what the page is for. Only the hairline under the figures is drawn. */
+    .record::before {
+      animation: draw 1.6s var(--ease-out) 0.3s both;
+    }
+  }
+
+  @keyframes settle {
+    from {
+      transform: scale(1.07);
+    }
+  }
+
+  @keyframes rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+  }
+
+  @keyframes draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+
+  /* ---------- About ---------- */
+  .about__grid {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .about__more {
+    margin-top: 1.1rem;
+    color: var(--ink-soft);
+  }
+
+  .about .more {
+    margin-top: 2rem;
+  }
+
+  .about__figure {
+    margin: 0;
+  }
+
+  .about :global(.about__art) {
+    aspect-ratio: 1200 / 370;
+  }
+
+  .about__cities {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    margin-top: 1rem;
+    padding-top: 0.9rem;
+    border-top: 1px solid var(--steel-200);
+    text-align: center;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--ink);
+  }
+
+  .about :global(.about__art .media__tag) {
+    top: 0;
+    bottom: auto;
+    left: 0;
+  }
+
+  .commitments {
+    display: grid;
+    gap: 2rem;
+    margin: clamp(3.5rem, 7vw, 6rem) 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .commitments li {
+    padding-top: 1.5rem;
+    --hair: var(--amber-600);
+  }
+
+  .commitments h3 {
+    font-size: 1.5rem;
+    margin-bottom: 0.6rem;
+  }
+
+  @media (min-width: 60rem) {
+    .about__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+
+    .commitments {
+      grid-template-columns: repeat(3, 1fr);
+      gap: clamp(2rem, 4vw, 4rem);
+    }
+  }
+
+  /* ---------- Project feature ---------- */
+  .feature__grid {
+    display: grid;
+    gap: 2.5rem;
+    align-items: center;
+  }
+
+  .feature :global(.feature__image) {
+    aspect-ratio: 4 / 5;
+    max-height: 40rem;
+    width: 100%;
+  }
+
+  .feature h2 {
+    font-size: clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem);
+  }
+
+  .feature__where {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  .feature__status {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--amber-500);
+    color: var(--amber-500);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .feature__note {
+    margin-top: 1rem;
+    max-width: 34rem;
+  }
+
+  .feature__actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 1.25rem 2rem;
+    margin-top: 2.25rem;
+  }
+
+  .feature__call {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.6rem;
+    min-height: 2.75rem;
+    color: var(--white);
+    font-family: var(--font-figures);
+    font-size: 1.25rem;
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .feature__call:hover {
+    color: var(--amber-500);
+  }
+
+  @media (min-width: 60rem) {
+    .feature__grid {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+      gap: clamp(3rem, 7vw, 6.5rem);
+    }
+  }
+
+  /* ---------- Past work ---------- */
+  .past__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .past__grid {
+    display: grid;
+    gap: 2.5rem 2rem;
+  }
+
+  @media (min-width: 40rem) {
+    .past__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .past__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

@@ -1,0 +1,263 @@
+---
+import Ph from '../components/Ph.astro';
+import ProjectTile from '../components/ProjectTile.astro';
+import { partners, pastProjects, trackRecord } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const cities = ['Thane', 'Kalyan', 'Mumbai'];
+---
+
+<Base
+  title="Past Work | Aditya Group"
+  description="Homes delivered across Thane, Kalyan and Mumbai by the partners of Aditya Group, through their earlier firms."
+>
+  <section class="page-head on-dark" aria-labelledby="past-title">
+    <div class="wrap">
+      <h1 id="past-title">Built before Aditya Group.</h1>
+      <span class="rule"></span>
+      <p class="lede">
+        Aditya Group is new. The homes on this page are not. Our partners delivered them through their earlier firms, across
+        Thane, Kalyan and Mumbai.
+      </p>
+
+      <dl class="record">
+        {
+          trackRecord.map((item) => (
+            <div>
+              <dt>{item.label}</dt>
+              <dd>
+                <Ph v={item.value} />
+              </dd>
+            </div>
+          ))
+        }
+      </dl>
+    </div>
+  </section>
+
+  <section class="section on-white" aria-labelledby="projects-title">
+    <div class="wrap">
+      <div class="projects__head">
+        <h2 id="projects-title" data-reveal="title">The work.</h2>
+        <div class="filter" role="group" aria-label="Filter projects by city" data-filter>
+          <button type="button" aria-pressed="true" data-city="all">All</button>
+          {
+            cities.map((city) => (
+              <button type="button" aria-pressed="false" data-city={city}>
+                {city}
+              </button>
+            ))
+          }
+        </div>
+      </div>
+      <p class="sr-only" role="status" aria-live="polite" data-filter-status></p>
+      <div class="projects__grid" data-filter-grid>
+        {pastProjects.map((item, i) => <ProjectTile {...item} index={i} />)}
+      </div>
+      <p class="projects__note quiet">
+        These projects were delivered by the partners of Aditya Group through their earlier firms. They are shown as a record
+        of the partners' experience and are not projects of Aditya Group.
+      </p>
+    </div>
+  </section>
+
+  <section class="section on-light" aria-labelledby="partners-title">
+    <div class="wrap partners">
+      <div>
+        <h2 id="partners-title" data-reveal="title">The partners.</h2>
+        <span class="rule" data-reveal="rule"></span>
+        <p class="lede" data-reveal>The people who answer for every Aditya Group home.</p>
+      </div>
+      <ul class="partners__list">
+        {
+          partners.map((person, i) => (
+            <li data-reveal="row" style={`--delay: ${i * 0.1}s`}>
+              <h3>
+                <Ph v={person.name} />
+              </h3>
+              <p class="partners__role">
+                <Ph v={person.role} />
+              </p>
+              <p class="quiet">
+                <Ph v={person.summary} />
+              </p>
+            </li>
+          ))
+        }
+      </ul>
+    </div>
+  </section>
+</Base>
+
+<script>
+  const group = document.querySelector<HTMLElement>('[data-filter]');
+  const grid = document.querySelector<HTMLElement>('[data-filter-grid]');
+  const status = document.querySelector<HTMLElement>('[data-filter-status]');
+
+  if (group && grid && status) {
+    const buttons = [...group.querySelectorAll<HTMLButtonElement>('button')];
+    const tiles = [...grid.querySelectorAll<HTMLElement>('[data-city]')];
+
+    group.addEventListener('click', (event) => {
+      const button = (event.target as HTMLElement).closest('button');
+      if (!button) return;
+      const city = button.dataset.city!;
+      let shown = 0;
+      buttons.forEach((b) => b.setAttribute('aria-pressed', String(b === button)));
+      tiles.forEach((tile) => {
+        const match = city === 'all' || tile.dataset.city === city;
+        tile.hidden = !match;
+        if (match) {
+          shown += 1;
+          tile.querySelectorAll('[data-reveal]').forEach((part) => part.classList.add('is-in'));
+        }
+      });
+      status.textContent =
+        city === 'all' ? `Showing all ${shown} projects.` : `Showing ${shown} ${shown === 1 ? 'project' : 'projects'} in ${city}.`;
+    });
+  }
+</script>
+
+<style>
+  .record {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.5rem 1rem;
+    margin: clamp(3rem, 6vw, 4.5rem) 0 0;
+    padding-top: 1.5rem;
+    border-top: 1px solid var(--amber-500);
+  }
+
+  .record div {
+    display: flex;
+    flex-direction: column;
+    gap: 0.2rem;
+  }
+
+  .record dd {
+    order: -1;
+    margin: 0;
+    font-family: var(--font-figures);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: clamp(1.9rem, 1.4rem + 1.7vw, 3rem);
+    line-height: 1.1;
+    color: var(--amber-500);
+  }
+
+  .record dt {
+    font-size: 0.875rem;
+    line-height: 1.35;
+    color: var(--steel-100);
+  }
+
+  .projects__head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-end;
+    justify-content: space-between;
+    gap: 1.5rem 3rem;
+    margin-bottom: clamp(2rem, 4vw, 3.25rem);
+  }
+
+  .filter {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.5rem;
+  }
+
+  .filter button {
+    min-height: 2.75rem;
+    padding: 0.5rem 1.15rem;
+    border: 1px solid var(--steel-200);
+    border-radius: 2px;
+    background: transparent;
+    color: var(--ink);
+    font: inherit;
+    font-size: 0.875rem;
+    font-weight: 600;
+    letter-spacing: 0.1em;
+    text-transform: uppercase;
+    cursor: pointer;
+    transition:
+      background-color 0.25s var(--ease-out),
+      border-color 0.25s var(--ease-out),
+      color 0.25s var(--ease-out);
+  }
+
+  .filter button:hover {
+    border-color: var(--navy-800);
+  }
+
+  .filter button[aria-pressed='true'] {
+    background: var(--navy-800);
+    border-color: var(--navy-800);
+    color: var(--white);
+  }
+
+  .projects__grid {
+    display: grid;
+    gap: 2.75rem 2rem;
+  }
+
+  .projects__note {
+    max-width: 46rem;
+    margin-top: clamp(2.5rem, 5vw, 4rem);
+    font-size: 0.875rem;
+  }
+
+  .partners {
+    display: grid;
+    gap: 2.5rem;
+  }
+
+  .partners__list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .partners__list li {
+    padding-block: 1.5rem;
+    --hair: var(--steel-200);
+  }
+
+  .partners__list {
+    border-bottom: 1px solid var(--steel-200);
+  }
+
+  .partners__list h3 {
+    font-size: 1.75rem;
+  }
+
+  .partners__role {
+    margin-top: 0.25rem;
+    margin-bottom: 0.6rem;
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber-800);
+  }
+
+  @media (min-width: 40rem) {
+    .projects__grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .record {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .projects__grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .partners {
+      grid-template-columns: minmax(0, 4fr) minmax(0, 7fr);
+      gap: clamp(3rem, 7vw, 7rem);
+    }
+  }
+</style>

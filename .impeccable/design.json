@@ -1,0 +1,561 @@
+{
+  "schemaVersion": 2,
+  "generatedAt": "2026-12-03T09:19:20Z",
+  "title": "Design System: Aditya Group",
+  "extensions": {
+    "colorMeta": {
+      "amber-500": {
+        "role": "primary",
+        "displayName": "Saffron Amber",
+        "tonalRamp": [
+          "#3d2800",
+          "#5f3f00",
+          "#8a5b00",
+          "#b87a00",
+          "#e09600",
+          "#f8a800",
+          "#ffc24a",
+          "#ffe2a3"
+        ]
+      },
+      "amber-600": {
+        "role": "primary",
+        "displayName": "Deep Amber",
+        "tonalRamp": [
+          "#3d2800",
+          "#5f3f00",
+          "#8a5b00",
+          "#b87a00",
+          "#e09600",
+          "#f8a800",
+          "#ffc24a",
+          "#ffe2a3"
+        ]
+      },
+      "amber-800": {
+        "role": "primary",
+        "displayName": "Amber Ink",
+        "tonalRamp": [
+          "#3d2800",
+          "#5f3f00",
+          "#8a5b00",
+          "#b87a00",
+          "#e09600",
+          "#f8a800",
+          "#ffc24a",
+          "#ffe2a3"
+        ]
+      },
+      "navy-950": {
+        "role": "neutral",
+        "displayName": "Night Navy",
+        "tonalRamp": [
+          "#031a26",
+          "#04283b",
+          "#062f45",
+          "#0b4160",
+          "#1c5670",
+          "#5d93a8",
+          "#9db7c4",
+          "#dce8ed"
+        ]
+      },
+      "navy-900": {
+        "role": "neutral",
+        "displayName": "Harbour Navy",
+        "tonalRamp": [
+          "#031a26",
+          "#04283b",
+          "#062f45",
+          "#0b4160",
+          "#1c5670",
+          "#5d93a8",
+          "#9db7c4",
+          "#dce8ed"
+        ]
+      },
+      "navy-800": {
+        "role": "neutral",
+        "displayName": "Logo Navy",
+        "tonalRamp": [
+          "#031a26",
+          "#04283b",
+          "#062f45",
+          "#0b4160",
+          "#1c5670",
+          "#5d93a8",
+          "#9db7c4",
+          "#dce8ed"
+        ]
+      },
+      "navy-700": {
+        "role": "neutral",
+        "displayName": "Navy 700",
+        "tonalRamp": [
+          "#031a26",
+          "#04283b",
+          "#062f45",
+          "#0b4160",
+          "#1c5670",
+          "#5d93a8",
+          "#9db7c4",
+          "#dce8ed"
+        ]
+      },
+      "steel-500": {
+        "role": "secondary",
+        "displayName": "Steel Blue",
+        "tonalRamp": [
+          "#0b4160",
+          "#1c5670",
+          "#307088",
+          "#5d93a8",
+          "#9db7c4",
+          "#c5d6de",
+          "#dce8ed",
+          "#f2f6f7"
+        ]
+      },
+      "steel-300": {
+        "role": "secondary",
+        "displayName": "Pale Steel 300",
+        "tonalRamp": [
+          "#0b4160",
+          "#1c5670",
+          "#307088",
+          "#5d93a8",
+          "#9db7c4",
+          "#c5d6de",
+          "#dce8ed",
+          "#f2f6f7"
+        ]
+      },
+      "steel-200": {
+        "role": "secondary",
+        "displayName": "Pale Steel 200",
+        "tonalRamp": [
+          "#0b4160",
+          "#1c5670",
+          "#307088",
+          "#5d93a8",
+          "#9db7c4",
+          "#c5d6de",
+          "#dce8ed",
+          "#f2f6f7"
+        ]
+      },
+      "steel-100": {
+        "role": "secondary",
+        "displayName": "Pale Steel 100",
+        "tonalRamp": [
+          "#0b4160",
+          "#1c5670",
+          "#307088",
+          "#5d93a8",
+          "#9db7c4",
+          "#c5d6de",
+          "#dce8ed",
+          "#f2f6f7"
+        ]
+      },
+      "mist": {
+        "role": "neutral",
+        "displayName": "Mist",
+        "tonalRamp": [
+          "#0b4160",
+          "#1c5670",
+          "#307088",
+          "#5d93a8",
+          "#9db7c4",
+          "#c5d6de",
+          "#dce8ed",
+          "#f2f6f7"
+        ]
+      },
+      "white": {
+        "role": "neutral",
+        "displayName": "White",
+        "tonalRamp": [
+          "#0a2533",
+          "#1f3d4b",
+          "#3e5a68",
+          "#5b7482",
+          "#8499a4",
+          "#adbcc4",
+          "#d3dce0",
+          "#f2f6f7"
+        ]
+      },
+      "ink": {
+        "role": "neutral",
+        "displayName": "Ink",
+        "tonalRamp": [
+          "#0a2533",
+          "#1f3d4b",
+          "#3e5a68",
+          "#5b7482",
+          "#8499a4",
+          "#adbcc4",
+          "#d3dce0",
+          "#f2f6f7"
+        ]
+      },
+      "ink-soft": {
+        "role": "neutral",
+        "displayName": "Soft Ink",
+        "tonalRamp": [
+          "#0a2533",
+          "#1f3d4b",
+          "#3e5a68",
+          "#5b7482",
+          "#8499a4",
+          "#adbcc4",
+          "#d3dce0",
+          "#f2f6f7"
+        ]
+      },
+      "danger": {
+        "role": "error",
+        "displayName": "Danger",
+        "tonalRamp": [
+          "#3b0b08",
+          "#5f130e",
+          "#8a1c16",
+          "#b3261e",
+          "#d2544b",
+          "#e88a82",
+          "#ffb4a9",
+          "#ffe4df"
+        ]
+      },
+      "danger-on-dark": {
+        "role": "error",
+        "displayName": "Danger on Dark",
+        "tonalRamp": [
+          "#3b0b08",
+          "#5f130e",
+          "#8a1c16",
+          "#b3261e",
+          "#d2544b",
+          "#e88a82",
+          "#ffb4a9",
+          "#ffe4df"
+        ]
+      }
+    },
+    "typographyMeta": {
+      "display": {
+        "displayName": "Display",
+        "purpose": "Page titles and the project name. Marcellus 400."
+      },
+      "headline": {
+        "displayName": "Headline",
+        "purpose": "Section headings (h2)."
+      },
+      "title": {
+        "displayName": "Title",
+        "purpose": "h3 and the locality line under a project name."
+      },
+      "lede": {
+        "displayName": "Lede",
+        "purpose": "First paragraph under a heading, max 38rem."
+      },
+      "body": {
+        "displayName": "Body",
+        "purpose": "Running text, max 38rem."
+      },
+      "small": {
+        "displayName": "Small",
+        "purpose": "Field labels, notes, legal text."
+      },
+      "label": {
+        "displayName": "Label",
+        "purpose": "Small tracked capitals inside components. Uppercase."
+      },
+      "button": {
+        "displayName": "Button",
+        "purpose": "Buttons, arrow links, navigation, filter chips. Uppercase."
+      },
+      "figures": {
+        "displayName": "Figures",
+        "purpose": "Phone numbers, counts, areas, times. Mukta 500, lining tabular; never Marcellus."
+      },
+      "display-hero": {
+        "displayName": "Hero display",
+        "purpose": "The project name in the home hero."
+      },
+      "display-feature": {
+        "displayName": "Feature display",
+        "purpose": "The project name heading a band lower on the page; also the short-laptop ceiling for first-viewport titles."
+      },
+      "item-title": {
+        "displayName": "Item title",
+        "purpose": "Headings inside components: enquiry card title, mobile menu links, partner names, disclaimer headings."
+      },
+      "contact-detail": {
+        "displayName": "Contact detail",
+        "purpose": "Email and address lines on the contact page. Single-component step."
+      },
+      "body-large": {
+        "displayName": "Large body",
+        "purpose": "Short factual lines: contact address and hours, fact values, amenity rows."
+      },
+      "note": {
+        "displayName": "Note",
+        "purpose": "Secondary lines: card reference and status, tile detail, footer base size."
+      },
+      "tag": {
+        "displayName": "Tag",
+        "purpose": "The outlined Coming soon status tag and dashed setup notes. Uppercase."
+      },
+      "placeholder-tag": {
+        "displayName": "Placeholder tag",
+        "purpose": "The Placeholder art tag on empty image slots; present only while placeholder marks are on."
+      },
+      "figures-large": {
+        "displayName": "Large figures",
+        "purpose": "The track-record strip on the past-work page head."
+      },
+      "figures-phone": {
+        "displayName": "Phone figures",
+        "purpose": "The phone number in the closing band."
+      }
+    },
+    "shadows": [
+      {
+        "name": "shadow-card",
+        "value": "0 1.5rem 3.5rem -1.25rem rgba(3, 26, 38, 0.55)",
+        "purpose": "The enquiry card and the map panel: objects floating over imagery or a contrasting band. Nothing else."
+      },
+      {
+        "name": "field-focus-ring",
+        "value": "0 0 0 3px rgba(248, 168, 0, 0.45)",
+        "purpose": "Text input focus, with a navy-800 border."
+      }
+    ],
+    "motion": [
+      {
+        "name": "ease-out",
+        "value": "cubic-bezier(0.16, 1, 0.3, 1)",
+        "purpose": "The only easing. State transitions (0.2s to 0.4s) and every arrival."
+      },
+      {
+        "name": "reveal-title",
+        "value": "clip-path inset(0 0 100% 0) + translateY(0.4em) to rest, 1.1s",
+        "purpose": "Headings rise out of a mask."
+      },
+      {
+        "name": "reveal-rule",
+        "value": "scaleX(0) to 1 from the left, 1.2s, delay 0.35s",
+        "purpose": "The amber hairline is drawn."
+      },
+      {
+        "name": "reveal-image",
+        "value": "clip-path uncovered from the top 1.3s; child scale(1.1) to 1 over 2s",
+        "purpose": "Pictures are uncovered while they settle."
+      },
+      {
+        "name": "reveal-row",
+        "value": "hairline scaleX 1.1s, then children opacity 0.9s after 0.3s",
+        "purpose": "List rows: the line is drawn, then the row appears."
+      },
+      {
+        "name": "reveal-fade",
+        "value": "opacity 0 to 1, 1s, no travel",
+        "purpose": "Running text."
+      },
+      {
+        "name": "hero-settle",
+        "value": "scale(1.07) to 1, 2.8s",
+        "purpose": "First-viewport image. The enquiry card and figures never animate."
+      },
+      {
+        "name": "gating",
+        "value": ".js + prefers-reduced-motion: no-preference",
+        "purpose": "Content is visible by default; motion is additive only."
+      }
+    ],
+    "breakpoints": [
+      {
+        "name": "stack-actions",
+        "value": "34rem"
+      },
+      {
+        "name": "two-col-tiles",
+        "value": "40rem"
+      },
+      {
+        "name": "action-bar-off",
+        "value": "48rem"
+      },
+      {
+        "name": "desktop",
+        "value": "60rem"
+      },
+      {
+        "name": "header-phone",
+        "value": "72rem"
+      },
+      {
+        "name": "short-laptop",
+        "value": "(min-width: 60rem) and (max-height: 46rem)"
+      }
+    ]
+  },
+  "components": [
+    {
+      "name": "Primary Button",
+      "kind": "button",
+      "refersTo": "button-primary",
+      "description": "The one filled action in any view: request a call back, register interest, enquire.",
+      "html": "<button class=\"ds-btn ds-btn-primary\">Request a call back<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></button>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.85rem 1.6rem; border: 1px solid transparent; border-radius: 2px; font-family: var(--font-body, 'Mukta', sans-serif); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.2; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { flex: none; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--amber-500, #f8a800); outline-offset: 3px; } .ds-btn-primary { background: var(--amber-500, #f8a800); color: var(--navy-950, #031a26); } .ds-btn-primary:hover { background: var(--amber-600, #e09600); } .ds-btn-primary:hover svg { transform: translateX(4px); }"
+    },
+    {
+      "name": "Ghost Button",
+      "kind": "button",
+      "refersTo": "button-ghost",
+      "description": "Call and WhatsApp actions on photographs. The navy wash keeps the label readable over any part of the picture.",
+      "html": "<div class=\"ds-ghost-stage\"><a class=\"ds-btn ds-btn-ghost\" href=\"#\"><svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 4h3.2l1.6 4-2 1.5a12 12 0 0 0 6.7 6.7l1.5-2 4 1.6V19a2 2 0 0 1-2 2A15 15 0 0 1 3 6a2 2 0 0 1 2-2z\"/></svg><span>Call us</span></a></div>",
+      "css": ".ds-btn { display: inline-flex; align-items: center; justify-content: center; gap: 0.65rem; min-height: 3.25rem; padding: 0.85rem 1.6rem; border: 1px solid transparent; border-radius: 2px; font-family: var(--font-body, 'Mukta', sans-serif); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; line-height: 1.2; text-transform: uppercase; text-decoration: none; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1), color 0.25s cubic-bezier(0.16, 1, 0.3, 1), border-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn svg { flex: none; transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-btn:focus-visible { outline: 2px solid var(--amber-500, #f8a800); outline-offset: 3px; } .ds-ghost-stage { padding: 1.5rem; background: linear-gradient(180deg, #1c5670, #d9b06a); } .ds-btn-ghost { border-color: rgba(255, 255, 255, 0.45); background: rgba(3, 26, 38, 0.72); color: var(--white, #fff); } .ds-btn-ghost:hover { border-color: var(--amber-500, #f8a800); color: var(--amber-500, #f8a800); }"
+    },
+    {
+      "name": "Arrow Link",
+      "kind": "custom",
+      "description": "Text alternative to a button: tracked uppercase on an amber underline rule.",
+      "html": "<a class=\"ds-more\" href=\"#\">All past work<svg width=\"18\" height=\"18\" viewBox=\"0 0 24 24\" fill=\"none\" stroke=\"currentColor\" stroke-width=\"1.5\" stroke-linecap=\"round\" stroke-linejoin=\"round\" aria-hidden=\"true\"><path d=\"M5 12h14M13 6l6 6-6 6\"/></svg></a>",
+      "css": ".ds-more { display: inline-flex; align-items: center; gap: 0.6rem; font-family: var(--font-body, 'Mukta', sans-serif); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; color: var(--ink, #0a2533); padding-block: 0.4rem; border-bottom: 1px solid var(--amber-600, #e09600); } .ds-more svg { transition: transform 0.35s cubic-bezier(0.16, 1, 0.3, 1); } .ds-more:hover svg { transform: translateX(4px); } .ds-more:focus-visible { outline: 2px solid var(--navy-800, #062f45); outline-offset: 3px; }"
+    },
+    {
+      "name": "Text Field",
+      "kind": "input",
+      "refersTo": "input",
+      "description": "Enquiry form field with label above; amber ring and navy border on focus.",
+      "html": "<div class=\"ds-field\"><label for=\"ds-phone\">Mobile number</label><input id=\"ds-phone\" type=\"tel\" placeholder=\"10-digit mobile number\"></div>",
+      "css": ".ds-field { max-width: 22rem; font-family: var(--font-body, 'Mukta', sans-serif); } .ds-field label { display: block; margin-bottom: 0.35rem; font-size: 0.875rem; font-weight: 600; color: var(--ink, #0a2533); } .ds-field input { width: 100%; min-height: 3rem; padding: 0.7rem 0.9rem; border: 1px solid var(--steel-200, #c5d6de); border-radius: 2px; background: var(--white, #fff); color: var(--ink, #0a2533); font: inherit; font-size: 1.0625rem; transition: border-color 0.2s cubic-bezier(0.16, 1, 0.3, 1), box-shadow 0.2s cubic-bezier(0.16, 1, 0.3, 1); } .ds-field input::placeholder { color: #5b7482; } .ds-field input:hover { border-color: var(--steel-500, #307088); } .ds-field input:focus-visible { outline: none; border-color: var(--navy-800, #062f45); box-shadow: 0 0 0 3px rgba(248, 168, 0, 0.45); }"
+    },
+    {
+      "name": "Enquiry Card",
+      "kind": "card",
+      "refersTo": "enquiry-card",
+      "description": "The signature object: white card with an amber top edge, pinned in a first viewport and repeated in the closing band. Never animates in.",
+      "html": "<div class=\"ds-enquiry\"><h2>Register your interest</h2><p>Anant Shradda, Bhandup</p><button class=\"ds-enquiry-btn\">Request a call back</button></div>",
+      "css": ".ds-enquiry { max-width: 24rem; padding: 2rem; background: var(--white, #fff); border-top: 3px solid var(--amber-500, #f8a800); box-shadow: 0 1.5rem 3.5rem -1.25rem rgba(3, 26, 38, 0.55); font-family: var(--font-body, 'Mukta', sans-serif); } .ds-enquiry h2 { margin: 0; font-family: var(--font-display, 'Marcellus', serif); font-weight: 400; font-size: 1.75rem; line-height: 1.08; letter-spacing: -0.01em; color: var(--navy-800, #062f45); } .ds-enquiry p { margin: 0.35rem 0 1.25rem; font-size: 0.9375rem; color: var(--ink-soft, #3e5a68); } .ds-enquiry-btn { width: 100%; min-height: 3.25rem; border: 0; border-radius: 2px; background: var(--amber-500, #f8a800); color: var(--navy-950, #031a26); font: inherit; font-size: 0.875rem; font-weight: 600; letter-spacing: 0.12em; text-transform: uppercase; cursor: pointer; transition: background-color 0.25s cubic-bezier(0.16, 1, 0.3, 1); } .ds-enquiry-btn:hover { background: var(--amber-600, #e09600); } .ds-enquiry-btn:focus-visible { outline: 2px solid var(--navy-800, #062f45); outline-offset: 3px; }"
+    },
+    {
+      "name": "Filter Chips",
+      "kind": "chip",
+      "refersTo": "filter-chip",
+      "description": "City filter on the past-work page. Selection is navy, not amber.",
+      "html": "<div class=\"ds-filter\"><button aria-pressed=\"true\">All</button><button aria-pressed=\"false\">Thane</button><button aria-pressed=\"false\">Kalyan</button></div>",
+      "css": ".ds-filter { display: flex; flex-wrap: wrap; gap: 0.5rem; } .ds-filter button { min-height: 2.75rem; padding: 0.5rem 1.15rem; border: 1px solid var(--steel-200, #c5d6de); border-radius: 2px; background: transparent; color: var(--ink, #0a2533); font-family: var(--font-body, 'Mukta', sans-serif); font-size: 0.875rem; font-weight: 600; letter-spacing: 0.1em; text-transform: uppercase; cursor: pointer; transition: background-color 0.25s, border-color 0.25s, color 0.25s; } .ds-filter button:hover { border-color: var(--navy-800, #062f45); } .ds-filter button[aria-pressed='true'] { background: var(--navy-800, #062f45); border-color: var(--navy-800, #062f45); color: var(--white, #fff); } .ds-filter button:focus-visible { outline: 2px solid var(--navy-800, #062f45); outline-offset: 3px; }"
+    },
+    {
+      "name": "Heading Block",
+      "kind": "custom",
+      "description": "Heading, amber hairline rule, lede. The fixed order under every section heading; shown with the Coming soon status tag.",
+      "html": "<div class=\"ds-head\"><h2>Anant Shradda</h2><p class=\"ds-head-where\">Bhandup, Mumbai <span class=\"ds-tag\">Coming soon</span></p><span class=\"ds-rule\"></span><p class=\"ds-lede\">The first project from Aditya Group.</p></div>",
+      "css": ".ds-head { padding: 2rem; background: var(--navy-800, #062f45); color: var(--steel-100, #dce8ed); font-family: var(--font-body, 'Mukta', sans-serif); } .ds-head h2 { margin: 0; font-family: var(--font-display, 'Marcellus', serif); font-weight: 400; font-size: clamp(2rem, 1.4rem + 2.6vw, 3.25rem); line-height: 1.08; letter-spacing: -0.01em; color: var(--white, #fff); } .ds-head-where { display: flex; flex-wrap: wrap; align-items: center; gap: 0.75rem 1.25rem; margin: 0.75rem 0 0; font-family: var(--font-display, 'Marcellus', serif); font-size: 1.5rem; line-height: 1.2; color: var(--white, #fff); } .ds-tag { padding: 0.35rem 0.8rem; border: 1px solid var(--amber-500, #f8a800); color: var(--amber-500, #f8a800); font-family: var(--font-body, 'Mukta', sans-serif); font-size: 0.75rem; font-weight: 600; letter-spacing: 0.14em; line-height: 1.2; text-transform: uppercase; } .ds-rule { display: block; width: 4.5rem; height: 1px; margin-block: 1.5rem; background: var(--amber-500, #f8a800); } .ds-lede { margin: 0; font-size: 1.25rem; line-height: 1.55; max-width: 38rem; }"
+    },
+    {
+      "name": "Track-record Strip",
+      "kind": "custom",
+      "description": "Figures in Mukta 500 lining tabular numerals standing on an amber hairline. Values shown are placeholders.",
+      "html": "<dl class=\"ds-record\"><div><dd>00+</dd><dt>years of combined experience</dt></div><div><dd>00</dd><dt>projects delivered</dt></div><div><dd>0.0 mn</dd><dt>sq ft built</dt></div></dl>",
+      "css": ".ds-record { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.25rem 1rem; margin: 0; padding: 1.25rem 1.5rem 1.5rem; background: var(--navy-950, #031a26); border-top: 1px solid var(--amber-500, #f8a800); font-family: var(--font-body, 'Mukta', sans-serif); } .ds-record div { display: flex; flex-direction: column; gap: 0.2rem; } .ds-record dd { order: -1; margin: 0; font-weight: 500; font-variant-numeric: lining-nums tabular-nums; font-size: clamp(1.9rem, 1.4rem + 1.5vw, 2.75rem); line-height: 1.1; color: var(--amber-500, #f8a800); } .ds-record dt { font-size: 0.8125rem; line-height: 1.35; letter-spacing: 0.04em; color: var(--steel-100, #dce8ed); }"
+    },
+    {
+      "name": "Header Navigation",
+      "kind": "nav",
+      "description": "Solid state of the fixed header: tracked uppercase links with an amber underline drawn from the left.",
+      "html": "<nav class=\"ds-nav\"><a href=\"#\" aria-current=\"page\">Anant Shradda</a><a href=\"#\">About</a><a href=\"#\">Past Work</a><a href=\"#\">Contact</a></nav>",
+      "css": ".ds-nav { display: flex; flex-wrap: wrap; gap: 2rem; padding: 1.25rem 1.5rem; background: var(--navy-900, #04283b); border-bottom: 1px solid rgba(157, 183, 196, 0.22); font-family: var(--font-body, 'Mukta', sans-serif); } .ds-nav a { position: relative; padding-block: 0.5rem; color: var(--white, #fff); font-size: 0.875rem; font-weight: 500; letter-spacing: 0.12em; text-transform: uppercase; text-decoration: none; white-space: nowrap; } .ds-nav a::after { content: ''; position: absolute; left: 0; right: 0; bottom: 0; height: 1px; background: var(--amber-500, #f8a800); transform: scaleX(0); transform-origin: left; transition: transform 0.4s cubic-bezier(0.16, 1, 0.3, 1); } .ds-nav a:hover::after, .ds-nav a[aria-current='page']::after { transform: scaleX(1); } .ds-nav a:focus-visible { outline: 2px solid var(--amber-500, #f8a800); outline-offset: 3px; }"
+    },
+    {
+      "name": "Placeholder Mark",
+      "kind": "custom",
+      "description": "Content still to be supplied: dotted amber underline on text, dashed-amber tag on placeholder artwork.",
+      "html": "<p class=\"ds-ph-line\">Call <span class=\"ds-ph\" title=\"Placeholder. Replace it in src/data/site.ts\">+91 00000 00000</span> <span class=\"ds-ph-tag\">Placeholder art &middot; hero-dusk</span></p>",
+      "css": ".ds-ph-line { margin: 0; font-family: var(--font-body, 'Mukta', sans-serif); font-size: 1.0625rem; color: var(--ink, #0a2533); display: flex; flex-wrap: wrap; align-items: center; gap: 1rem; } .ds-ph { text-decoration: underline dotted var(--amber-600, #e09600); text-decoration-thickness: 2px; text-underline-offset: 0.2em; cursor: help; } .ds-ph-tag { padding: 0.3rem 0.6rem; background: rgba(3, 26, 38, 0.82); color: #dce8ed; font-size: 0.6875rem; font-weight: 500; letter-spacing: 0.08em; line-height: 1.3; text-transform: uppercase; border: 1px dashed #f8a800; }"
+    }
+  ],
+  "narrative": {
+    "northStar": "The Foundation Stone at Dusk",
+    "overview": "This is the Mumbai developer site that buyers already know how to read, played straight and carried in the colours of the Aditya Group logo. A full-bleed dusk image sits under a navy scrim; the project name is cut into it in an inscription serif; a white enquiry card is already within reach. Where the category uses black and gold, this system uses deep teal-navy and saffron amber. Amber does gold's work and nothing else.\n\nThe system is quiet and formal. Dark navy bands alternate with cool white and mist bands. Headings are set in Marcellus at a single weight; reading text is Mukta. Corners are square, rules are hairlines, and almost nothing has a shadow. Motion is slow and happens once: an image settles, an amber rule is drawn, a heading rises out of a mask. Nothing bounces, loops or follows the pointer.\n\nThe system is also built to tell the truth while content is missing. Text the client has not supplied yet carries a dotted amber underline, and image slots show authored vector artwork with a \"Placeholder art\" tag. These marks are part of the system, not decoration, and the production build refuses to finish if the marks are switched off while placeholders remain.",
+    "keyCharacteristics": [
+      "Navy grounds, cool white sections between them, amber only as line, numeral and the one filled action.",
+      "Marcellus for words, Mukta for reading, and Mukta again for every number that carries meaning.",
+      "Square corners (0 on surfaces, 2px on controls), 1px hairlines, one shadow token.",
+      "The enquiry is always reachable: pinned card in a first viewport, closing band on every page, a fixed three-way bar on phones.",
+      "Five kinds of scroll arrival, each tied to a kind of content. Content is visible without scripting.",
+      "Missing content is marked, never invented."
+    ],
+    "rules": [
+      {
+        "name": "The Line, Numeral, One Fill Rule",
+        "body": "Amber is linework, figures, and the fill of the single primary action. It is never a section ground, never a card ground, never a gradient. In the build its linework also includes small tracked labels on navy (footer column headings, fact labels), the outlined \"Coming soon\" tag, and icon strokes on navy tiles; all of these are amber as a line on navy, not amber as a surface.",
+        "section": "colors"
+      },
+      {
+        "name": "The Two Ambers Rule",
+        "body": "`amber-500` belongs to dark grounds, `amber-600` to light ones. A rule under a heading is 1px `amber-500` on navy and 2px `amber-600` on mist or white. Amber text on a light ground uses `amber-800`.",
+        "section": "colors"
+      },
+      {
+        "name": "The Navy Scrim Rule",
+        "body": "Every scrim, wash and shadow is `navy-950` at an opacity (`rgba(3, 26, 38, a)`), never black.",
+        "section": "colors"
+      },
+      {
+        "name": "The Numbers Are Never Marcellus Rule",
+        "body": "Marcellus draws 1 like a capital I and 0 like a capital O, so a phone number set in it cannot be read. Phone numbers, counts, areas and times are set with `--font-figures` (Mukta 500, `font-variant-numeric: lining-nums tabular-nums`). A digit that falls inside a Marcellus heading is caught by \"Aditya Figures\", a unicode-range face (U+0030 to 0039, Mukta 400, `size-adjust: 109%`) that sits first in `--font-display`.",
+        "section": "typography"
+      },
+      {
+        "name": "The One Weight Rule",
+        "body": "Marcellus has one weight and is never faked bold or italic. Emphasis inside headings comes from size and colour, not weight.",
+        "section": "typography"
+      },
+      {
+        "name": "The Balanced Heading Rule",
+        "body": "Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`.",
+        "section": "typography"
+      },
+      {
+        "name": "The First Viewport Rule",
+        "body": "A first viewport holds the project name, the contact actions and the enquiry card's submit button together. The hero is at least `max(36rem, 100svh)` tall. At `(min-width: 60rem) and (max-height: 46rem)`, the short-laptop case, the title, rule spacing, card padding and field heights all tighten so the button stays in view.",
+        "section": "layout"
+      },
+      {
+        "name": "The Always In Reach Rule",
+        "body": "The header is fixed (4.75rem, 4rem on phones), transparent over imagery and solid `navy-900` after 24px of scroll. Below 48rem a fixed bar (3.75rem plus the safe-area inset) carries Call, WhatsApp and Enquire, and the body reserves its height. Every page except the pre-registration project page ends with the closing enquiry band.",
+        "section": "layout"
+      },
+      {
+        "name": "The One Shadow Rule",
+        "body": "Only an object that floats over a picture or a contrasting band gets `--shadow-card`. Tiles, list rows, buttons and sections have no shadow at rest or on hover.",
+        "section": "elevation"
+      }
+    ],
+    "dos": [
+      "Do keep amber to linework, numerals and the single filled action. Use `amber-500` on navy, `amber-600` on light grounds, `amber-800` for small amber text on light grounds.",
+      "Do set every phone number, count, area and time with `--font-figures` (Mukta 500, lining tabular figures).",
+      "Do put a navy scrim (`rgba(3, 26, 38, a)`) between any photograph and any text, and give ghost buttons their 72% navy wash.",
+      "Do follow the heading order: heading, amber rule (4.5rem), lede. One rule per heading block.",
+      "Do keep an enquiry route visible: the pinned card in a first viewport, the closing band, and the phone action bar below 48rem.",
+      "Do keep content visible without scripting and add arrivals only under `prefers-reduced-motion: no-preference`, using the arrival that matches the kind of content.",
+      "Do mark anything not yet supplied with `todo()` so it shows the dotted amber underline; use authored placeholder art with its tag for empty image slots.",
+      "Do switch project detail on `project.rera.number`: before registration, show only the name, the locality, \"Coming soon\" and the enquiry form."
+    ],
+    "donts": [
+      "Don't use amber as a section, card or band ground, or as a gradient.",
+      "Don't set digits in Marcellus, and don't fake a bold or italic Marcellus.",
+      "Don't use black for scrims, shadows or grounds; the darkest colour is `navy-950`.",
+      "Don't add shadows to tiles, rows, buttons or sections. `--shadow-card` is for an object floating over imagery or a contrasting band.",
+      "Don't round corners beyond 2px, and don't round surfaces at all.",
+      "Don't animate the enquiry card in, and don't make any arrival loop, bounce or travel far.",
+      "Don't show an unverified number, a price, a plan, a unit count or a possession date as if it were real. An unmarked placeholder is a defect.",
+      "Don't place more than one filled amber action in a single view."
+    ]
+  }
+}

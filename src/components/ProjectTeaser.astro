@@ -1,0 +1,167 @@
+---
+/* The project page before MahaRERA registration. It says three things and
+   nothing more: the name, the locality, and that it is coming soon. The only
+   thing a visitor can do here is ask to be told. Everything else about the
+   project, the map of Bhandup included, waits in ProjectFull.astro. */
+import ArtDusk from './art/ArtDusk.astro';
+import EnquiryForm from './EnquiryForm.astro';
+import Icon from './Icon.astro';
+import Media from './Media.astro';
+import Ph from './Ph.astro';
+import { project, site } from '../data/site';
+
+const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
+---
+
+<section class="teaser on-dark" aria-labelledby="teaser-title">
+  <Media name="hero-dusk" alt="" eager decorative tag={false} class="teaser__media" sizes="100vw">
+    <ArtDusk seed={17} />
+  </Media>
+  <div class="teaser__scrim"></div>
+
+  <div class="wrap teaser__grid">
+    <div class="teaser__copy">
+      <h1 id="teaser-title">{project.name}</h1>
+      <p class="teaser__where">
+        {project.locality}, {project.city}
+        <span class="teaser__status">{project.status}</span>
+      </p>
+      <span class="rule"></span>
+      <p class="lede">{project.teaser}</p>
+      <p class="teaser__note">{project.teaserNote}</p>
+      <div class="teaser__actions">
+        <a class="btn btn--ghost" href={`tel:+${site.contact.phoneDigits}`}>
+          <Icon name="phone" size={18} />
+          <span>Call <Ph v={site.contact.phoneDisplay} /></span>
+        </a>
+        <a class="btn btn--ghost" href={whatsapp} rel="noopener" target="_blank">
+          <Icon name="chat" size={18} />
+          <Ph v={site.contact.whatsappDigits}>WhatsApp</Ph>
+        </a>
+      </div>
+    </div>
+
+    <div class="teaser__form">
+      <EnquiryForm id="enquire" compact />
+    </div>
+  </div>
+</section>
+
+<style>
+  .teaser {
+    position: relative;
+    isolation: isolate;
+    background: var(--navy-900);
+  }
+
+  .teaser :global(.teaser__media),
+  .teaser__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .teaser__scrim {
+    background:
+      linear-gradient(90deg, rgba(3, 26, 38, 0.84) 0%, rgba(3, 26, 38, 0.4) 62%, rgba(3, 26, 38, 0.45) 100%),
+      linear-gradient(180deg, rgba(3, 26, 38, 0.8) 0%, rgba(3, 26, 38, 0.2) 35%, rgba(3, 26, 38, 0.88) 100%);
+  }
+
+  .teaser__grid {
+    display: grid;
+    gap: 2.5rem;
+    padding-top: calc(var(--header-h) + clamp(2.5rem, 7vw, 5rem));
+    padding-bottom: clamp(3rem, 7vw, 5rem);
+  }
+
+  .teaser h1 {
+    font-size: var(--step-4);
+    max-width: 12ch;
+  }
+
+  .teaser__where {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 0.75rem 1.25rem;
+    margin-top: 0.75rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.2;
+    color: var(--white);
+  }
+
+  .teaser__status {
+    padding: 0.35rem 0.8rem;
+    border: 1px solid var(--amber-500);
+    color: var(--amber-500);
+    font-family: var(--font-body);
+    font-size: 0.75rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    line-height: 1.2;
+    text-transform: uppercase;
+  }
+
+  .teaser__note {
+    max-width: 34rem;
+    margin-top: 1rem;
+    color: var(--steel-100);
+  }
+
+  .teaser__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 0.75rem;
+    margin-top: 2rem;
+  }
+
+  @media (max-width: 34rem) {
+    .teaser__actions .btn {
+      width: 100%;
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .teaser__grid {
+      grid-template-columns: minmax(0, 1fr) 24rem;
+      gap: clamp(2.5rem, 5vw, 5rem);
+      align-items: center;
+      min-height: max(36rem, 100svh);
+      padding-top: calc(var(--header-h) + 1rem);
+      padding-bottom: 1.5rem;
+    }
+  }
+
+  @media (min-width: 60rem) and (max-height: 46rem) {
+    .teaser h1 {
+      font-size: clamp(2.75rem, 1rem + 4.4vw, 4.5rem);
+    }
+
+    .teaser__actions {
+      margin-top: 1.5rem;
+    }
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    .teaser :global(.teaser__media > *:first-child) {
+      animation: teaser-settle 2.8s var(--ease-out) both;
+    }
+
+    .teaser .rule {
+      animation: teaser-draw 1.2s var(--ease-out) 0.4s both;
+    }
+  }
+
+  @keyframes teaser-settle {
+    from {
+      transform: scale(1.07);
+    }
+  }
+
+  @keyframes teaser-draw {
+    from {
+      transform: scaleX(0);
+    }
+  }
+</style>

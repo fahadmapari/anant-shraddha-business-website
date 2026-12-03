@@ -1,0 +1,18 @@
+---
+import ProjectFull from '../components/ProjectFull.astro';
+import ProjectTeaser from '../components/ProjectTeaser.astro';
+import { project, reraRegistered } from '../data/site';
+import Base from '../layouts/Base.astro';
+
+const title = reraRegistered
+  ? `${project.name}, ${project.locality} | Aditya Group`
+  : `${project.name}, ${project.locality}. Coming soon. | Aditya Group`;
+---
+
+<Base
+  title={title}
+  description={`${project.name} is the first project from Aditya Group, in ${project.locality}, ${project.city}.`}
+  band={reraRegistered}
+>
+  {reraRegistered ? <ProjectFull /> : <ProjectTeaser />}
+</Base>

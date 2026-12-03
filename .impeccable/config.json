@@ -1,0 +1,116 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:17.646Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "hero-eyebrow-chip",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:17.889Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "overused-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:18.152Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "cramped-padding",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:18.425Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "wide-tracking",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:18.675Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "kicker-above-heading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:18.925Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "skipped-heading",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:19.176Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "repeating-stripes-gradient",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:19.427Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "shape-assembled-illustration",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T08:55:19.676Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped and kept unedited as the record of what was shown"
+      },
+      {
+        "rule": "design-system-font",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T09:18:42.109Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped, and drawn before DESIGN.md existed, so they are not held to it"
+      },
+      {
+        "rule": "design-system-color",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T09:18:42.369Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped, and drawn before DESIGN.md existed, so they are not held to it"
+      },
+      {
+        "rule": "design-system-font-size",
+        "value": "*",
+        "files": [
+          ".impeccable/mocks/decision/*.html"
+        ],
+        "createdAt": "2026-12-03T09:18:42.629Z",
+        "reason": "Agent: decision-round comparison sketches, closed once the user picked 'canon'; never shipped, and drawn before DESIGN.md existed, so they are not held to it"
+      }
+    ]
+  }
+}

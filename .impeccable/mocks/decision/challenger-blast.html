@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><title>Wood-Type Bill sketch</title>
+<style>
+*{box-sizing:border-box;margin:0}
+body{width:1440px;height:900px;overflow:hidden;background:#F8A800;color:#062F45;font-family:Impact,"Arial Narrow",sans-serif;text-transform:uppercase}
+.p{display:grid;width:1440px;height:900px;grid-template-columns:150px 1fr 330px;grid-template-rows:1fr 190px;border:14px solid #062F45}
+.p>div{border:7px solid #062F45}
+.rail{display:flex;align-items:center;justify-content:center}
+.rail span{writing-mode:vertical-rl;transform:rotate(180deg);font-size:104px;letter-spacing:.02em;white-space:nowrap}
+.main{padding:26px 40px;display:flex;flex-direction:column;justify-content:space-between}
+.main small{font-size:26px;letter-spacing:.06em}
+h1{font-size:268px;line-height:.84;letter-spacing:-.01em;font-weight:400}
+.side{display:grid;grid-template-rows:1fr 150px}
+.side .v{display:flex;align-items:center;justify-content:center;border-bottom:14px solid #062F45}
+.side .v span{writing-mode:vertical-rl;font-size:150px;line-height:1}
+.side .soon{background:#062F45;color:#F8A800;display:flex;align-items:center;justify-content:center;font-size:58px}
+.foot{grid-column:1/4;display:grid;grid-template-columns:1fr 1fr}
+.foot div{display:flex;align-items:center;justify-content:center;font-size:84px}
+.foot .call{background:#062F45;color:#fff}
+</style></head><body>
+<div class="p">
+  <div class="rail"><span>Aditya Group</span></div>
+  <div class="main"><small>A redevelopment &middot; Central line &middot; Mumbai 400078</small><h1>Anant<br>Shradda</h1></div>
+  <div class="side"><div class="v"><span>Bhandup</span></div><div class="soon">Coming soon</div></div>
+  <div class="foot"><div class="call">Call 00000 00000</div><div>Register interest &rarr;</div></div>
+</div>
+</body></html>

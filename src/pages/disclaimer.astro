@@ -1,0 +1,106 @@
+---
+import Ph from '../components/Ph.astro';
+import { project, reraRegistered, site } from '../data/site';
+import Base from '../layouts/Base.astro';
+---
+
+<Base title="Disclaimer | Aditya Group" band={false}>
+  <section class="page-head on-dark" aria-labelledby="legal-title">
+    <div class="wrap">
+      <h1 id="legal-title">Disclaimer.</h1>
+      <span class="rule"></span>
+      <p class="lede">What this website is, and what it is not.</p>
+    </div>
+  </section>
+
+  <section class="section on-white">
+    <div class="wrap prose">
+      {
+        site.showPlaceholderMarks && (
+          <p class="prose__draft">
+            Draft wording. Aditya Group's legal adviser should review this page before the website goes live.
+          </p>
+        )
+      }
+
+      <h2>About this website</h2>
+      <p>
+        This website is published by Aditya Group to share general information about the company and the experience of its
+        partners. It is not a prospectus and it does not form part of any agreement.
+      </p>
+
+      <h2>{project.name}</h2>
+      {
+        reraRegistered ? (
+          <p>
+            {project.name} is registered with the Maharashtra Real Estate Regulatory Authority (MahaRERA) under registration
+            number {project.rera.number}. Project details are available at{' '}
+            <a href={project.rera.website} rel="noopener" target="_blank">
+              maharera.maharashtra.gov.in
+            </a>
+            . Plans, specifications and images on this website are indicative. The agreement for sale alone sets out what is
+            being sold.
+          </p>
+        ) : (
+          <p>
+            {project.name} is a proposed project in {project.locality}, {project.city}. It is not yet registered with the
+            Maharashtra Real Estate Regulatory Authority (MahaRERA). Nothing on this website is an advertisement, an offer for
+            sale or an invitation to purchase any apartment in the project. No bookings or payments are being accepted.
+            Details of the project will be published here only after it is registered, together with its MahaRERA
+            registration number.
+          </p>
+        )
+      }
+
+      <h2>Past work</h2>
+      <p>
+        The projects shown under Past Work were delivered by the partners of Aditya Group through their earlier firms. They
+        are shown to describe the partners' experience and are not projects of Aditya Group.
+      </p>
+
+      <h2>Images and maps</h2>
+      <p>
+        Images and illustrations are for representation only. Maps are schematic and not to scale. Information about the
+        locality comes from public sources and may change, so please verify it independently.
+      </p>
+
+      <h2>Your details</h2>
+      <p>
+        When you submit the enquiry form, call us or message us, we use your name, phone number and email address only to
+        respond to your enquiry and to share updates about Aditya Group's projects. We do not sell your details. To stop
+        hearing from us, or to have your details removed, write to{' '}
+        <a href={`mailto:${site.contact.email}`}><Ph v={site.contact.email} /></a>.
+      </p>
+    </div>
+  </section>
+</Base>
+
+<style>
+  .prose {
+    max-width: 44rem;
+    margin-inline: auto;
+  }
+
+  .prose h2 {
+    margin-top: 2.75rem;
+    margin-bottom: 0.75rem;
+    font-size: 1.75rem;
+  }
+
+  .prose h2:first-of-type {
+    margin-top: 0;
+  }
+
+  .prose a {
+    color: var(--navy-800);
+    font-weight: 500;
+  }
+
+  .prose__draft {
+    margin-bottom: 2.5rem;
+    padding: 0.75rem 1rem;
+    border: 1px dashed var(--amber-600);
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+</style>

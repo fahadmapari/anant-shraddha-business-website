@@ -1,0 +1,167 @@
+---
+/**
+ * An asset slot. Looks in src/assets/media/ for a file called <name> and shows
+ * the richest one it finds:
+ *   <name>.glb            interactive 3D model
+ *   <name>.webm / .mp4    silent looping video
+ *   <name>.avif/.webp/.jpg/.png   image (resized and compressed at build)
+ * When nothing has been supplied yet, the slot shows the placeholder artwork
+ * passed in as its child. See ASSETS.md for the full list of slots.
+ */
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import { site } from '../data/site';
+
+interface Props {
+  name: string;
+  alt: string;
+  sizes?: string;
+  eager?: boolean;
+  fit?: 'cover' | 'contain';
+  class?: string;
+  tag?: boolean;
+  /** Purely atmospheric imagery: hidden from screen readers. */
+  decorative?: boolean;
+  /** Use only the still image, even when a video or 3D model has the same name. */
+  still?: boolean;
+}
+
+const {
+  name,
+  alt,
+  sizes = '100vw',
+  eager = false,
+  fit = 'cover',
+  class: cls,
+  tag = true,
+  decorative = false,
+  still = false,
+} = Astro.props;
+
+const images = import.meta.glob<{ default: ImageMetadata }>(
+  '/src/assets/media/*.{jpg,jpeg,png,webp,avif}',
+  { eager: true },
+);
+const files = import.meta.glob<string>('/src/assets/media/*.{mp4,webm,glb}', {
+  eager: true,
+  query: '?url',
+  import: 'default',
+});
+
+function pick<T>(map: Record<string, T>, exts: string[]): T | undefined {
+  for (const ext of exts) {
+    const hit = map[`/src/assets/media/${name}.${ext}`];
+    if (hit) return hit;
+  }
+  return undefined;
+}
+
+const image = pick(images, ['avif', 'webp', 'jpg', 'jpeg', 'png'])?.default;
+const video = still ? undefined : pick(files, ['webm', 'mp4']);
+const model = still ? undefined : pick(files, ['glb']);
+const widths = image
+  ? [...new Set([480, 800, 1200, 1600, 2400].filter((w) => w < image.width).concat(image.width))]
+  : [];
+const showTag = tag && site.showPlaceholderMarks && !image && !video && !model;
+---
+
+<div class:list={['media', `media--${fit}`, cls]} data-media={name} aria-hidden={decorative ? 'true' : undefined}>
+  {
+    model ? (
+      <model-viewer
+        src={model}
+        poster={image?.src}
+        alt={alt}
+        camera-controls
+        auto-rotate
+        rotation-per-second="18deg"
+        disable-zoom
+        interaction-prompt="none"
+        shadow-intensity="0.7"
+        exposure="1"
+        loading="lazy"
+      />
+    ) : video ? (
+      <video src={video} poster={image?.src} aria-label={alt} autoplay muted loop playsinline data-ambient-video />
+    ) : image ? (
+      <Image
+        src={image}
+        alt={alt}
+        widths={widths}
+        sizes={sizes}
+        loading={eager ? 'eager' : 'lazy'}
+        fetchpriority={eager ? 'high' : 'auto'}
+      />
+    ) : (
+      <slot />
+    )
+  }
+  {showTag && <span class="media__tag">Placeholder art &middot; {name}</span>}
+</div>
+
+<script>
+  // The 3D viewer is heavy, so it is fetched only on pages that have a model.
+  if (document.querySelector('model-viewer')) {
+    import('@google/model-viewer');
+  }
+
+  // Ambient videos stay still for visitors who prefer reduced motion.
+  if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+    document.querySelectorAll<HTMLVideoElement>('[data-ambient-video]').forEach((video) => {
+      video.removeAttribute('autoplay');
+      video.pause();
+    });
+  }
+</script>
+
+<style>
+  .media {
+    position: relative;
+    overflow: hidden;
+  }
+
+  .media > :global(img),
+  .media > :global(video),
+  .media > :global(svg),
+  .media > :global(model-viewer) {
+    display: block;
+    width: 100%;
+    height: 100%;
+  }
+
+  .media--cover > :global(img),
+  .media--cover > :global(video) {
+    object-fit: cover;
+  }
+
+  .media--contain > :global(img),
+  .media--contain > :global(video) {
+    object-fit: contain;
+  }
+
+  .media > :global(model-viewer) {
+    --poster-color: transparent;
+    --progress-bar-color: transparent;
+    background: transparent;
+  }
+
+  .media > :global(model-viewer)::part(default-progress-bar) {
+    display: none;
+  }
+
+  .media__tag {
+    position: absolute;
+    left: 0.75rem;
+    bottom: 0.75rem;
+    padding: 0.3rem 0.6rem;
+    background: rgba(3, 26, 38, 0.82);
+    color: #dce8ed;
+    font-size: 0.6875rem;
+    font-weight: 500;
+    letter-spacing: 0.08em;
+    line-height: 1.3;
+    text-transform: uppercase;
+    border: 1px dashed #f8a800;
+    pointer-events: none;
+  }
+</style>

@@ -1,0 +1,26 @@
+---
+/* Renders a string, underlining it when it is still a placeholder.
+   With a child, the child is shown instead and carries the mark: used for
+   links such as "WhatsApp", where the placeholder is the number behind them. */
+import { isPlaceholder, site } from '../data/site';
+
+interface Props {
+  v: string;
+}
+
+const { v } = Astro.props;
+const marked = site.showPlaceholderMarks && isPlaceholder(v);
+const labelled = Astro.slots.has('default');
+---
+
+{
+  marked ? (
+    <span class="ph" title="Placeholder. Replace it in src/data/site.ts">
+      {labelled ? <slot /> : v}
+    </span>
+  ) : labelled ? (
+    <slot />
+  ) : (
+    v
+  )
+}

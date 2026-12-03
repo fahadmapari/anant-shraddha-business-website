@@ -1,0 +1,38 @@
+---
+/* Development-only preview of the full project page, so its content can be
+   prepared before MahaRERA registration. This route is not built for the live
+   site: in a production build it produces no pages. */
+import ProjectFull from '../../components/ProjectFull.astro';
+import { project } from '../../data/site';
+import Base from '../../layouts/Base.astro';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { slug: 'anant-shradda' } }] : [];
+}
+---
+
+<Base title={`Preview: ${project.name} full page`}>
+  <p class="preview-note">
+    Preview only. This page goes live at /anant-shradda/ when the MahaRERA number is entered in src/data/site.ts.
+  </p>
+  <ProjectFull />
+</Base>
+
+<style>
+  .preview-note {
+    position: fixed;
+    left: 50%;
+    bottom: calc(var(--bar-h) + 1rem);
+    z-index: 60;
+    width: max-content;
+    max-width: calc(100vw - 2rem);
+    padding: 0.6rem 1rem;
+    transform: translateX(-50%);
+    background: var(--navy-950);
+    color: var(--white);
+    border: 1px dashed var(--amber-500);
+    font-size: 0.8125rem;
+    line-height: 1.4;
+    text-align: center;
+  }
+</style>

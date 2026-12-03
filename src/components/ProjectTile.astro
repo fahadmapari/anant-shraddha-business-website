@@ -1,0 +1,61 @@
+---
+/* One past project: photo, name, place and year. */
+import ArtFacade from './art/ArtFacade.astro';
+import Media from './Media.astro';
+import Ph from './Ph.astro';
+
+interface Props {
+  name: string;
+  city: string;
+  locality: string;
+  year: string;
+  detail: string;
+  image: string;
+  index: number;
+}
+
+const { name, city, locality, year, detail, image, index } = Astro.props;
+---
+
+<article class="tile" data-city={city} style={`--delay: ${(index % 3) * 0.12}s`}>
+  <div data-reveal="image">
+    <Media name={image} alt={`${name}, ${locality}, ${city}`} class="tile__image" sizes="(min-width: 60rem) 30vw, (min-width: 40rem) 46vw, 92vw">
+      <ArtFacade seed={index + 1} />
+    </Media>
+  </div>
+  <div class="tile__text" data-reveal="row">
+    <h3><Ph v={name} /></h3>
+    <p class="tile__place"><Ph v={locality} />, {city} <span aria-hidden="true">&middot;</span> <Ph v={year} /></p>
+    <p class="tile__detail quiet"><Ph v={detail} /></p>
+  </div>
+</article>
+
+<style>
+  .tile[hidden] {
+    display: none;
+  }
+
+  .tile :global(.tile__image) {
+    aspect-ratio: 4 / 3;
+    background: var(--navy-800);
+  }
+
+  .tile__text {
+    padding-top: 1.1rem;
+    --hair: var(--amber-600);
+    --hair-weight: 2px;
+  }
+
+  h3 {
+    font-size: 1.5rem;
+  }
+
+  .tile__place {
+    margin-top: 0.4rem;
+    font-weight: 500;
+  }
+
+  .tile__detail {
+    font-size: 0.9375rem;
+  }
+</style>

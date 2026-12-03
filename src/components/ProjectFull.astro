@@ -1,0 +1,428 @@
+---
+/* The full project page. It goes live only once a MahaRERA number is entered
+   in src/data/site.ts. Until then it is reachable in `npm run dev` at
+   /preview/anant-shradda/ so the content can be prepared. */
+import ArtDusk from './art/ArtDusk.astro';
+import ArtFacade from './art/ArtFacade.astro';
+import Icon from './Icon.astro';
+import LocalityBlock from './LocalityBlock.astro';
+import Media from './Media.astro';
+import Ph from './Ph.astro';
+import { project, todo } from '../data/site';
+
+const reraNumber = project.rera.number.trim() || todo('P518000XXXXX');
+const reraHost = project.rera.website.replace(/^https?:\/\//, '');
+---
+
+<section class="page-head on-dark phero" aria-labelledby="phero-title">
+  <Media name="anant-shradda-hero" alt="" eager decorative class="phero__media" sizes="100vw">
+    <ArtDusk tone="gold" seed={41} />
+  </Media>
+  <div class="phero__scrim"></div>
+
+  <div class="wrap phero__in">
+    <!-- MahaRERA Order 46C/2025: number, authority website and QR code, top right,
+         in type no smaller than the contact details. -->
+    <aside class="rera" aria-label="MahaRERA registration">
+      <div class="rera__text">
+        <span class="rera__label">MahaRERA Registration No.</span>
+        <strong><Ph v={reraNumber} /></strong>
+        <a href={project.rera.website} rel="noopener" target="_blank">{reraHost}</a>
+      </div>
+      <Media name="rera-qr" alt="MahaRERA QR code for Anant Shradda" fit="contain" class="rera__qr" sizes="96px" tag={false}>
+        <span class="rera__qr-empty">QR code</span>
+      </Media>
+    </aside>
+
+    <div class="phero__copy">
+      <h1 id="phero-title">{project.name}</h1>
+      <p class="phero__line"><Ph v={project.headline} /></p>
+    </div>
+
+    <dl class="facts">
+      {
+        project.facts.map((fact) => (
+          <div>
+            <dt>{fact.label}</dt>
+            <dd>
+              <Ph v={fact.value} />
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<section class="section on-light" aria-labelledby="overview-title">
+  <div class="wrap split">
+    <div>
+      <h2 id="overview-title" data-reveal="title">The project.</h2>
+      <span class="rule" data-reveal="rule"></span>
+      {
+        project.overview.map((text, i) => (
+          <p class:list={[i === 0 ? 'lede' : 'measure quiet', 'overview__p']} data-reveal>
+            <Ph v={text} />
+          </p>
+        ))
+      }
+    </div>
+    <div data-reveal="image">
+      <Media
+        name="anant-shradda-model"
+        alt="Model of Anant Shradda"
+        class="overview__model"
+        sizes="(min-width: 60rem) 46vw, 92vw"
+      >
+        <ArtFacade seed={9} />
+      </Media>
+    </div>
+  </div>
+</section>
+
+<section class="section on-white" aria-labelledby="homes-title">
+  <div class="wrap">
+    <h2 id="homes-title" data-reveal="title">The residences.</h2>
+    <span class="rule" data-reveal="rule"></span>
+    <div class="homes" data-reveal>
+      <table>
+        <thead>
+          <tr>
+            <th scope="col">Type</th>
+            <th scope="col">RERA carpet area</th>
+            <th scope="col">Notes</th>
+          </tr>
+        </thead>
+        <tbody>
+          {
+            project.residences.map((row) => (
+              <tr>
+                <th scope="row">
+                  <Ph v={row.type} />
+                </th>
+                <td>
+                  <Ph v={row.carpet} />
+                </td>
+                <td>
+                  <Ph v={row.note} />
+                </td>
+              </tr>
+            ))
+          }
+        </tbody>
+      </table>
+    </div>
+  </div>
+</section>
+
+<section class="section on-dark" aria-labelledby="amenities-title">
+  <div class="wrap">
+    <h2 id="amenities-title" data-reveal="title">Amenities.</h2>
+    <span class="rule" data-reveal="rule"></span>
+    <ul class="amenities">
+      {
+        project.amenities.map((item, i) => (
+          <li data-reveal style={`--delay: ${(i % 3) * 0.06}s`}>
+            <Icon name="check" size={20} />
+            <Ph v={item} />
+          </li>
+        ))
+      }
+    </ul>
+  </div>
+</section>
+
+<section class="section on-light" aria-labelledby="gallery-title">
+  <div class="wrap">
+    <h2 id="gallery-title" data-reveal="title">Gallery.</h2>
+    <span class="rule" data-reveal="rule"></span>
+    <div class="gallery">
+      {
+        project.gallery.map((shot, i) => (
+          <figure data-reveal="image" style={`--delay: ${i * 0.08}s`}>
+            <Media name={shot.image} alt={shot.caption} class="gallery__image" sizes="(min-width: 60rem) 30vw, 92vw">
+              <ArtFacade seed={20 + i} />
+            </Media>
+            <figcaption>
+              <Ph v={shot.caption} />
+            </figcaption>
+          </figure>
+        ))
+      }
+    </div>
+  </div>
+</section>
+
+<section class="section on-white" aria-label="Location">
+  <div class="wrap">
+    <LocalityBlock />
+    <dl class="minutes">
+      {
+        project.minutes.map((row) => (
+          <div>
+            <dt>{row.place}</dt>
+            <dd>
+              <Ph v={row.time} />
+            </dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<style>
+  .phero {
+    isolation: isolate;
+    min-height: min(52rem, 100svh);
+    display: flex;
+  }
+
+  .phero :global(.phero__media),
+  .phero__scrim {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+  }
+
+  .phero__scrim {
+    background: linear-gradient(180deg, rgba(3, 26, 38, 0.8) 0%, rgba(3, 26, 38, 0.25) 38%, rgba(3, 26, 38, 0.92) 100%);
+  }
+
+  .phero__in {
+    display: flex;
+    flex-direction: column;
+    gap: 2rem;
+  }
+
+  .phero__copy {
+    margin-top: auto;
+  }
+
+  .phero__line {
+    margin-top: 1rem;
+    max-width: 32rem;
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.25;
+    color: var(--white);
+  }
+
+  .rera {
+    align-self: flex-end;
+    display: flex;
+    align-items: center;
+    gap: 1rem;
+    padding: 0.85rem 1rem;
+    background: var(--white);
+    color: var(--navy-950);
+  }
+
+  .rera__text {
+    display: grid;
+    gap: 0.1rem;
+    font-size: 1.0625rem;
+    line-height: 1.35;
+  }
+
+  .rera__label {
+    font-size: 0.875rem;
+    font-weight: 600;
+  }
+
+  .rera strong {
+    font-size: 1.25rem;
+    font-weight: 600;
+    letter-spacing: 0.02em;
+    font-variant-numeric: tabular-nums;
+  }
+
+  .rera :global(.rera__qr) {
+    flex: none;
+    width: 6rem;
+    height: 6rem;
+    background: var(--mist);
+  }
+
+  .rera__qr-empty {
+    display: grid;
+    place-items: center;
+    height: 100%;
+    border: 1px dashed var(--amber-600);
+    font-size: 0.75rem;
+    color: var(--ink-soft);
+  }
+
+  .facts {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 1.25rem 1.5rem;
+    margin: 0;
+    padding-top: 1.25rem;
+    border-top: 1px solid var(--amber-500);
+  }
+
+  .facts dt {
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+    color: var(--amber-500);
+  }
+
+  .facts dd {
+    margin: 0.25rem 0 0;
+    font-size: 1.125rem;
+    line-height: 1.4;
+    color: var(--white);
+  }
+
+  .split {
+    display: grid;
+    gap: 3rem;
+    align-items: center;
+  }
+
+  .overview__p + .overview__p {
+    margin-top: 1.1rem;
+  }
+
+  .split :global(.overview__model) {
+    aspect-ratio: 4 / 3;
+    background: var(--navy-800);
+  }
+
+  .homes {
+    overflow-x: auto;
+    margin-top: 1rem;
+  }
+
+  table {
+    width: 100%;
+    min-width: 32rem;
+    border-collapse: collapse;
+    text-align: left;
+    font-variant-numeric: tabular-nums;
+  }
+
+  thead th {
+    padding: 0 1rem 0.75rem 0;
+    border-bottom: 2px solid var(--amber-600);
+    font-size: 0.8125rem;
+    font-weight: 600;
+    letter-spacing: 0.14em;
+    text-transform: uppercase;
+  }
+
+  tbody th,
+  tbody td {
+    padding: 1.1rem 1rem 1.1rem 0;
+    border-bottom: 1px solid var(--steel-200);
+    font-weight: 400;
+  }
+
+  tbody th {
+    font-family: var(--font-figures);
+    font-size: 1.375rem;
+    font-weight: 500;
+    color: var(--navy-800);
+  }
+
+  .amenities {
+    display: grid;
+    gap: 0 2.5rem;
+    margin: 1rem 0 0;
+    padding: 0;
+    list-style: none;
+  }
+
+  .amenities li {
+    display: flex;
+    align-items: center;
+    gap: 0.9rem;
+    padding-block: 1rem;
+    border-bottom: 1px solid rgba(157, 183, 196, 0.25);
+    font-size: 1.125rem;
+  }
+
+  .amenities :global(svg) {
+    flex: none;
+    color: var(--amber-500);
+  }
+
+  .gallery {
+    display: grid;
+    gap: 2rem;
+    margin-top: 1rem;
+  }
+
+  .gallery figure {
+    margin: 0;
+  }
+
+  .gallery :global(.gallery__image) {
+    aspect-ratio: 4 / 3;
+    background: var(--navy-800);
+  }
+
+  .gallery figcaption {
+    margin-top: 0.75rem;
+    font-size: 0.9375rem;
+    color: var(--ink-soft);
+  }
+
+  .minutes {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 0 2.5rem;
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
+  }
+
+  .minutes div {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: 1rem;
+    padding-block: 1rem;
+    border-top: 1px solid var(--steel-200);
+  }
+
+  .minutes dd {
+    margin: 0;
+    font-family: var(--font-figures);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: 1.5rem;
+    color: var(--navy-800);
+    white-space: nowrap;
+  }
+
+  @media (min-width: 48rem) {
+    .amenities {
+      grid-template-columns: repeat(2, 1fr);
+    }
+
+    .gallery {
+      grid-template-columns: repeat(3, 1fr);
+    }
+
+    .minutes {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  @media (min-width: 60rem) {
+    .facts {
+      grid-template-columns: repeat(4, 1fr);
+    }
+
+    .split {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 6vw, 6rem);
+    }
+
+    .amenities {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+</style>

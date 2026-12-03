@@ -1,0 +1,94 @@
+---
+/* A schematic map of Bhandup, drawn for this site. North is up. Not to scale.
+   Positions follow the real west-to-east order: national park, LBS Marg,
+   Central line, Eastern Express Highway, Thane Creek. Dashed lines are
+   under construction. */
+const stations = [
+  { name: 'Mulund', x: 418, y: 70 },
+  { name: 'Nahur', x: 395, y: 185 },
+  { name: 'Bhandup', x: 372, y: 300, here: true },
+  { name: 'Kanjur Marg', x: 335, y: 470 },
+];
+---
+
+<svg viewBox="0 0 720 560" role="img" aria-labelledby="map-title map-desc" font-family="Mukta, sans-serif">
+  <title id="map-title">Schematic map of Bhandup</title>
+  <desc id="map-desc">
+    From west to east: Sanjay Gandhi National Park, LBS Marg with Metro Line 4 under construction, the Central railway line
+    with Kanjur Marg, Bhandup, Nahur and Mulund stations, the Eastern Express Highway, and Thane Creek. The Goregaon-Mulund
+    Link Road, under construction, crosses near Nahur. Powai lies to the south-west.
+  </desc>
+  <defs>
+    <pattern id="map-hatch" width="9" height="9" patternUnits="userSpaceOnUse" patternTransform="rotate(40)">
+      <line x1="0" y1="0" x2="0" y2="9" stroke="#307088" stroke-width="1"></line>
+    </pattern>
+    <pattern id="map-water" width="26" height="12" patternUnits="userSpaceOnUse">
+      <path d="M0 6q6.5-5 13 0t13 0" fill="none" stroke="#307088" stroke-width="1"></path>
+    </pattern>
+  </defs>
+
+  <!-- National park, west -->
+  <path d="M0 24C92 50 152 150 140 250s28 172-32 298H0Z" fill="#0b4160"></path>
+  <path d="M0 24C92 50 152 150 140 250s28 172-32 298H0Z" fill="url(#map-hatch)" opacity="0.55"></path>
+  <ellipse cx="66" cy="356" rx="40" ry="22" fill="#062f45" stroke="#9db7c4" stroke-width="1"></ellipse>
+  <ellipse cx="176" cy="490" rx="44" ry="19" fill="#0b4160" stroke="#9db7c4" stroke-width="1"></ellipse>
+
+  <!-- Thane Creek, east -->
+  <path d="M668 0C650 120 684 240 660 360s18 140-4 200h64V0Z" fill="#0b4160"></path>
+  <path d="M668 0C650 120 684 240 660 360s18 140-4 200h64V0Z" fill="url(#map-water)"></path>
+
+  <!-- Goregaon-Mulund Link Road, under construction -->
+  <path d="M24 204L290 182 574 164" fill="none" stroke="#9db7c4" stroke-width="2" stroke-dasharray="3 7"></path>
+
+  <!-- LBS Marg, with Metro Line 4 under construction beside it -->
+  <path d="M226 548L282 300 340 12" fill="none" stroke="#9db7c4" stroke-width="1.5" stroke-dasharray="3 7"></path>
+  <path d="M236 548L292 300 350 12" fill="none" stroke="#dce8ed" stroke-width="3"></path>
+
+  <!-- Eastern Express Highway -->
+  <path d="M492 548L546 300 606 12" fill="none" stroke="#dce8ed" stroke-width="5"></path>
+  <path d="M492 548L546 300 606 12" fill="none" stroke="#062f45" stroke-width="1" stroke-dasharray="10 10"></path>
+
+  <!-- Central line -->
+  <path d="M318 548L372 300 430 12" fill="none" stroke="#ffffff" stroke-width="2"></path>
+  <path d="M318 548L372 300 430 12" fill="none" stroke="#ffffff" stroke-width="9" stroke-dasharray="1.5 11"></path>
+
+  <g font-size="16" fill="#c5d6de" letter-spacing="0.3">
+    <text x="16" y="96">Sanjay Gandhi</text>
+    <text x="16" y="116">National Park</text>
+    <text x="28" y="402">Vihar Lake</text>
+    <text x="150" y="534">Powai</text>
+    <text transform="translate(700 300) rotate(-90)" text-anchor="middle">Thane Creek</text>
+    <text x="28" y="236">Goregaon-Mulund</text>
+    <text x="28" y="256">Link Road</text>
+    <text transform="translate(279 474) rotate(-77.3)">LBS Marg</text>
+    <text transform="translate(246 356) rotate(-77.3)">Metro Line 4</text>
+    <text transform="translate(534 474) rotate(-77.3)">Eastern Express Highway</text>
+  </g>
+
+  {
+    stations.map((s) =>
+      s.here ? (
+        <g>
+          <circle cx={s.x} cy={s.y} r="17" fill="none" stroke="#f8a800" stroke-width="1"></circle>
+          <circle cx={s.x} cy={s.y} r="8" fill="#f8a800"></circle>
+          <text x={s.x + 28} y={s.y + 10} font-size="29" fill="#ffffff" font-family="Marcellus, serif">
+            {s.name}
+          </text>
+        </g>
+      ) : (
+        <g>
+          <circle cx={s.x} cy={s.y} r="5.5" fill="#062f45" stroke="#ffffff" stroke-width="2"></circle>
+          <text x={s.x + 16} y={s.y + 6} font-size="17" fill="#ffffff">
+            {s.name}
+          </text>
+        </g>
+      )
+    )
+  }
+
+  <!-- North arrow -->
+  <g transform="translate(694 50)" stroke="#dce8ed" fill="none" stroke-width="1.5">
+    <path d="M0 22V-6M-6 2L0-8 6 2"></path>
+    <text x="0" y="-16" text-anchor="middle" font-size="14" font-weight="600" fill="#dce8ed" stroke="none">N</text>
+  </g>
+</svg>
