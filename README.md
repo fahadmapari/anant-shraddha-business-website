@@ -19,13 +19,13 @@ Needs Node 22.12 or newer. Astro is pinned to 7.3.x because newer releases need 
 |---|---|
 | `/` | Home: the name over the city with the enquiry form beside it, what the name means, the company and its promises, Bhandup, a preview of past work, common questions |
 | `/anant-shradda/` | The project. Until a MahaRERA number is entered it shows only the name and what it means, the locality, "coming soon", what will be published on registration, and the enquiry form |
-| `/past-work/` | Projects the partners delivered through their earlier firms, and the partners |
+| `/past-work/` | Projects the partners delivered through their earlier firms, and those firms by name (the partners themselves are not named) |
 | `/contact/` | Phone, WhatsApp, email, office and the enquiry form |
 | `/disclaimer/` | Legal wording (a draft: have a lawyer review it) |
 
 ## Change the words
 
-Every piece of content is in **`src/data/site.ts`**: phone numbers, the brand copy, the track-record figures, partners, past projects, project details, the Bhandup facts and the legal lines.
+Every piece of content is in **`src/data/site.ts`**: phone numbers, the brand copy, the track-record figures, the earlier firms (`firms`), past projects, project details, the Bhandup facts and the legal lines.
 
 Anything wrapped in `todo('...')` is a placeholder. On the site it has a dotted gold underline. Replace the text and remove the `todo( )` wrapper, and the underline goes away. The phone number, WhatsApp number and email are already the real ones (`contact` at the top of the file); the office address and hours are still placeholders. A track-record figure that is still a placeholder shows as an empty outlined slot, so it can never be read as a zero. When everything is filled in, set `showPlaceholderMarks` to `false`.
 

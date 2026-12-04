@@ -3,7 +3,7 @@ import PageHead from '../components/PageHead.astro';
 import Ph from '../components/Ph.astro';
 import ProjectTile from '../components/ProjectTile.astro';
 import RecordBoard from '../components/RecordBoard.astro';
-import { brand, isPlaceholder, partners, pastProjects, trackRecord } from '../data/site';
+import { brand, firms, isPlaceholder, pastProjects, trackRecord } from '../data/site';
 import Base from '../layouts/Base.astro';
 
 const cities = ['Thane', 'Kalyan', 'Mumbai'];
@@ -45,31 +45,32 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
     </div>
   </section>
 
-  <section class="section on-dark" id="partners" aria-labelledby="partners-title">
-    <div class="wrap partners">
-      <div class="partners__head">
-        <h2 id="partners-title" data-reveal>{brand.past.partnersHeading}</h2>
+  <!-- The earlier firms the projects were delivered under. The partners themselves are not named. -->
+  <section class="section on-dark" id="firms" aria-labelledby="firms-title">
+    <div class="wrap firms">
+      <div class="firms__head">
+        <h2 id="firms-title" data-reveal>{brand.past.firmsHeading}</h2>
         <span class="rule" data-reveal="rule"></span>
-        <p class="lede" data-reveal>{brand.past.partnersLede}</p>
+        <p class="lede" data-reveal>{brand.past.firmsLede}</p>
 
-        <div class="partners__record" data-reveal>
+        <div class="firms__record" data-reveal>
           <RecordBoard />
-          {recordPending && <p class="partners__note">An empty slot is a figure the partners have still to supply. It is not a zero.</p>}
+          {recordPending && <p class="firms__note">An empty slot is a figure the partners have still to supply. It is not a zero.</p>}
         </div>
       </div>
 
-      <ul class="partners__list">
+      <ul class="firms__list">
         {
-          partners.map((person, i) => (
+          firms.map((firm, i) => (
             <li data-reveal style={`--delay: ${i * 0.1}s`}>
               <h3>
-                <Ph v={person.name} />
+                <Ph v={firm.name} />
               </h3>
-              <p class="partners__role caps">
-                <Ph v={person.role} />
+              <p class="firms__where caps">
+                <Ph v={firm.where} />
               </p>
               <p class="quiet">
-                <Ph v={person.summary} />
+                <Ph v={firm.summary} />
               </p>
             </li>
           ))
@@ -163,43 +164,43 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
     font-size: var(--step--2);
   }
 
-  .partners {
+  .firms {
     display: grid;
     gap: 3rem;
   }
 
-  .partners__head .lede {
+  .firms__head .lede {
     color: var(--white);
   }
 
-  .partners__record {
+  .firms__record {
     margin-top: 2.5rem;
   }
 
-  .partners__note {
+  .firms__note {
     max-width: 28rem;
     margin-top: 1rem;
     color: var(--steel-300);
     font-size: var(--step--2);
   }
 
-  .partners__list {
+  .firms__list {
     margin: 0;
     padding: 0;
     list-style: none;
     border-bottom: 1px solid var(--hair-dark);
   }
 
-  .partners__list li {
+  .firms__list li {
     padding-block: 1.6rem;
     border-top: 1px solid var(--hair-dark);
   }
 
-  .partners__list h3 {
+  .firms__list h3 {
     font-size: var(--step-3);
   }
 
-  .partners__role {
+  .firms__where {
     margin-top: 0.4rem;
     margin-bottom: 0.7rem;
     color: var(--gold);
@@ -217,7 +218,7 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
       gap: 3rem 2rem;
     }
 
-    .partners {
+    .firms {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       gap: clamp(3rem, 7vw, 7rem);
       align-items: start;

@@ -29,7 +29,7 @@ Aditya Group's partners bring collective real-estate experience across Thane, Ka
 ## Operating Context
 
 - Anant Shradda is the firm's only project and it is upcoming. It is residential apartments and a redevelopment.
-- A separate portfolio / previous projects page presents the partners' earlier work.
+- A separate portfolio / previous projects page presents the partners' earlier work. It names the earlier firms the projects were delivered under and does not name the partners themselves (user, 2026-12-04: "we dont want to name the partners instead the firm names"). The firm names have not been supplied yet and ship as placeholders.
 - The site is deliberately small: few sections, but it must not look empty. "Convey more with less."
 - Pictures: free stock photographs stand in until the firm supplies its own (user, 2026-12-04: "Free stock photos"). Prompts for bespoke replacements ship in ASSETS.md.
 
@@ -53,7 +53,7 @@ Aditya Group's partners bring collective real-estate experience across Thane, Ka
 ## Evidence on Hand
 
 - The logo, and free-licence stock photographs (credited in src/assets/stock/CREDITS.md). None shows the project or any building by the firm or its partners.
-- Absent, and not to be fabricated: years of experience, number of projects, area delivered, families housed, names or photos of past projects, partner names and biographies, testimonials, awards, RERA numbers, project renders, plans, prices and contact details. These ship as clearly marked placeholders.
+- Absent, and not to be fabricated: years of experience, number of projects, area delivered, families housed, names or photos of past projects, the names and details of the earlier firms, testimonials, awards, RERA numbers, project renders, plans, prices and contact details. These ship as clearly marked placeholders.
 
 ## Product Principles
 

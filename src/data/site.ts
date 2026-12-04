@@ -158,8 +158,8 @@ export const brand = {
   past: {
     heading: 'The work that stands behind the name.',
     lede: 'Homes delivered by our partners across Thane, Kalyan and Mumbai, through their earlier firms. This is the experience Aditya Group is built on.',
-    partnersHeading: 'The partners.',
-    partnersLede: 'The people whose names stand behind every Aditya Group home.',
+    firmsHeading: 'The firms behind the work.',
+    firmsLede: 'The names these homes were delivered under, and the experience Aditya Group draws on.',
   },
 
   questions: {
@@ -210,21 +210,26 @@ export const trackRecord = [
   { value: '3', label: 'cities: Thane, Kalyan, Mumbai' },
 ];
 
-export const partners = [
+/**
+ * The partners' earlier firms: the names the past projects were delivered
+ * under. Decided on 4 December 2026: the Past Work page names these firms and
+ * does not name the partners themselves. Add or remove rows as needed.
+ */
+export const firms = [
   {
-    name: todo('Partner name one'),
-    role: todo('Partner'),
-    summary: todo('00 years in real estate. Earlier work: project names, Thane.'),
+    name: todo('Firm name one'),
+    where: todo('Thane'),
+    summary: todo('Building homes since 19XX. Projects: project names.'),
   },
   {
-    name: todo('Partner name two'),
-    role: todo('Partner'),
-    summary: todo('00 years in real estate. Earlier work: project names, Kalyan.'),
+    name: todo('Firm name two'),
+    where: todo('Kalyan'),
+    summary: todo('Building homes since 19XX. Projects: project names.'),
   },
   {
-    name: todo('Partner name three'),
-    role: todo('Partner'),
-    summary: todo('00 years in real estate. Earlier work: project names, Mumbai.'),
+    name: todo('Firm name three'),
+    where: todo('Mumbai'),
+    summary: todo('Building homes since 19XX. Projects: project names.'),
   },
 ];
 
@@ -385,7 +390,7 @@ const stockInUse = slotNames(import.meta.glob('/src/assets/stock/*.{jpg,jpeg,png
  * here: Netlify collects it, and its settings live in the Netlify dashboard.
  */
 export function launchBlockers(): string[] {
-  const onPages: unknown[] = [site.contact, trackRecord, partners, pastProjects];
+  const onPages: unknown[] = [site.contact, trackRecord, firms, pastProjects];
   if (reraRegistered) {
     const { headline, facts, overview, residences, amenities, gallery, minutes } = project;
     onPages.push([headline, facts, overview, residences, amenities, gallery, minutes]);

@@ -17,7 +17,7 @@ Marketing idea: a new developer earns a hearing by looking and sounding establis
 
 Memorable moment: the first screen itself: the name over a city at first light, with the form ready beside it.
 
-Unresolved: the firm's own photographs, track-record numbers, partner names, past project photos, phone and WhatsApp numbers, form service key, RERA number and QR, partner sign-off on the brand copy, lawyer sign-off on the pre-registration pages and on showing the Bhandup section before registration.
+Unresolved: the firm's own photographs, track-record numbers, the names of the partners' earlier firms (the partners themselves are not named on the site), past project photos, phone and WhatsApp numbers, form service key, RERA number and QR, partner sign-off on the brand copy, lawyer sign-off on the pre-registration pages and on showing the Bhandup section before registration.
 
 ## Direction contract
 

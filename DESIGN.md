@@ -205,7 +205,7 @@ A two-note palette, navy and gold, held together by cool neutrals that all lean 
 
 ### Primary
 
-- **Night Navy** (`night`): the dark ground. Hero, page heads, the "about" and "partners" sections, the closing enquiry band, the footer, the solid header, the phone action bar, and the page canvas behind everything. Also the ink on gold buttons, and the colour of every photograph tint.
+- **Night Navy** (`night`): the dark ground. Hero, page heads, the "about" and "firms" sections, the closing enquiry band, the footer, the solid header, the phone action bar, and the page canvas behind everything. Also the ink on gold buttons, and the colour of every photograph tint.
 - **Logo Navy** (`navy`): the brand's own navy, used as ink and fill on light grounds: every heading on white and mist, the navy button, the outlined button's line, the focus outline, checkbox accent, and the backing colour of a picture slot before its image loads.
 - **Navy Lift** (`navy-700`): hover state of the navy button, and the scrollbar thumb. Nothing else.
 
@@ -259,7 +259,7 @@ Every size is a step on one ramp. Steps -2 to 1 are fixed; steps 2 to 5 and the 
 - **Name** (`typography.name`, step-name, line-height 1.02, +0.01em): "Anant Shradda" in the first screen only. Six rem is the ceiling. Kept on one line from the desktop breakpoint.
 - **Display** (`typography.display`, step 5, line-height 1.06): the page heading on inner pages (max 16ch), and the large Devanagari words in the name gloss and the "Aditya" passage (line-height 1.3).
 - **Headline** (`typography.headline`, step 4, line-height 1.12, balanced): every section heading, usually held to 14 to 16ch.
-- **Tagline** (`typography.tagline`, step 3, line-height 1.25): the hero line, partner names, links in the phone menu, the Devanagari name above the Latin one.
+- **Tagline** (`typography.tagline`, step 3, line-height 1.25): the hero line, firm names, links in the phone menu, the Devanagari name above the Latin one.
 - **Title** (`typography.title`, step 2, line-height 1.25): item headings, the form title, FAQ questions, the hero fact-strip titles, Marcellus statements inside a list.
 - **Lede** (`typography.lede`, step 1, line-height 1.55, max 36rem): one opening paragraph per section.
 - **Body** (`typography.body`, step 0, line-height 1.65, max 34rem): reading text. Step 0 lifts from 1.0625rem to 1.125rem from 64rem wide, so a line holds about seventy characters at the measure.
@@ -291,7 +291,7 @@ A single centred column (`wrap`, 80rem) with fluid side margins (`gutter`), and 
 
 **Photograph proportions.** A photograph beside text is 4:3 when stacked and turns to a tall 4:5 from 64rem. Tiles stay 4:3. The Bhandup photograph is a full-bleed band (15rem to 34rem high).
 
-**Rows, not boxes.** Lists of facts, promises, questions, partners and contact routes are hairline-ruled rows: a 1px line above each row and one closing line beneath the list. Fact strips on dark open with a gold hairline and divide their columns with dark hairlines.
+**Rows, not boxes.** Lists of facts, promises, questions, firms and contact routes are hairline-ruled rows: a 1px line above each row and one closing line beneath the list. Fact strips on dark open with a gold hairline and divide their columns with dark hairlines.
 
 **Grounds.** The sequence alternates: dark photograph, white, night, mist, white, mist, white, dark photograph, footer. Two light sections may follow each other only if one is white and the other mist.
 

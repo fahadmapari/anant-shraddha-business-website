@@ -32,8 +32,8 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
           <h2 id="about-title" data-reveal>{brand.about.heading}</h2>
           <span class="rule" data-reveal="rule"></span>
           {brand.about.paragraphs.map((text, i) => <p class:list={[i === 0 ? 'lede' : 'measure']} data-reveal>{text}</p>)}
-          <a class="more" href="/past-work/#partners" data-reveal>
-            Meet the partners
+          <a class="more" href="/past-work/#firms" data-reveal>
+            The firms behind the work
             <Icon name="arrow" size={18} />
           </a>
         </div>
