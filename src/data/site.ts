@@ -329,11 +329,14 @@ export const project = {
   /** Measure these from the actual site before publishing. */
   minutes: [
     { place: 'Bhandup station', time: todo('00 min') },
+    { place: 'Nahur station', time: todo('00 min') },
     { place: 'LBS Marg', time: todo('00 min') },
     { place: 'Eastern Express Highway', time: todo('00 min') },
     { place: 'Powai', time: todo('00 min') },
-    { place: 'Mulund', time: todo('00 min') },
+    { place: 'Vikhroli', time: todo('00 min') },
     { place: 'Thane', time: todo('00 min') },
+    { place: 'Airoli', time: todo('00 min') },
+    { place: 'Fortis Hospital, Mulund', time: todo('00 min') },
   ],
 };
 
