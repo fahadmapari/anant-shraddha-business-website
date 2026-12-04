@@ -16,7 +16,7 @@ While `showPlaceholderMarks` is on, a stock picture carries a small "Stock photo
 - **No text, logos, watermarks or signage** inside any picture. The site sets all words itself.
 - **No recognisable buildings by other developers, and no faces.** Hands, silhouettes and distant skylines are fine.
 - **No religious symbols.** Lamps, marigolds and rangoli are welcome; deities and sacred signs are not, so that every family sees its own home.
-- **Until Anant Shradda has a MahaRERA number, no picture may show the proposed building,** inside or out: no tower render, elevation, floor plan, interior, amenity or view from a window.
+- **Until Anant Shraddha has a MahaRERA number, no picture may show the proposed building,** inside or out: no tower render, elevation, floor plan, interior, amenity or view from a window.
 - The first screen and the enquiry band put white words over the left half of the picture under a navy tint. Keep the left half calm and the interest on the right.
 
 ---
@@ -27,7 +27,7 @@ These slots are filled with stock photographs. They can stay, but a picture made
 
 ### `hero-city` — the first screen
 
-- **Where:** behind the name on the home page and the Anant Shradda page, and in the share picture.
+- **Where:** behind the name on the home page and the Anant Shraddha page, and in the share picture.
 - **Size:** 2880 x 1620 px (16:9), JPG.
 - **Now:** a city skyline at first light, by Harsadh Vikhaas Rajesh Kumar.
 
@@ -100,16 +100,16 @@ Do not generate these. A made-up picture of a named, existing building would mis
 
 ## 3. Only after MahaRERA registration
 
-These slots are on the full project page, which stays switched off until the registration number is entered in `src/data/site.ts`. You can preview that page while running the site locally at `/preview/anant-shradda/`; empty slots show a labelled panel.
+These slots are on the full project page, which stays switched off until the registration number is entered in `src/data/site.ts`. You can preview that page while running the site locally at `/preview/anant-shraddha/`; empty slots show a labelled panel.
 
 Everything here represents what buyers are being sold, so it should come from the project architect's drawings and 3D model, not from an image model's imagination.
 
 | Slot | What to supply |
 |---|---|
 | `rera-qr` | The QR code downloaded from the project's MahaRERA page, as `rera-qr.png`. It appears beside the registration number at the top right. |
-| `anant-shradda-hero` | 2880 x 1620 px. The building in early-morning light, three-quarter view from across the road, real neighbours shown faithfully. Keep the top-right corner quiet: the MahaRERA card sits there. |
-| `anant-shradda-model` | A `.glb` exported from the architect's model (under 8 MB), which visitors can rotate, or a still render 1600 x 1200 px. |
-| `anant-shradda-gallery-01` to `-03` | 1600 x 1200 px each. Suggested: the entrance lobby, a typical living room with its view, and the main amenity. Add more by adding rows to `gallery` in `src/data/site.ts`. |
+| `anant-shraddha-hero` | 2880 x 1620 px. The building in early-morning light, three-quarter view from across the road, real neighbours shown faithfully. Keep the top-right corner quiet: the MahaRERA card sits there. |
+| `anant-shraddha-model` | A `.glb` exported from the architect's model (under 8 MB), which visitors can rotate, or a still render 1600 x 1200 px. |
+| `anant-shraddha-gallery-01` to `-03` | 1600 x 1200 px each. Suggested: the entrance lobby, a typical living room with its view, and the main amenity. Add more by adding rows to `gallery` in `src/data/site.ts`. |
 
 ---
 

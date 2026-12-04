@@ -1,7 +1,7 @@
 ---
 /* The full project page. It goes live only once a MahaRERA number is entered
    in src/data/site.ts. Until then it is reachable in `npm run dev` at
-   /preview/anant-shradda/ so the content can be prepared. */
+   /preview/anant-shraddha/ so the content can be prepared. */
 import Icon from './Icon.astro';
 import LocalityBlock from './LocalityBlock.astro';
 import Media from './Media.astro';
@@ -13,7 +13,7 @@ const reraHost = project.rera.website.replace(/^https?:\/\//, '');
 ---
 
 <section class="phero on-dark" aria-labelledby="phero-title">
-  <Media name="anant-shradda-hero" alt="" eager decorative class="phero__media" sizes="100vw">
+  <Media name="anant-shraddha-hero" alt="" eager decorative class="phero__media" sizes="100vw">
     <div class="phero__empty"></div>
   </Media>
   <div class="phero__shade"></div>
@@ -27,7 +27,7 @@ const reraHost = project.rera.website.replace(/^https?:\/\//, '');
         <strong><Ph v={reraNumber} /></strong>
         <a href={project.rera.website} rel="noopener" target="_blank">{reraHost}</a>
       </div>
-      <Media name="rera-qr" alt="MahaRERA QR code for Anant Shradda" fit="contain" class="rera__qr" sizes="96px" tag={false}>
+      <Media name="rera-qr" alt="MahaRERA QR code for Anant Shraddha" fit="contain" class="rera__qr" sizes="96px" tag={false}>
         <span class="rera__qr-empty">QR code</span>
       </Media>
     </aside>
@@ -70,7 +70,7 @@ const reraHost = project.rera.website.replace(/^https?:\/\//, '');
       }
     </div>
     <div data-reveal="image">
-      <Media name="anant-shradda-model" alt="Model of Anant Shradda" class="overview__model" sizes="(min-width: 64rem) 46vw, 92vw" />
+      <Media name="anant-shraddha-model" alt="Model of Anant Shraddha" class="overview__model" sizes="(min-width: 64rem) 46vw, 92vw" />
     </div>
   </div>
 </section>
@@ -244,7 +244,10 @@ const reraHost = project.rera.website.replace(/^https?:\/\//, '');
     font-size: var(--step--2);
   }
 
+  /* A container, so the name can be capped against the width it has: see the
+     same rule in Hero.astro. */
   .phero h1 {
+    container-type: inline-size;
     color: var(--white);
   }
 
@@ -258,6 +261,7 @@ const reraHost = project.rera.website.replace(/^https?:\/\//, '');
   .phero__name {
     display: block;
     font-size: var(--step-name);
+    font-size: min(var(--step-name), 13.2cqi);
     line-height: 1.02;
     letter-spacing: 0.01em;
   }

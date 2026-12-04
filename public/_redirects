@@ -1,0 +1,4 @@
+# The project page was first published under a misspelt address.
+# Anyone holding an old link is sent to the right one.
+/anant-shradda      /anant-shraddha/           301
+/anant-shradda/*    /anant-shraddha/:splat     301

@@ -1,5 +1,5 @@
 ---
-/* The first screen of the home page and of the Anant Shradda page: the city at
+/* The first screen of the home page and of the Anant Shraddha page: the city at
    first light, the name, one line, and the enquiry form ready beside it.
    On a wide screen the photograph fills the whole screen. On a phone it sits
    behind the words only, so it is seen at once, and the form and the strip
@@ -128,7 +128,10 @@ const strip = [
     background: linear-gradient(to top, var(--night) 0%, rgba(3, 26, 38, 0.62) 30%, rgba(3, 26, 38, 0.34) 68%, rgba(3, 26, 38, 0.5) 100%);
   }
 
+  /* The heading is a container so that the name can be sized against the
+     column it sits in (see .hero__name). */
   h1 {
+    container-type: inline-size;
     color: var(--white);
   }
 
@@ -139,10 +142,15 @@ const strip = [
     line-height: 1.35;
   }
 
+  /* "Anant Shraddha" is about 7.4 times as wide as its type size. The second
+     font-size caps it at 13.2% of the column, so the name stays on one line
+     and clear of the enquiry card at every width. A browser without container
+     units keeps the first size. */
   .hero__name {
     display: block;
     margin-top: 0.15rem;
     font-size: var(--step-name);
+    font-size: min(var(--step-name), 13.2cqi);
     line-height: 1.02;
     letter-spacing: 0.01em;
   }

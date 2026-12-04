@@ -1,6 +1,6 @@
 # Aditya Group website
 
-Company website and project showcase for Aditya Group, with the upcoming Anant Shradda (Bhandup, Mumbai) in focus. Built with [Astro](https://astro.build); it compiles to plain HTML and can be hosted anywhere.
+Company website and project showcase for Aditya Group, with the upcoming Anant Shraddha (Bhandup, Mumbai) in focus. Built with [Astro](https://astro.build); it compiles to plain HTML and can be hosted anywhere.
 
 ## Run it
 
@@ -18,10 +18,12 @@ Needs Node 22.12 or newer. Astro is pinned to 7.3.x because newer releases need 
 | Address | What it is |
 |---|---|
 | `/` | Home: the name over the city with the enquiry form beside it, what the name means, the company and its promises, Bhandup, a preview of past work, common questions |
-| `/anant-shradda/` | The project. Until a MahaRERA number is entered it shows only the name and what it means, the locality, "coming soon", what will be published on registration, and the enquiry form |
+| `/anant-shraddha/` | The project. Until a MahaRERA number is entered it shows only the name and what it means, the locality, "coming soon", what will be published on registration, and the enquiry form |
 | `/past-work/` | Projects the partners delivered through their earlier firms, and those firms by name (the partners themselves are not named) |
 | `/contact/` | Phone, WhatsApp, email, office and the enquiry form |
 | `/disclaimer/` | Legal wording (a draft: have a lawyer review it) |
+
+The project page was first published at `/anant-shradda/`, a misspelling. `public/_redirects` tells Netlify to send that old address to `/anant-shraddha/`, so links already shared keep working.
 
 ## Change the words
 
@@ -61,19 +63,19 @@ Then send one test enquiry from the live site and check that it arrives. The bui
 What to expect:
 
 - Every enquiry is listed in the dashboard under Forms, in a form called `enquiry` (the name is `form.name` in `src/data/site.ts`). The forms on the first screen, at the foot of each page and on Contact all go into that one list.
-- Each email has the subject "New enquiry: Anant Shradda, Bhandup" and carries the name, mobile number, email, message, consent, and the page the enquiry was sent from.
+- Each email has the subject "New enquiry: Anant Shraddha, Bhandup" and carries the name, mobile number, email, message, consent, and the page the enquiry was sent from.
 - The form only delivers from the site as deployed on Netlify. In `npm run dev` it pretends to succeed so the thank-you state can be seen.
 
 ## The Bhandup section
 
-The home page and the Anant Shradda page include a section about Bhandup the suburb: its station, roads, the hills and lakes nearby, and what is being built. It describes the suburb, not the project, but shown beside a project that is not yet registered it can read as advertising. It is switched on so that you can see it. Ask your lawyer, then in `src/data/site.ts`:
+The home page and the Anant Shraddha page include a section about Bhandup the suburb: its station, roads, the hills and lakes nearby, and what is being built. It describes the suburb, not the project, but shown beside a project that is not yet registered it can read as advertising. It is switched on so that you can see it. Ask your lawyer, then in `src/data/site.ts`:
 
 - if it may stay before registration, set `localityApprovedByLawyer` to `true`;
 - if not, set `showLocalityBeforeRegistration` to `false`. It returns by itself once the project is registered.
 
 ## Switch on the full project page
 
-Anant Shradda is not yet registered with MahaRERA, so the site shows only its name and what the name means, its locality and "coming soon", and collects interest. It says nothing about the homes themselves. This is deliberate.
+Anant Shraddha is not yet registered with MahaRERA, so the site shows only its name and what the name means, its locality and "coming soon", and collects interest. It says nothing about the homes themselves. This is deliberate.
 
 Once the project is registered:
 
@@ -81,7 +83,7 @@ Once the project is registered:
 2. Save the MahaRERA QR code as `src/assets/media/rera-qr.png`.
 3. Fill in the project details just below it in the same file, and supply the project pictures listed in `ASSETS.md`.
 
-The project page then shows the full version, with the registration number, MahaRERA's web address and the QR code at the top right, and the footer and disclaimer change to the registered wording. To prepare that page beforehand, run `npm run dev` and open `/preview/anant-shradda/`. That preview address does not exist on the live site.
+The project page then shows the full version, with the registration number, MahaRERA's web address and the QR code at the top right, and the footer and disclaimer change to the registered wording. To prepare that page beforehand, run `npm run dev` and open `/preview/anant-shraddha/`. That preview address does not exist on the live site.
 
 ## Before going live
 
@@ -89,6 +91,6 @@ The project page then shows the full version, with the registration number, Maha
 - Switch on form detection and the email notification in Netlify, and send a test enquiry from the live site (see "The enquiry form" above).
 - Set `site` in `astro.config.mjs` to the live web address.
 - Have the partners read the brand copy and the three promises, then set `brand.approvedByPartners` to `true`.
-- Have a lawyer confirm the pre-registration pages as a whole and the disclaimer page, and decide the Bhandup section (above). The line at the top of the Anant Shradda page (`project.teaser`) gives only the name, the company and the locality. An earlier version added "a residential redevelopment"; put that back only if the lawyer agrees it can be said before registration.
-- Decide which stock photographs to keep, then set `stockPhotosApproved` to `true`. They are free to use commercially, but none of them shows Anant Shradda or any Aditya Group building, and the disclaimer says so. Look hardest at the skyline behind the name on the first screen: it is a general view of the city, and no tower in it is the project.
+- Have a lawyer confirm the pre-registration pages as a whole and the disclaimer page, and decide the Bhandup section (above). The line at the top of the Anant Shraddha page (`project.teaser`) gives only the name, the company and the locality. An earlier version added "a residential redevelopment"; put that back only if the lawyer agrees it can be said before registration.
+- Decide which stock photographs to keep, then set `stockPhotosApproved` to `true`. They are free to use commercially, but none of them shows Anant Shraddha or any Aditya Group building, and the disclaimer says so. Look hardest at the skyline behind the name on the first screen: it is a general view of the city, and no tower in it is the project.
 - Check the Bhandup facts against the actual site, in particular "each about five to six kilometres away" for both Powai and Mulund.

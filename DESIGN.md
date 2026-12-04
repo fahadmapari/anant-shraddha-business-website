@@ -187,7 +187,7 @@ This is the premium developer website Mumbai families already recognise, built t
 
 The world is dark and photographic at its edges and plain in its middle. Every page opens on a night-navy band, usually with a photograph under a navy tint, and closes on another; between them sections alternate white and a cool mist. Gold is trim: a short rule under each heading, hairlines that open a strip, tracked capitals, and the main button on dark. Corners are square everywhere. There is one shadow. Structure is carried by hairline rules and wide margins, never by boxes.
 
-The one owned idea is the name and its meaning: अनंत श्रद्धा, set in Rozha One, beside "Anant Shradda" in Marcellus. Everything else is deliberately quiet so that the name, the photograph and the form are what a visitor remembers. Because the firm has not yet supplied its own numbers and pictures, the system also has an honest way of showing what is missing: dotted and dashed gold marks that can be switched off in one place.
+The one owned idea is the name and its meaning: अनंत श्रद्धा, set in Rozha One, beside "Anant Shraddha" in Marcellus. Everything else is deliberately quiet so that the name, the photograph and the form are what a visitor remembers. Because the firm has not yet supplied its own numbers and pictures, the system also has an honest way of showing what is missing: dotted and dashed gold marks that can be switched off in one place.
 
 **Key Characteristics:**
 
@@ -256,7 +256,7 @@ All three are self-hosted. Marcellus and Rozha One ship in a single weight, so h
 
 Every size is a step on one ramp. Steps -2 to 1 are fixed; steps 2 to 5 and the name are fluid.
 
-- **Name** (`typography.name`, step-name, line-height 1.02, +0.01em): "Anant Shradda" in the first screen only. Six rem is the ceiling. Kept on one line from the desktop breakpoint.
+- **Name** (`typography.name`, step-name, line-height 1.02, +0.01em): "Anant Shraddha" in the first screen only. Six rem is the ceiling. Always on one line: the heading is a size container and the name is capped at 13.2% of its column (`min(step-name, 13.2cqi)`), so it shrinks before it can wrap or reach the enquiry card.
 - **Display** (`typography.display`, step 5, line-height 1.06): the page heading on inner pages (max 16ch), and the large Devanagari words in the name gloss and the "Aditya" passage (line-height 1.3).
 - **Headline** (`typography.headline`, step 4, line-height 1.12, balanced): every section heading, usually held to 14 to 16ch.
 - **Tagline** (`typography.tagline`, step 3, line-height 1.25): the hero line, firm names, links in the phone menu, the Devanagari name above the Latin one.

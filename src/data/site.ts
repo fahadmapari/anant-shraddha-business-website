@@ -25,14 +25,14 @@ export const site = {
   showPlaceholderMarks: true,
 
   description:
-    'Aditya Group is a Mumbai real-estate developer whose partners have built homes across Thane, Kalyan and Mumbai. Coming soon: Anant Shradda, Bhandup.',
+    'Aditya Group is a Mumbai real-estate developer whose partners have built homes across Thane, Kalyan and Mumbai. Coming soon: Anant Shraddha, Bhandup.',
 
   contact: {
     phoneDisplay: '+91 98208 06099',
     /** Digits only, with country code, no plus sign. Used for call and WhatsApp links. */
     phoneDigits: '919820806099',
     whatsappDigits: '919820806099',
-    whatsappMessage: 'Hello Aditya Group, I would like to know more about Anant Shradda, Bhandup.',
+    whatsappMessage: 'Hello Aditya Group, I would like to know more about Anant Shraddha, Bhandup.',
     email: 'adityagroup1919@gmail.com',
     officeAddress: [todo('Office address, line one'), todo('Area, City, PIN code')],
     hours: todo('Monday to Saturday, 10 am to 7 pm'),
@@ -64,14 +64,14 @@ export const site = {
   /**
    * Stock photographs stand in wherever Aditya Group has not supplied its own
    * picture (see ASSETS.md). They are free to use, and none of them shows
-   * Anant Shradda. Set this to true once you have looked at each one and are
+   * Anant Shraddha. Set this to true once you have looked at each one and are
    * content for those that remain to go live. Past-project pictures are a
    * separate matter: those must always be the real buildings.
    */
   stockPhotosApproved: false,
 
   nav: [
-    { label: 'Anant Shradda', href: '/anant-shradda/' },
+    { label: 'Anant Shraddha', href: '/anant-shraddha/' },
     { label: 'About', href: '/#about' },
     { label: 'Past Work', href: '/past-work/' },
     { label: 'Contact', href: '/contact/' },
@@ -90,7 +90,7 @@ export const brand = {
   devanagari: 'अनंत श्रद्धा',
   words: [
     { devanagari: 'अनंत', latin: 'Anant', meaning: 'without end' },
-    { devanagari: 'श्रद्धा', latin: 'Shradda', meaning: 'faith' },
+    { devanagari: 'श्रद्धा', latin: 'Shraddha', meaning: 'faith' },
   ],
 
   hero: {
@@ -110,14 +110,14 @@ export const brand = {
     submit: 'Request a call back',
     sending: 'Sending your request',
     note: 'This is not a booking. No payments are being accepted.',
-    thanks: 'We have your number, and a member of our team will call you about Anant Shradda.',
+    thanks: 'We have your number, and a member of our team will call you about Anant Shraddha.',
   },
 
   name: {
     heading: 'A name that is also a promise.',
     paragraphs: [
-      'In Marathi, as in Sanskrit, anant is that which has no end, and shradda is faith: the kind you place in something before you can see it finished.',
-      'Every family that buys a home does exactly that. We chose the name so that we would never forget what we are being trusted with. Anant Shradda carries the Aditya Group name, and it will be held to the meaning of both words.',
+      'In Marathi, as in Sanskrit, anant is that which has no end, and shraddha is faith: the kind you place in something before you can see it finished.',
+      'Every family that buys a home does exactly that. We chose the name so that we would never forget what we are being trusted with. Anant Shraddha carries the Aditya Group name, and it will be held to the meaning of both words.',
     ],
   },
 
@@ -129,7 +129,7 @@ export const brand = {
     heading: 'Years of building homes, under one name.',
     paragraphs: [
       'Aditya Group is led by partners who have spent their working lives building homes in Thane, Kalyan and Mumbai, and handing them over to the families who trusted them.',
-      'Aditya Group is where that experience comes together. Anant Shradda, in Bhandup, carries it forward.',
+      'Aditya Group is where that experience comes together. Anant Shraddha, in Bhandup, carries it forward.',
     ],
     sun: {
       devanagari: 'आदित्य',
@@ -166,7 +166,7 @@ export const brand = {
     heading: 'Before you ask.',
     items: [
       {
-        q: 'When will Anant Shradda be launched?',
+        q: 'When will Anant Shraddha be launched?',
         a: 'As soon as the project is registered with MahaRERA. Register your interest and you will hear from us first.',
       },
       {
@@ -190,7 +190,7 @@ export const brand = {
 
   enquire: {
     heading: 'Leave your number. Hear it from us first.',
-    lede: 'Register your interest in Anant Shradda and a member of our team will call you. When the project is registered and its details are ready, you will be among the first to know.',
+    lede: 'Register your interest in Anant Shraddha and a member of our team will call you. When the project is registered and its details are ready, you will be among the first to know.',
     steps: ['You register your interest.', 'We call to introduce ourselves.', 'You hear first when details are released.'],
   },
 
@@ -257,11 +257,11 @@ export const pastProjects: {
 ];
 
 export const project = {
-  name: 'Anant Shradda',
+  name: 'Anant Shraddha',
   locality: 'Bhandup',
   city: 'Mumbai',
   status: 'Coming soon',
-  href: '/anant-shradda/',
+  href: '/anant-shraddha/',
 
   /**
    * THE SWITCH. While `number` is empty the site shows only the name, the
@@ -274,15 +274,15 @@ export const project = {
     website: 'https://maharera.maharashtra.gov.in',
   },
 
-  /** The Anant Shradda page before registration. */
+  /** The Anant Shraddha page before registration. */
   teaserTagline: 'Coming soon to Bhandup, Mumbai.',
-  teaser: 'Anant Shradda is a project from Aditya Group, proposed for Bhandup, Mumbai.',
-  teaserNote: 'Project details will be published here once Anant Shradda is registered with MahaRERA.',
+  teaser: 'Anant Shraddha is a project from Aditya Group, proposed for Bhandup, Mumbai.',
+  teaserNote: 'Project details will be published here once Anant Shraddha is registered with MahaRERA.',
   today: {
     heading: 'What we can share today, and what follows.',
-    intro: 'Anant Shradda is a proposed project. Until it is registered with MahaRERA, this is everything we are permitted, and willing, to say.',
+    intro: 'Anant Shraddha is a proposed project. Until it is registered with MahaRERA, this is everything we are permitted, and willing, to say.',
     known: [
-      { label: 'Name', value: 'Anant Shradda' },
+      { label: 'Name', value: 'Anant Shraddha' },
       { label: 'Location', value: 'Bhandup, Mumbai' },
       { label: 'Developer', value: 'Aditya Group' },
       { label: 'MahaRERA', value: 'Registration to follow' },
@@ -322,9 +322,9 @@ export const project = {
     todo('Amenity six'),
   ],
   gallery: [
-    { image: 'anant-shradda-gallery-01', caption: todo('Caption one') },
-    { image: 'anant-shradda-gallery-02', caption: todo('Caption two') },
-    { image: 'anant-shradda-gallery-03', caption: todo('Caption three') },
+    { image: 'anant-shraddha-gallery-01', caption: todo('Caption one') },
+    { image: 'anant-shraddha-gallery-02', caption: todo('Caption two') },
+    { image: 'anant-shraddha-gallery-03', caption: todo('Caption three') },
   ],
   /** Measure these from the actual site before publishing. */
   minutes: [
@@ -359,7 +359,7 @@ export const bhandup = {
 
 export const legal = {
   preRegistration:
-    'Anant Shradda is a proposed project and is not yet registered with MahaRERA. Nothing on this website is an advertisement, an offer for sale or an invitation to purchase any unit. Project details will be published only after registration.',
+    'Anant Shraddha is a proposed project and is not yet registered with MahaRERA. Nothing on this website is an advertisement, an offer for sale or an invitation to purchase any unit. Project details will be published only after registration.',
   consent:
     'I authorise Aditya Group and its representatives to contact me by call, SMS, email or WhatsApp about its projects. This consent overrides any DNC or NDNC registration.',
   imagery: 'Images on this website are for representation only.',

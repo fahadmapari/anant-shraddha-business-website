@@ -9,7 +9,7 @@ The site then uses yours and ignores the file in this folder. See ASSETS.md.
 
 | File | Where it appears | What it shows | Photographer | Source |
 |---|---|---|---|---|
-| `hero-city.jpg` | First screen of the home and Anant Shradda pages; the share picture | A city skyline at first light | Harsadh Vikhaas Rajesh Kumar | https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime-1tZQJqFeLBY |
+| `hero-city.jpg` | First screen of the home and Anant Shraddha pages; the share picture | A city skyline at first light | Harsadh Vikhaas Rajesh Kumar | https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime-1tZQJqFeLBY |
 | `name-lamps.jpg` | Beside "A name that is also a promise." | Candles and marigolds floating in a brass bowl | Suhas Hanjar | https://unsplash.com/photos/floating-candles-and-yellow-flowers-durHdsz58J4 |
 | `people-hands.jpg` | About, beside "Years of building homes, under one name." | A hand drawing a plan beside a scale rule | Daniel McCullough | https://unsplash.com/photos/person-drafting-on-blueprint--FPFq_trr2Y |
 | `people-site.jpg` | Beside "What our name commits us to." | Builders on a scaffold at dusk | Abhishek Kirloskar | https://unsplash.com/photos/silhouette-of-people-standing-on-building-during-sunset-ncqwTBV5qCA |
@@ -25,4 +25,4 @@ The site then uses yours and ignores the file in this folder. See ASSETS.md.
 | `past-05.jpg` | Past project 5 (stand-in only) | A concrete wall in raking light | Hannah Busing | https://unsplash.com/photos/white-metal-fence-on-gray-concrete-wall-dvL9yhYU2Ns |
 | `past-06.jpg` | Past project 6 (stand-in only) | A concrete stair with a sunbeam | Declan Sun | https://unsplash.com/photos/concrete-staircase-with-light-and-shadow-jHEcgLUfxxQ |
 
-None of these pictures shows Anant Shradda, its site, or any building by Aditya Group or its partners.
+None of these pictures shows Anant Shraddha, its site, or any building by Aditya Group or its partners.

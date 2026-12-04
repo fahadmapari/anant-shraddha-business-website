@@ -42,15 +42,15 @@ async (page) => {
     ['mobile-first', 390, 844, '/', false],
     ['desktop', 1440, 900, '/', true],
     ['mobile', 390, 844, '/', true],
-    ['project-desktop', 1440, 900, '/anant-shradda/', true],
-    ['project-mobile', 390, 844, '/anant-shradda/', true],
+    ['project-desktop', 1440, 900, '/anant-shraddha/', true],
+    ['project-mobile', 390, 844, '/anant-shraddha/', true],
     ['past-desktop', 1440, 900, '/past-work/', true],
     ['past-mobile', 390, 844, '/past-work/', true],
     ['contact-desktop', 1440, 900, '/contact/', true],
     ['contact-mobile', 390, 844, '/contact/', true],
     ['disclaimer-desktop', 1440, 900, '/disclaimer/', true],
     ['notfound-desktop', 1440, 900, '/no-such-page/', false],
-    ['full-desktop', 1440, 900, '/preview/anant-shradda/', true],
+    ['full-desktop', 1440, 900, '/preview/anant-shraddha/', true],
   ];
   for (const [name, w, h, path, full] of shots) {
     const arrival = await open(w, h, path);

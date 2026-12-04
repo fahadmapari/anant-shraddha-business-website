@@ -7,13 +7,13 @@ import { project } from '../../data/site';
 import Base from '../../layouts/Base.astro';
 
 export function getStaticPaths() {
-  return import.meta.env.DEV ? [{ params: { slug: 'anant-shradda' } }] : [];
+  return import.meta.env.DEV ? [{ params: { slug: 'anant-shraddha' } }] : [];
 }
 ---
 
 <Base title={`Preview: ${project.name} full page`}>
   <p class="preview-note">
-    Preview only. This page goes live at /anant-shradda/ when the MahaRERA number is entered in src/data/site.ts.
+    Preview only. This page goes live at /anant-shraddha/ when the MahaRERA number is entered in src/data/site.ts.
   </p>
   <ProjectFull />
 </Base>
