@@ -28,12 +28,12 @@ export const site = {
     'Aditya Group is a Mumbai real-estate developer whose partners have built homes across Thane, Kalyan and Mumbai. Coming soon: Anant Shradda, Bhandup.',
 
   contact: {
-    phoneDisplay: todo('+91 00000 00000'),
+    phoneDisplay: '+91 98208 06099',
     /** Digits only, with country code, no plus sign. Used for call and WhatsApp links. */
-    phoneDigits: todo('910000000000'),
-    whatsappDigits: todo('910000000000'),
+    phoneDigits: '919820806099',
+    whatsappDigits: '919820806099',
     whatsappMessage: 'Hello Aditya Group, I would like to know more about Anant Shradda, Bhandup.',
-    email: todo('email@example.com'),
+    email: 'adityagroup1919@gmail.com',
     officeAddress: [todo('Office address, line one'), todo('Area, City, PIN code')],
     hours: todo('Monday to Saturday, 10 am to 7 pm'),
   },

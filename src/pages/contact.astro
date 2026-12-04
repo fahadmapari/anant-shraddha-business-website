@@ -7,6 +7,9 @@ import { brand, site } from '../data/site';
 import Base from '../layouts/Base.astro';
 
 const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
+// The address is shown in two halves so that, on a narrow phone, it can only
+// break in front of the "@" and never in the middle of a word.
+const [emailName, emailHost = ''] = site.contact.email.split('@');
 ---
 
 <Base
@@ -38,7 +41,9 @@ const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIC
           <Icon name="mail" size={24} />
           <div>
             <h2 class="caps">Email</h2>
-            <a class="ways__big" href={`mailto:${site.contact.email}`}><Ph v={site.contact.email} /></a>
+            <a class="ways__big ways__big--email" href={`mailto:${site.contact.email}`}
+              ><Ph v={site.contact.email}>{emailName}<wbr />@{emailHost}</Ph></a
+            >
           </div>
         </li>
         <li>
@@ -123,6 +128,14 @@ const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIC
     font-size: var(--step-3);
     font-weight: 500;
     font-variant-numeric: lining-nums tabular-nums;
+  }
+
+  /* An email address can hold figures, and in the heading face a 1 reads as
+     a capital I. It is set in the face used for every other number. */
+  .ways__big--email {
+    font-family: var(--font-figures);
+    font-weight: 500;
+    font-variant-numeric: lining-nums;
   }
 
   address {
