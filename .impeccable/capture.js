@@ -4,30 +4,33 @@ async (page) => {
   const still =
     'html{scrollbar-width:none}*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}';
 
-  // Open a page with motion switched off, every arrival settled and every
-  // photograph loaded, scrolled back to the top.
+  // Open a page the way a visitor meets it, then walk down it so that every
+  // arrival and every photograph happens by itself, and come back to the top.
+  // Nothing is forced. An earlier version switched the arrivals on by hand and
+  // loaded every picture eagerly, and so never noticed that on the real page
+  // the photographs were not arriving at all. What did not arrive is returned.
   async function open(w, h, path) {
     await page.setViewportSize({ width: w, height: h });
-    await page.goto(base + path, { waitUntil: 'domcontentloaded', timeout: 60000 });
+    await page.goto(base + path, { waitUntil: 'load', timeout: 60000 });
+    const overflowAtLoad = await page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
     await page.addStyleTag({ content: still });
-    await page.evaluate(async () => {
-      document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-in'));
-      document.querySelectorAll('img[loading="lazy"]').forEach((i) => {
-        i.loading = 'eager';
-      });
-      await document.fonts.ready;
-      await Promise.all(
-        [...document.images].map((i) =>
-          i.complete && i.naturalWidth
-            ? i.decode().catch(() => null)
-            : new Promise((res) => {
-                i.onload = i.onerror = res;
-              }),
-        ),
-      );
+    await page.evaluate(() => document.fonts.ready);
+    const total = await page.evaluate(() => document.documentElement.scrollHeight);
+    for (let y = 0; y <= total; y += Math.round(h * 0.6)) {
+      await page.evaluate((top) => window.scrollTo(0, top), y);
+      await page.waitForTimeout(180);
+    }
+    await page.waitForFunction(() => [...document.images].every((i) => i.complete), null, { timeout: 30000 }).catch(() => null);
+    const arrival = await page.evaluate(async () => {
+      await Promise.all([...document.images].filter((i) => i.naturalWidth).map((i) => i.decode().catch(() => null)));
       window.scrollTo(0, 0);
+      return {
+        notArrived: document.querySelectorAll('[data-reveal]:not(.is-in)').length,
+        notLoaded: [...document.images].filter((i) => !(i.complete && i.naturalWidth)).length,
+      };
     });
     await page.waitForTimeout(400);
+    return { overflowAtLoad, ...arrival };
   }
 
   const report = [];
@@ -50,14 +53,13 @@ async (page) => {
     ['full-desktop', 1440, 900, '/preview/anant-shradda/', true],
   ];
   for (const [name, w, h, path, full] of shots) {
-    await open(w, h, path);
+    const arrival = await open(w, h, path);
     const info = await page.evaluate(() => ({
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       height: document.documentElement.scrollHeight,
-      broken: [...document.images].filter((i) => !i.naturalWidth).length,
     }));
     await page.screenshot({ path: out + name + '.png', fullPage: full });
-    report.push({ name, ...info });
+    report.push({ name, ...info, ...arrival });
   }
 
   // The hero form: errors, then sent.

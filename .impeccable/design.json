@@ -376,7 +376,7 @@
       },
       {
         "name": "reveal-image",
-        "value": "clip-path inset(0 0 100% 0) to 0 over 1.3s; child scale(1.08) to none over 1.9s",
+        "value": "picture mask-size 100% 0% to 100% 100% over 1.3s and scale(1.08) to none over 1.9s, inside an overflow-hidden frame; the frame is what the scroll observer watches, so it is never itself clipped or hidden",
         "purpose": "A photograph is uncovered from the top and settles."
       },
       {
