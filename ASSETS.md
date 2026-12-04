@@ -40,7 +40,7 @@ These slots are filled with stock photographs. They can stay, but a picture made
 
 > Close photograph, from above and slightly to one side, of a wide brass urli filled with water at dusk. Small lit oil lamps and whole marigold flowers float on the water; their flames reflect in it. The rim of the brass bowl glows warm; everything beyond it falls into deep shadow. Shallow depth of field, rich orange and gold against near-black. No hands, no text, no religious symbols. 4:5.
 
-### `people-hands` — beside "New on the hoarding. Not new to the work."
+### `people-hands` — beside "Years of building homes, under one name."
 
 - **Size:** 2000 x 1333 px (3:2).
 - **Now:** a hand drawing a plan beside a scale rule, by Daniel McCullough.

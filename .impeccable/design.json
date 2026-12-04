@@ -492,7 +492,7 @@
       "name": "Section Heading",
       "kind": "custom",
       "description": "How every section opens: a Marcellus heading, the short gold rule, one lede. Nothing sits above the heading.",
-      "html": "<div class=\"ds-head\"><h2 class=\"ds-head-title\">New on the hoarding. Not new to the work.</h2><span class=\"ds-rule\"></span><p class=\"ds-lede\">One opening paragraph in Mukta, held to a comfortable measure.</p></div>",
+      "html": "<div class=\"ds-head\"><h2 class=\"ds-head-title\">Years of building homes, under one name.</h2><span class=\"ds-rule\"></span><p class=\"ds-lede\">One opening paragraph in Mukta, held to a comfortable measure.</p></div>",
       "css": ".ds-head { font-family: var(--font-body); color: var(--ink); } .ds-head-title { margin: 0; max-width: 15ch; font-family: var(--font-display); font-weight: 400; font-size: var(--step-4); line-height: 1.12; letter-spacing: 0; text-wrap: balance; color: var(--navy); } .ds-rule { display: block; width: 4.5rem; height: 2px; margin-block: 1.6rem; background: var(--gold); } .ds-lede { margin: 0; max-width: 36rem; font-size: var(--step-1); line-height: 1.55; color: var(--ink-soft); }"
     },
     {

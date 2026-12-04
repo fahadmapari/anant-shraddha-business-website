@@ -11,7 +11,7 @@ The site then uses yours and ignores the file in this folder. See ASSETS.md.
 |---|---|---|---|---|
 | `hero-city.jpg` | First screen of the home and Anant Shradda pages; the share picture | A city skyline at first light | Harsadh Vikhaas Rajesh Kumar | https://unsplash.com/photos/aerial-view-of-city-buildings-during-daytime-1tZQJqFeLBY |
 | `name-lamps.jpg` | Beside "A name that is also a promise." | Candles and marigolds floating in a brass bowl | Suhas Hanjar | https://unsplash.com/photos/floating-candles-and-yellow-flowers-durHdsz58J4 |
-| `people-hands.jpg` | About, beside "New on the hoarding." | A hand drawing a plan beside a scale rule | Daniel McCullough | https://unsplash.com/photos/person-drafting-on-blueprint--FPFq_trr2Y |
+| `people-hands.jpg` | About, beside "Years of building homes, under one name." | A hand drawing a plan beside a scale rule | Daniel McCullough | https://unsplash.com/photos/person-drafting-on-blueprint--FPFq_trr2Y |
 | `people-site.jpg` | Beside "What our name commits us to." | Builders on a scaffold at dusk | Abhishek Kirloskar | https://unsplash.com/photos/silhouette-of-people-standing-on-building-during-sunset-ncqwTBV5qCA |
 | `first-light.jpg` | Top of the Contact page and the "page not found" page | Sunrise over hills | Manu Kumar | https://unsplash.com/photos/the-sun-is-setting-over-the-mountains-in-the-distance-eHIGFgiQmj4 |
 | `bhandup-lake.jpg` | Bhandup section, wide picture | A lake and forested hills beside a city, from the air | Zoshua Colah | https://unsplash.com/photos/an-aerial-view-of-a-city-and-a-lake--PocQJe11iU |

@@ -95,11 +95,11 @@ export const brand = {
 
   hero: {
     tagline: 'Faith finds its address in Bhandup.',
-    lede: 'The first address from Aditya Group, by partners who have built homes across Thane, Kalyan and Mumbai. Coming soon.',
+    lede: 'From Aditya Group, whose partners have built homes across Thane, Kalyan and Mumbai. Coming soon.',
     action: 'Register your interest',
     call: 'Call us',
     /** The second and third facts on the strip under the hero. */
-    developer: 'Its first project, by experienced partners',
+    developer: 'Led by experienced partners',
     registration: 'Registration to follow',
   },
 
@@ -116,16 +116,20 @@ export const brand = {
   name: {
     heading: 'A name that is also a promise.',
     paragraphs: [
-      'In Marathi, as in Sanskrit, anant is that which has no end, and shradda is faith: the kind you place in something before it has had the chance to prove itself.',
-      'Every family that buys a home does exactly that. We chose the name so that we would never forget what we are being trusted with. Anant Shradda is the first building to carry the Aditya Group name, and it will be held to the meaning of both words.',
+      'In Marathi, as in Sanskrit, anant is that which has no end, and shradda is faith: the kind you place in something before you can see it finished.',
+      'Every family that buys a home does exactly that. We chose the name so that we would never forget what we are being trusted with. Anant Shradda carries the Aditya Group name, and it will be held to the meaning of both words.',
     ],
   },
 
+  /* Decided on 4 December 2026: the copy does not present Aditya Group as a
+     new company. It leads with the partners' experience instead. It still
+     never says that Aditya Group itself built the earlier projects: those were
+     delivered by the partners through their earlier firms. */
   about: {
-    heading: 'New on the hoarding. Not new to the work.',
+    heading: 'Years of building homes, under one name.',
     paragraphs: [
-      'Aditya Group is a young company with a long memory. Its partners have spent their working lives building homes in Thane, Kalyan and Mumbai, and handing them over to the families who trusted them.',
-      'Aditya Group brings those years under one name. Anant Shradda, in Bhandup, is where it begins.',
+      'Aditya Group is led by partners who have spent their working lives building homes in Thane, Kalyan and Mumbai, and handing them over to the families who trusted them.',
+      'Aditya Group is where that experience comes together. Anant Shradda, in Bhandup, carries it forward.',
     ],
     sun: {
       devanagari: 'आदित्य',
@@ -153,7 +157,7 @@ export const brand = {
 
   past: {
     heading: 'The work that stands behind the name.',
-    lede: 'Aditya Group is new. These buildings are not: each was delivered by our partners through their earlier firms, across Thane, Kalyan and Mumbai.',
+    lede: 'Homes delivered by our partners across Thane, Kalyan and Mumbai, through their earlier firms. This is the experience Aditya Group is built on.',
     partnersHeading: 'The partners.',
     partnersLede: 'The people whose names stand behind every Aditya Group home.',
   },
@@ -267,7 +271,7 @@ export const project = {
 
   /** The Anant Shradda page before registration. */
   teaserTagline: 'Coming soon to Bhandup, Mumbai.',
-  teaser: 'Anant Shradda is the first project from Aditya Group, proposed for Bhandup, Mumbai.',
+  teaser: 'Anant Shradda is a project from Aditya Group, proposed for Bhandup, Mumbai.',
   teaserNote: 'Project details will be published here once Anant Shradda is registered with MahaRERA.',
   today: {
     heading: 'What we can share today, and what follows.',
@@ -275,7 +279,7 @@ export const project = {
     known: [
       { label: 'Name', value: 'Anant Shradda' },
       { label: 'Location', value: 'Bhandup, Mumbai' },
-      { label: 'Developer', value: 'Aditya Group, its first project' },
+      { label: 'Developer', value: 'Aditya Group' },
       { label: 'MahaRERA', value: 'Registration to follow' },
     ],
     laterHeading: 'Published here on the day of registration',
