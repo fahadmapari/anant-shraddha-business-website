@@ -35,7 +35,7 @@ Aditya Group is a new firm, but its partners bring collective real-estate experi
 
 - Pages: home (company plus project in focus), the Anant Shradda project, previous projects / portfolio, and a way to enquire and call from everywhere.
 - **MahaRERA: not applied yet (user, 2026-12-03).** Until a registration number exists the site treats Anant Shradda as coming soon: it collects "register your interest" only, and shows no prices, floor plans, unit counts, possession promises or booking language. A pre-registration disclaimer is shown. Slots for the MahaRERA number and QR code are reserved so the full project details can be switched on later.
-- Enquiry form posts to a pluggable endpoint (service and key not yet chosen). Call and WhatsApp actions use placeholder numbers.
+- The site is hosted on Netlify and the enquiry form is collected by Netlify Forms (form detection and the email notification are set in the Netlify dashboard). Call and WhatsApp actions use placeholder numbers.
 - Undecided / not yet supplied: phone, WhatsApp, email, office address, project address and plot details, configurations, storeys, possession date, deploy target, form service.
 
 ## Brand Commitments

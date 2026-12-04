@@ -37,10 +37,9 @@ As a safety net, `npm run build` stops with a list if `showPlaceholderMarks` is 
 - a past project still has a stock photograph standing in for the real one;
 - stock photographs are still standing in elsewhere and nobody has confirmed they may stay (`stockPhotosApproved`);
 - the brand copy is unapproved;
-- the Bhandup section is showing before registration and no one has decided whether it may (see below);
-- the enquiry form has no access key.
+- the Bhandup section is showing before registration and no one has decided whether it may (see below).
 
-So a made-up number, someone else's building or unapproved wording cannot go live by accident.
+So a made-up number, someone else's building or unapproved wording cannot go live by accident. The build cannot see the Netlify dashboard, so it does not check the enquiry form: see the next section but one.
 
 ## Pictures
 
@@ -50,11 +49,20 @@ To replace a picture, save your own file in `src/assets/media/` using the slot n
 
 The six past-project slots (`past-01` to `past-06`) must be real photographs of the real buildings before launch; the build will not finish without them.
 
-## Connect the enquiry form
+## The enquiry form
 
-The form posts to [Web3Forms](https://web3forms.com) by default. Create a free access key there using the email address that should receive enquiries, and paste it into `form.accessKey` in `src/data/site.ts`. Until then the form shows a "not connected" note, and in `npm run dev` it pretends to succeed so the thank-you state can be seen.
+The site is hosted on Netlify, and [Netlify Forms](https://docs.netlify.com/manage/forms/setup/) collects the enquiries. There is no key to paste and no outside service. Two things are set once, in the Netlify dashboard for this site:
 
-Any service that accepts a JSON POST works: change `form.endpoint`.
+1. **Forms, then "Enable form detection".** Netlify looks for the form each time it deploys the site, so deploy once more after switching this on.
+2. **Forms, then "Submission notifications", then "Add notification".** Choose email and enter the address that should receive enquiries. An address that is not a member of the Netlify team has to confirm once before the emails start.
+
+Then send one test enquiry from the live site and check that it arrives. The build cannot check these two settings for you.
+
+What to expect:
+
+- Every enquiry is listed in the dashboard under Forms, in a form called `enquiry` (the name is `form.name` in `src/data/site.ts`). The forms on the first screen, at the foot of each page and on Contact all go into that one list.
+- Each email has the subject "New enquiry: Anant Shradda, Bhandup" and carries the name, mobile number, email, message, consent, and the page the enquiry was sent from.
+- The form only delivers from the site as deployed on Netlify. In `npm run dev` it pretends to succeed so the thank-you state can be seen.
 
 ## The Bhandup section
 
@@ -77,7 +85,8 @@ The project page then shows the full version, with the registration number, Maha
 
 ## Before going live
 
-- Replace every placeholder, supply the past-project photographs and connect the enquiry form, then turn `showPlaceholderMarks` off. The build tells you if anything is still open.
+- Replace every placeholder and supply the past-project photographs, then turn `showPlaceholderMarks` off. The build tells you if anything is still open.
+- Switch on form detection and the email notification in Netlify, and send a test enquiry from the live site (see "The enquiry form" above).
 - Set `site` in `astro.config.mjs` to the live web address.
 - Have the partners read the brand copy and the three promises, then set `brand.approvedByPartners` to `true`.
 - Have a lawyer confirm the pre-registration pages as a whole and the disclaimer page, and decide the Bhandup section (above). The line at the top of the Anant Shradda page (`project.teaser`) gives only the name, the company and the locality. An earlier version added "a residential redevelopment"; put that back only if the lawyer agrees it can be said before registration.

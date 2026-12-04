@@ -1,7 +1,11 @@
 ---
 /* The enquiry form: a white card with three fields and one button. It appears
    in the first screen of the home and project pages, in the closing band of
-   every page, and on Contact. One script below drives every instance. */
+   every page, and on Contact. One script below drives every instance.
+
+   Netlify Forms collects the enquiries. Netlify finds the form in the built
+   pages by its data-netlify attribute, so every instance carries the same
+   name and the same set of fields, and they all arrive in one list. */
 import { brand, legal, project, site } from '../data/site';
 import Icon from './Icon.astro';
 import Ph from './Ph.astro';
@@ -17,31 +21,31 @@ interface Props {
 }
 
 const { id, heading = brand.form.heading, intro = brand.form.intro, as: Title = 'h2', message = false } = Astro.props;
-const connected = site.form.accessKey.trim().length > 0;
 const where = `${project.name}, ${project.locality}`;
 ---
 
 <div class="enquiry on-white" id={id}>
   <form
     class="enquiry__form"
-    action={site.form.endpoint}
+    name={site.form.name}
     method="POST"
+    data-netlify="true"
+    netlify-honeypot="bot-field"
     data-enquiry
-    data-endpoint={site.form.endpoint}
-    data-key={site.form.accessKey}
     data-label={brand.form.submit}
     data-sending={brand.form.sending}
   >
     <Title class="enquiry__title">{heading}</Title>
     <p class="enquiry__intro">{intro}</p>
 
-    <input type="hidden" name="access_key" value={site.form.accessKey} />
-    <input type="hidden" name="subject" value={`New enquiry: ${where}`} />
-    <input type="hidden" name="from_name" value={`${site.name} website`} />
+    {/* The subject line of the email Netlify sends for each enquiry. */}
+    <input type="hidden" name="subject" data-remove-prefix value={`New enquiry: ${where}`} />
     <input type="hidden" name="project" value={where} />
     <input type="hidden" name="page" value={Astro.url.pathname} />
+    {/* Forms without a message box still send an empty one, so every form has the same fields. */}
+    {!message && <input type="hidden" name="message" value="" />}
     <div class="enquiry__trap" aria-hidden="true">
-      <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
+      <label>Leave this empty <input type="text" name="bot-field" tabindex="-1" autocomplete="off" /></label>
     </div>
 
     <div class="field">
@@ -96,12 +100,6 @@ const where = `${project.name}, ${project.locality}`;
 
     <p class="enquiry__status" data-status role="status" aria-live="polite"></p>
     <p class="enquiry__note">{brand.form.note}</p>
-
-    {
-      !connected && site.showPlaceholderMarks && (
-        <p class="enquiry__setup">Form not connected yet. See the README.</p>
-      )
-    }
   </form>
 
   <div class="enquiry__done" data-done hidden tabindex="-1">
@@ -194,28 +192,28 @@ const where = `${project.name}, ${project.locality}`;
         return;
       }
 
+      // Netlify wants the form's name and the (empty) trap field in what is sent.
+      // getAttribute, because form.name is the field called "name".
       const data = Object.fromEntries(new FormData(form).entries()) as Record<string, string>;
-      if (data.botcheck) return;
-      delete data.botcheck;
+      if (data['bot-field']) return;
+      data['form-name'] = form.getAttribute('name')!;
       data.phone = `+91 ${cleanPhone(phone.value)}`;
 
-      if (!form.dataset.key) {
-        if (import.meta.env.DEV) {
-          console.info('Enquiry form is not connected. This is what would be sent:', data);
-          showDone();
-        } else {
-          showFailure('We could not send this just now. Please call us instead.');
-        }
+      // Netlify only answers on the deployed site. On this computer the form
+      // pretends, so the thank-you state can be seen.
+      if (import.meta.env.DEV) {
+        console.info('Enquiries are only delivered on Netlify. This is what would be sent:', data);
+        showDone();
         return;
       }
 
       button.disabled = true;
       label.textContent = form.dataset.sending!;
       try {
-        const response = await fetch(form.dataset.endpoint!, {
+        const response = await fetch('/', {
           method: 'POST',
-          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-          body: JSON.stringify(data),
+          headers: { 'Content-Type': 'application/x-www-form-urlencoded' },
+          body: new URLSearchParams(data).toString(),
         });
         if (!response.ok) throw new Error(String(response.status));
         showDone();
@@ -372,15 +370,6 @@ const where = `${project.name}, ${project.locality}`;
     color: var(--ink-soft);
     font-size: var(--step--2);
     line-height: 1.5;
-  }
-
-  .enquiry__setup {
-    margin-top: 0.5rem;
-    padding: 0.3rem 0.6rem;
-    border: 1px dashed var(--gold-700);
-    color: var(--ink);
-    font-size: var(--step--2);
-    line-height: 1.45;
   }
 
   /* Sent. */

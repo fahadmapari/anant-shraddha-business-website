@@ -39,13 +39,13 @@ export const site = {
   },
 
   /**
-   * Enquiry form delivery. The default works with Web3Forms: create a free
-   * access key at web3forms.com using the email address that should receive
-   * enquiries, and paste it below. Any service that accepts a JSON POST works.
+   * Enquiry form delivery. The site is hosted on Netlify, and Netlify Forms
+   * collects the enquiries: there is no key to paste here. This is the name
+   * the form appears under in the Netlify dashboard. Form detection and the
+   * email notification are switched on in that dashboard (see the README).
    */
   form: {
-    endpoint: 'https://api.web3forms.com/submit',
-    accessKey: '',
+    name: 'enquiry',
   },
 
   /**
@@ -376,9 +376,9 @@ const stockInUse = slotNames(import.meta.glob('/src/assets/stock/*.{jpg,jpeg,png
 /**
  * Everything that would mislead a visitor if the site went live today: the
  * placeholders that are on a page right now, stock photographs standing in for
- * real buildings, wording nobody has signed off, and an enquiry form with
- * nowhere to send to. Project details count only once the full project page
- * is on.
+ * real buildings, and wording nobody has signed off. Project details count
+ * only once the full project page is on. The enquiry form is not checked
+ * here: Netlify collects it, and its settings live in the Netlify dashboard.
  */
 export function launchBlockers(): string[] {
   const onPages: unknown[] = [site.contact, trackRecord, partners, pastProjects];
@@ -406,9 +406,6 @@ export function launchBlockers(): string[] {
     blockers.push(
       'the Bhandup section is showing before registration: set localityApprovedByLawyer to true once your lawyer agrees, or set showLocalityBeforeRegistration to false',
     );
-  }
-  if (!site.form.accessKey.trim()) {
-    blockers.push('form.accessKey is empty, so the enquiry form has nowhere to send to');
   }
   return blockers;
 }

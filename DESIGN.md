@@ -390,7 +390,7 @@ Every picture is a named slot that shows the best thing it has: the firm's own p
 - **Unsupplied figure:** an empty dashed gold box, 2.25rem tall, where the number would be, with "Not yet supplied" for screen readers and a note that an empty slot is not a zero.
 - **Stand-in photograph:** a small tag in a corner of the picture, "Stock photo · <slot name>", on 82% night navy with a dashed gold border.
 - **Empty picture slot:** a navy panel with a dashed gold-hairline border, "Photograph to come" in tracked capitals and the slot name beneath.
-- **Draft notices:** a dashed deep-gold box at fine-print size (form not connected, draft legal wording).
+- **Draft notices:** a dashed deep-gold box at fine-print size (draft legal wording).
 
 All of these are governed by one switch in the content model, and the production build refuses to run with the marks off while placeholders remain.
 
