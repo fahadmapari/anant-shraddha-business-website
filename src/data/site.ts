@@ -6,8 +6,10 @@
  * `showPlaceholderMarks` is true, so they are easy to spot. Replace the text,
  * remove the todo( ) wrapper, and the mark disappears.
  *
- * `npm run build` refuses to finish while the marks are switched off and a
- * placeholder is still on a page, so a made-up number cannot go live by accident.
+ * `npm run build` refuses to finish while the marks are switched off and
+ * something on a page is still not ready, so a made-up number, a stock
+ * photograph standing in for a real building, or unapproved wording cannot go
+ * live by accident.
  */
 
 const placeholders = new Set<string>();
@@ -23,7 +25,7 @@ export const site = {
   showPlaceholderMarks: true,
 
   description:
-    'Aditya Group is a Mumbai real-estate developer. Its partners have built homes across Thane, Kalyan and Mumbai. Coming soon: Anant Shradda, Bhandup.',
+    'Aditya Group is a Mumbai real-estate developer whose partners have built homes across Thane, Kalyan and Mumbai. Coming soon: Anant Shradda, Bhandup.',
 
   contact: {
     phoneDisplay: todo('+91 00000 00000'),
@@ -46,6 +48,28 @@ export const site = {
     accessKey: '',
   },
 
+  /**
+   * The section about Bhandup the suburb: its station, roads, hills and lakes.
+   * It describes the suburb, not the project, but shown beside a project that
+   * is not yet registered it can read as advertising. It is switched on so you
+   * can see it. Ask your lawyer whether it may stay before registration:
+   *   - if yes, set `localityApprovedByLawyer` to true;
+   *   - if no, set `showLocalityBeforeRegistration` to false.
+   * The launch build stops until one of the two has been done. After
+   * registration the section is always part of the project page.
+   */
+  showLocalityBeforeRegistration: true,
+  localityApprovedByLawyer: false,
+
+  /**
+   * Stock photographs stand in wherever Aditya Group has not supplied its own
+   * picture (see ASSETS.md). They are free to use, and none of them shows
+   * Anant Shradda. Set this to true once you have looked at each one and are
+   * content for those that remain to go live. Past-project pictures are a
+   * separate matter: those must always be the real buildings.
+   */
+  stockPhotosApproved: false,
+
   nav: [
     { label: 'Anant Shradda', href: '/anant-shradda/' },
     { label: 'About', href: '/#about' },
@@ -54,39 +78,133 @@ export const site = {
   ],
 };
 
-/** The partners' combined record. Shown in the hero strip and on Past Work. */
+/**
+ * THE BRAND COPY. Written for the redesign of December 2026. It speaks in the
+ * partners' voice and makes promises in their name, so `npm run build` will not
+ * finish with the placeholder marks switched off until `approvedByPartners` is
+ * set to true. Change any line freely; nothing else depends on the wording.
+ */
+export const brand = {
+  approvedByPartners: false,
+
+  devanagari: 'अनंत श्रद्धा',
+  words: [
+    { devanagari: 'अनंत', latin: 'Anant', meaning: 'without end' },
+    { devanagari: 'श्रद्धा', latin: 'Shradda', meaning: 'faith' },
+  ],
+
+  hero: {
+    tagline: 'Faith finds its address in Bhandup.',
+    lede: 'The first address from Aditya Group, by partners who have built homes across Thane, Kalyan and Mumbai. Coming soon.',
+    action: 'Register your interest',
+    call: 'Call us',
+    /** The second and third facts on the strip under the hero. */
+    developer: 'Its first project, by experienced partners',
+    registration: 'Registration to follow',
+  },
+
+  /** The enquiry form, wherever it appears. */
+  form: {
+    heading: 'Register your interest',
+    intro: 'Be among the first to hear when details are released.',
+    submit: 'Request a call back',
+    sending: 'Sending your request',
+    note: 'This is not a booking. No payments are being accepted.',
+    thanks: 'We have your number, and a member of our team will call you about Anant Shradda.',
+  },
+
+  name: {
+    heading: 'A name that is also a promise.',
+    paragraphs: [
+      'In Marathi, as in Sanskrit, anant is that which has no end, and shradda is faith: the kind you place in something before it has had the chance to prove itself.',
+      'Every family that buys a home does exactly that. We chose the name so that we would never forget what we are being trusted with. Anant Shradda is the first building to carry the Aditya Group name, and it will be held to the meaning of both words.',
+    ],
+  },
+
+  about: {
+    heading: 'New on the hoarding. Not new to the work.',
+    paragraphs: [
+      'Aditya Group is a young company with a long memory. Its partners have spent their working lives building homes in Thane, Kalyan and Mumbai, and handing them over to the families who trusted them.',
+      'Aditya Group brings those years under one name. Anant Shradda, in Bhandup, is where it begins.',
+    ],
+    sun: {
+      devanagari: 'आदित्य',
+      text: 'Aditya is the Sanskrit name for the sun: constant, on time, and the same for everyone. It is a name we mean to live up to.',
+    },
+  },
+
+  promises: {
+    heading: 'What our name commits us to.',
+    items: [
+      {
+        title: 'Registered first, sold second.',
+        text: 'We accept a booking only after a project carries its MahaRERA number, and that number appears wherever the project is named.',
+      },
+      {
+        title: 'Nothing left to the fine print.',
+        text: 'Approvals, areas and agreements are explained in plain language before you sign, with time to read them.',
+      },
+      {
+        title: 'A partner picks up.',
+        text: 'From the first call to the handover, you can reach the people whose names stand behind the company.',
+      },
+    ],
+  },
+
+  past: {
+    heading: 'The work that stands behind the name.',
+    lede: 'Aditya Group is new. These buildings are not: each was delivered by our partners through their earlier firms, across Thane, Kalyan and Mumbai.',
+    partnersHeading: 'The partners.',
+    partnersLede: 'The people whose names stand behind every Aditya Group home.',
+  },
+
+  questions: {
+    heading: 'Before you ask.',
+    items: [
+      {
+        q: 'When will Anant Shradda be launched?',
+        a: 'As soon as the project is registered with MahaRERA. Register your interest and you will hear from us first.',
+      },
+      {
+        q: 'Can I book a home now?',
+        a: 'Not yet. We accept bookings only after registration, and no payment of any kind is being taken today.',
+      },
+      {
+        q: 'What happens after I register my interest?',
+        a: 'A member of our team calls you once, to introduce Aditya Group and to note what you are looking for. After that, you hear from us when there is real news.',
+      },
+      {
+        q: 'Why are there no plans or prices on this website?',
+        a: 'They are published only together with the MahaRERA registration number. That is the law, and it is also our own rule. They will appear here on the day we have it.',
+      },
+      {
+        q: 'Who is behind Aditya Group?',
+        a: 'Partners who have built homes across Thane, Kalyan and Mumbai through their earlier firms. Their past work is shown on this website.',
+      },
+    ],
+  },
+
+  enquire: {
+    heading: 'Leave your number. Hear it from us first.',
+    lede: 'Register your interest in Anant Shradda and a member of our team will call you. When the project is registered and its details are ready, you will be among the first to know.',
+    steps: ['You register your interest.', 'We call to introduce ourselves.', 'You hear first when details are released.'],
+  },
+
+  contact: {
+    heading: 'We would be glad to hear from you.',
+    lede: 'Call, message, or leave your number and we will call you back.',
+  },
+
+  footer: 'A Mumbai developer, built on its partners’ record of homes across Thane, Kalyan and Mumbai.',
+};
+
+/** The partners' combined record. Shown on the home page and on Past Work. */
 export const trackRecord = [
   { value: todo('00+'), label: 'years of combined experience' },
   { value: todo('00'), label: 'projects delivered' },
   { value: todo('0.0 mn'), label: 'sq ft built' },
   { value: '3', label: 'cities: Thane, Kalyan, Mumbai' },
 ];
-
-export const about = {
-  heading: 'A new name. Experienced hands.',
-  paragraphs: [
-    'Aditya Group is a new company. The people behind it are not new to this work.',
-    'Our partners have spent years building homes across Thane, Kalyan and Mumbai. Aditya Group brings that experience together under one name, beginning with Anant Shradda in Bhandup.',
-  ],
-  /**
-   * Draft commitments. These are promises made in the partners' name, so they
-   * stay marked as placeholders until the partners confirm or rewrite them.
-   */
-  commitments: [
-    {
-      title: todo('Registered before we sell'),
-      text: todo('We take bookings only after a project is registered with MahaRERA, and we publish the registration number on this website.'),
-    },
-    {
-      title: todo('Paperwork in plain words'),
-      text: todo('Approvals and agreements are explained clearly, before you sign anything.'),
-    },
-    {
-      title: todo('People you can reach'),
-      text: todo('When you call, you speak to our own team, and the partners stay answerable for every home.'),
-    },
-  ],
-};
 
 export const partners = [
   {
@@ -111,6 +229,7 @@ export type City = 'Thane' | 'Kalyan' | 'Mumbai';
 /**
  * Projects the partners delivered through their earlier firms.
  * Add a photo by saving it as src/assets/media/<image>.jpg (see ASSETS.md).
+ * Until then a stock photograph stands in, and the launch build will not finish.
  */
 export const pastProjects: {
   name: string;
@@ -146,10 +265,28 @@ export const project = {
     website: 'https://maharera.maharashtra.gov.in',
   },
 
-  teaser:
-    'Anant Shradda is the first project from Aditya Group: a residential redevelopment in Bhandup, Mumbai.',
-  teaserNote:
-    'Project details will be published here once Anant Shradda is registered with MahaRERA.',
+  /** The Anant Shradda page before registration. */
+  teaserTagline: 'Coming soon to Bhandup, Mumbai.',
+  teaser: 'Anant Shradda is the first project from Aditya Group, proposed for Bhandup, Mumbai.',
+  teaserNote: 'Project details will be published here once Anant Shradda is registered with MahaRERA.',
+  today: {
+    heading: 'What we can share today, and what follows.',
+    intro: 'Anant Shradda is a proposed project. Until it is registered with MahaRERA, this is everything we are permitted, and willing, to say.',
+    known: [
+      { label: 'Name', value: 'Anant Shradda' },
+      { label: 'Location', value: 'Bhandup, Mumbai' },
+      { label: 'Developer', value: 'Aditya Group, its first project' },
+      { label: 'MahaRERA', value: 'Registration to follow' },
+    ],
+    laterHeading: 'Published here on the day of registration',
+    later: [
+      'The MahaRERA registration number and QR code',
+      'Floor plans and carpet areas',
+      'Specifications and amenities',
+      'Prices and payment terms',
+      'The date of possession',
+    ],
+  },
 
   /* ---- Everything from here down is shown only after registration. ---- */
   headline: todo('One line that says what living here is like.'),
@@ -193,6 +330,32 @@ export const project = {
 
 export const reraRegistered = project.rera.number.trim().length > 0;
 
+/** Whether the Bhandup section is on the pages a visitor sees today. */
+export const showLocality = reraRegistered || site.showLocalityBeforeRegistration;
+
+/** Facts about the suburb itself, checked in December 2026. Not claims about the project. */
+export const bhandup = {
+  heading: 'A forest at its back. The city at its door.',
+  intro:
+    'Bhandup is one of Mumbai’s older suburbs, set between the hills of Sanjay Gandhi National Park and Thane Creek. The factories along LBS Marg have steadily given way to homes, and the roads and metro of the next decade are already being built.',
+  facts: [
+    { icon: 'train', title: 'On the Central line', text: 'Bhandup station sits between Kanjur Marg and Nahur.' },
+    { icon: 'road', title: 'Two arterial roads', text: 'LBS Marg to the west and the Eastern Express Highway to the east.' },
+    { icon: 'pin', title: 'Powai and Mulund', text: 'Each about five to six kilometres away.' },
+    { icon: 'metro', title: 'Being built', text: 'Metro Line 4 along LBS Marg and the Goregaon-Mulund Link Road are under construction.' },
+  ],
+  caption:
+    'Photographs are representative. Facts about the suburb come from public sources and are not a description of the project.',
+};
+
+export const legal = {
+  preRegistration:
+    'Anant Shradda is a proposed project and is not yet registered with MahaRERA. Nothing on this website is an advertisement, an offer for sale or an invitation to purchase any unit. Project details will be published only after registration.',
+  consent:
+    'I authorise Aditya Group and its representatives to contact me by call, SMS, email or WhatsApp about its projects. This consent overrides any DNC or NDNC registration.',
+  imagery: 'Images on this website are for representation only.',
+};
+
 const strings = (value: unknown): string[] =>
   typeof value === 'string'
     ? [value]
@@ -200,13 +363,25 @@ const strings = (value: unknown): string[] =>
       ? Object.values(value).flatMap(strings)
       : [];
 
+const slotNames = (paths: Record<string, unknown>): string[] =>
+  Object.keys(paths).map((path) => path.replace(/^.*\/([^/]+)\.[^.]+$/, '$1'));
+
+/** Photographs Aditya Group has supplied itself (see ASSETS.md). */
+const suppliedMedia = slotNames(import.meta.glob('/src/assets/media/*.{jpg,jpeg,png,webp,avif}'));
+/** Stock photographs still standing in, other than those for past projects. */
+const stockInUse = slotNames(import.meta.glob('/src/assets/stock/*.{jpg,jpeg,png,webp,avif}')).filter(
+  (slot) => !suppliedMedia.includes(slot) && !slot.startsWith('past-'),
+);
+
 /**
  * Everything that would mislead a visitor if the site went live today: the
- * placeholders that are on a page right now, and an enquiry form with nowhere
- * to send to. Project details count only once the full project page is on.
+ * placeholders that are on a page right now, stock photographs standing in for
+ * real buildings, wording nobody has signed off, and an enquiry form with
+ * nowhere to send to. Project details count only once the full project page
+ * is on.
  */
 export function launchBlockers(): string[] {
-  const onPages: unknown[] = [site.contact, trackRecord, about, partners, pastProjects];
+  const onPages: unknown[] = [site.contact, trackRecord, partners, pastProjects];
   if (reraRegistered) {
     const { headline, facts, overview, residences, amenities, gallery, minutes } = project;
     onPages.push([headline, facts, overview, residences, amenities, gallery, minutes]);
@@ -214,13 +389,31 @@ export function launchBlockers(): string[] {
   const blockers = [...new Set(onPages.flatMap(strings).filter(isPlaceholder))].map(
     (value) => `placeholder still in use: "${value}"`,
   );
+  for (const item of pastProjects) {
+    if (!suppliedMedia.includes(item.image)) {
+      blockers.push(`past project photo missing: save the real photograph as src/assets/media/${item.image}.jpg (a stock photo is standing in)`);
+    }
+  }
+  if (stockInUse.length > 0 && !site.stockPhotosApproved) {
+    blockers.push(
+      `stock photographs are still standing in for: ${stockInUse.join(', ')}. Replace them, or set stockPhotosApproved to true to keep them`,
+    );
+  }
+  if (!brand.approvedByPartners) {
+    blockers.push('brand.approvedByPartners is false: the partners have not confirmed the brand copy and the three promises');
+  }
+  if (!reraRegistered && site.showLocalityBeforeRegistration && !site.localityApprovedByLawyer) {
+    blockers.push(
+      'the Bhandup section is showing before registration: set localityApprovedByLawyer to true once your lawyer agrees, or set showLocalityBeforeRegistration to false',
+    );
+  }
   if (!site.form.accessKey.trim()) {
     blockers.push('form.accessKey is empty, so the enquiry form has nowhere to send to');
   }
   return blockers;
 }
 
-/** Stops `npm run build` when the marks are off but placeholders remain. */
+/** Stops `npm run build` when the marks are off but something is not ready. */
 export function assertReadyToLaunch(): void {
   if (site.showPlaceholderMarks || !import.meta.env.PROD) return;
   const blockers = launchBlockers();
@@ -229,29 +422,7 @@ export function assertReadyToLaunch(): void {
     [
       `showPlaceholderMarks is off, but ${blockers.length} thing(s) in src/data/site.ts are not ready to go live:`,
       ...blockers.map((line) => `  - ${line}`),
-      'Replace them, or turn showPlaceholderMarks back on.',
+      'Fix them, or turn showPlaceholderMarks back on.',
     ].join('\n'),
   );
 }
-
-/** Facts about the suburb itself, checked in December 2026. Not claims about the project. */
-export const bhandup = {
-  heading: 'Bhandup, on the Central line.',
-  intro:
-    'One of Mumbai’s older suburbs, between the hills of Sanjay Gandhi National Park and Thane Creek. The factories along LBS Marg have been giving way to homes.',
-  facts: [
-    { icon: 'train', title: 'Bhandup station', text: 'On the Central line, between Kanjur Marg and Nahur.' },
-    { icon: 'road', title: 'Two arterial roads', text: 'LBS Marg on the west side and the Eastern Express Highway on the east.' },
-    { icon: 'pin', title: 'Powai and Mulund', text: 'Each about five to six kilometres away.' },
-    { icon: 'metro', title: 'Being built', text: 'Metro Line 4 along LBS Marg and the Goregaon-Mulund Link Road are under construction.' },
-  ],
-};
-
-export const legal = {
-  preRegistration:
-    'Anant Shradda is a proposed project and is not yet registered with MahaRERA. Nothing on this website is an advertisement, an offer for sale or an invitation to purchase any unit. Project details will be published only after registration.',
-  consent:
-    'I authorise Aditya Group and its representatives to contact me by call, SMS, email or WhatsApp about its projects. This consent overrides any DNC or NDNC registration.',
-  imagery:
-    'Images and illustrations on this website are for representation only.',
-};

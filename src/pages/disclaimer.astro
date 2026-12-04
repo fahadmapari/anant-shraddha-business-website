@@ -1,19 +1,14 @@
 ---
+import PageHead from '../components/PageHead.astro';
 import Ph from '../components/Ph.astro';
 import { project, reraRegistered, site } from '../data/site';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Disclaimer | Aditya Group" band={false}>
-  <section class="page-head on-dark" aria-labelledby="legal-title">
-    <div class="wrap">
-      <h1 id="legal-title">Disclaimer.</h1>
-      <span class="rule"></span>
-      <p class="lede">What this website is, and what it is not.</p>
-    </div>
-  </section>
+  <PageHead id="legal-title" title="Disclaimer." lede="What this website is, and what it is not." />
 
-  <section class="section on-white">
+  <section class="section">
     <div class="wrap prose">
       {
         site.showPlaceholderMarks && (
@@ -58,10 +53,11 @@ import Base from '../layouts/Base.astro';
         are shown to describe the partners' experience and are not projects of Aditya Group.
       </p>
 
-      <h2>Images and maps</h2>
+      <h2>Photographs</h2>
       <p>
-        Images and illustrations are for representation only. Maps are schematic and not to scale. Information about the
-        locality comes from public sources and may change, so please verify it independently.
+        Photographs on this website are for representation only. Unless a caption says otherwise, they are stock
+        photographs and do not show {project.name}, its site, its surroundings or its views. Information about the locality
+        comes from public sources and may change, so please verify it independently.
       </p>
 
       <h2>Your details</h2>
@@ -77,30 +73,33 @@ import Base from '../layouts/Base.astro';
 
 <style>
   .prose {
-    max-width: 44rem;
+    max-width: 46rem;
     margin-inline: auto;
   }
 
   .prose h2 {
     margin-top: 2.75rem;
-    margin-bottom: 0.75rem;
-    font-size: 1.75rem;
+    margin-bottom: 0.8rem;
+    font-size: var(--step-2);
   }
 
   .prose h2:first-of-type {
     margin-top: 0;
   }
 
+  .prose p {
+    color: var(--ink-soft);
+  }
+
   .prose a {
-    color: var(--navy-800);
+    color: var(--navy);
     font-weight: 500;
   }
 
   .prose__draft {
     margin-bottom: 2.5rem;
-    padding: 0.75rem 1rem;
-    border: 1px dashed var(--amber-600);
-    font-size: 0.9375rem;
-    color: var(--ink-soft);
+    padding: 0.9rem 1.1rem;
+    border: 1px dashed var(--gold-700);
+    font-size: var(--step--1);
   }
 </style>

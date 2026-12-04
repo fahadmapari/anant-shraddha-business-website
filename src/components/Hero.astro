@@ -1,0 +1,411 @@
+---
+/* The first screen of the home page and of the Anant Shradda page: the city at
+   first light, the name, one line, and the enquiry form ready beside it.
+   On a wide screen the photograph fills the whole screen. On a phone it sits
+   behind the words only, so it is seen at once, and the form and the strip
+   follow on plain navy. */
+import { brand, project, reraRegistered, site } from '../data/site';
+import EnquiryForm from './EnquiryForm.astro';
+import Icon from './Icon.astro';
+import Media from './Media.astro';
+import Ph from './Ph.astro';
+
+interface Props {
+  tagline?: string;
+  lede?: string;
+  note?: string;
+}
+
+const { tagline = brand.hero.tagline, lede = brand.hero.lede, note } = Astro.props;
+
+const strip = [
+  { title: project.status, text: `${project.locality}, ${project.city}` },
+  { title: site.name, text: brand.hero.developer },
+  { title: 'MahaRERA', text: reraRegistered ? project.rera.number : brand.hero.registration },
+];
+---
+
+<section class="hero on-dark" aria-labelledby="hero-title">
+  <div class="wrap hero__in">
+    <div class="hero__copy">
+      <h1 id="hero-title">
+        <span class="hero__deva" lang="mr">{brand.devanagari}</span>
+        <span class="hero__name">{project.name}</span>
+      </h1>
+      <span class="rule"></span>
+      <p class="hero__tag">{tagline}</p>
+      <p class="hero__lede">{lede}</p>
+      <div class="hero__actions">
+        <a class="btn btn--gold" href="#register" data-to-form>
+          {brand.hero.action}
+          <Icon name="arrow" size={18} />
+        </a>
+        <a class="btn btn--line" href={`tel:+${site.contact.phoneDigits}`}>
+          <Icon name="phone" size={18} />
+          <span><Ph v={site.contact.phoneDigits}>{brand.hero.call}</Ph></span>
+        </a>
+      </div>
+      {note && <p class="hero__note">{note}</p>}
+
+      <div class="hero__bg">
+        <Media name="hero-city" alt="" decorative eager class="hero__photo" sizes="100vw" />
+        <div class="hero__shade"></div>
+      </div>
+    </div>
+
+    <div class="hero__card" id="register">
+      <EnquiryForm id="hero" as="h2" />
+    </div>
+
+    <dl class="hero__strip">
+      {
+        strip.map((item) => (
+          <div>
+            <dt>{item.title}</dt>
+            <dd>{item.text}</dd>
+          </div>
+        ))
+      }
+    </dl>
+  </div>
+</section>
+
+<script>
+  // "Register your interest" brings the form into view and puts the cursor in it.
+  document.querySelectorAll<HTMLAnchorElement>('[data-to-form]').forEach((link) => {
+    link.addEventListener('click', () => {
+      const field = document.getElementById('hero-name');
+      if (field) window.setTimeout(() => field.focus({ preventScroll: true }), 50);
+    });
+  });
+</script>
+
+<style>
+  .hero {
+    --hero-pad: clamp(1.75rem, 4vw, 2.25rem);
+    position: relative;
+    isolation: isolate;
+    display: grid;
+    padding-top: var(--header-h);
+    overflow: hidden;
+  }
+
+  .hero__in {
+    display: grid;
+    gap: 2.75rem;
+    align-content: start;
+    padding-top: var(--hero-pad);
+  }
+
+  /* The photograph. Below the desktop layout it is tied to the words: it runs
+     from the top of the screen to just under them and fades into the navy. */
+  .hero__copy {
+    position: relative;
+  }
+
+  .hero__bg {
+    position: absolute;
+    z-index: -1;
+    top: calc(-1 * (var(--header-h) + var(--hero-pad)));
+    right: calc(-1 * var(--gutter));
+    bottom: -2.5rem;
+    left: calc(-1 * var(--gutter));
+  }
+
+  .hero :global(.hero__photo) {
+    --media-pos: 62% 60%;
+    position: absolute;
+    inset: 0;
+  }
+
+  .hero :global(.media__tag) {
+    z-index: 1;
+  }
+
+  .hero__shade {
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(to top, var(--night) 0%, rgba(3, 26, 38, 0.62) 30%, rgba(3, 26, 38, 0.34) 68%, rgba(3, 26, 38, 0.5) 100%);
+  }
+
+  h1 {
+    color: var(--white);
+  }
+
+  .hero__deva {
+    display: block;
+    color: var(--gold);
+    font-size: var(--step-3);
+    line-height: 1.35;
+  }
+
+  .hero__name {
+    display: block;
+    margin-top: 0.15rem;
+    font-size: var(--step-name);
+    line-height: 1.02;
+    letter-spacing: 0.01em;
+  }
+
+  .hero .rule {
+    margin-block: clamp(1.25rem, 2.4vw, 1.75rem) clamp(1.1rem, 2vw, 1.5rem);
+  }
+
+  .hero__tag {
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: var(--step-3);
+    line-height: 1.25;
+    text-wrap: balance;
+  }
+
+  .hero__lede {
+    max-width: 35rem;
+    margin-top: 0.9rem;
+    color: var(--white);
+    font-size: var(--step-1);
+    line-height: 1.55;
+  }
+
+  .hero__actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 1rem;
+    margin-top: 2rem;
+  }
+
+  .hero__note {
+    max-width: 35rem;
+    margin-top: 1.25rem;
+    color: var(--steel-100);
+    font-size: var(--step--1);
+  }
+
+  .hero__strip {
+    display: grid;
+    margin: 0;
+    padding-bottom: 1.75rem;
+    border-top: 1px solid var(--gold-line);
+  }
+
+  .hero__strip div {
+    padding-block: 1.1rem;
+  }
+
+  .hero__strip div + div {
+    border-top: 1px solid var(--hair-dark);
+  }
+
+  .hero__strip dt {
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: var(--step-2);
+    line-height: 1.25;
+  }
+
+  .hero__strip dd {
+    margin: 0.15rem 0 0;
+    font-size: var(--step--1);
+    line-height: 1.45;
+  }
+
+  /* On a phone the bar fixed to the bottom of the screen already carries
+     Call and Enquire, so the two buttons here would only repeat it. */
+  @media (max-width: 47.99rem) {
+    .hero__actions {
+      display: none;
+    }
+  }
+
+  @media (min-width: 40rem) {
+    .hero__strip {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+    }
+
+    .hero__strip div {
+      padding: 1.25rem 1.75rem 0 0;
+    }
+
+    .hero__strip div + div {
+      padding-left: 1.75rem;
+      border-top: 0;
+      border-left: 1px solid var(--hair-dark);
+    }
+  }
+
+  /* The desktop layout: the photograph fills the screen, the words sit on the
+     left and the form on the right, both hung from the same line so that
+     nothing moves when the form shows an error. */
+  @media (min-width: 64rem) {
+    .hero {
+      --hero-pad: clamp(1.75rem, 6.5vh, 4.25rem);
+      min-height: max(100svh, 43rem);
+    }
+
+    .hero__in {
+      grid-template-columns: minmax(0, 1fr) 26rem;
+      grid-template-rows: 1fr auto;
+      column-gap: clamp(2.5rem, 6vw, 6rem);
+      row-gap: clamp(2rem, 4vw, 3rem);
+      align-content: stretch;
+      align-items: start;
+    }
+
+    .hero__copy {
+      position: static;
+      padding-top: clamp(1rem, 5.5vh, 3.75rem);
+    }
+
+    .hero__bg {
+      z-index: -1;
+      inset: 0;
+    }
+
+    .hero :global(.hero__photo) {
+      --media-pos: 50% 40%;
+    }
+
+    /* Two tints: one from the left for the words, one from below for the strip. */
+    .hero__shade {
+      background:
+        linear-gradient(to top, rgba(3, 26, 38, 0.97) 0%, rgba(3, 26, 38, 0.16) 40%, rgba(3, 26, 38, 0.38) 100%),
+        linear-gradient(90deg, rgba(3, 26, 38, 0.84) 0%, rgba(3, 26, 38, 0.46) 52%, rgba(3, 26, 38, 0.12) 100%);
+    }
+
+    .hero :global(.media__tag) {
+      right: auto;
+      bottom: 0.5rem;
+      left: var(--gutter);
+    }
+
+    .hero__name {
+      white-space: nowrap;
+    }
+
+    .hero__strip {
+      grid-column: 1 / -1;
+      padding-bottom: 3.5rem;
+    }
+  }
+
+  /* A laptop screen is often under 800 pixels tall once the browser's own
+     bars are counted. The form tightens so its button stays in view. */
+  @media (min-width: 64rem) and (max-height: 50rem) {
+    .hero {
+      --hero-pad: 1rem;
+    }
+
+    .hero__in {
+      row-gap: 1.5rem;
+    }
+
+    .hero__copy {
+      padding-top: 1.25rem;
+    }
+
+    .hero__card :global(.enquiry) {
+      padding: 1.35rem 1.6rem 1.25rem;
+    }
+
+    .hero__card :global(.enquiry__intro) {
+      margin-bottom: 0.8rem;
+    }
+
+    .hero__card :global(.field) {
+      margin-bottom: 0.6rem;
+    }
+
+    .hero__card :global(.field input:not([type='checkbox'])) {
+      min-height: 2.6rem;
+      padding-block: 0.4rem;
+    }
+
+    .hero__card :global(.field--check) {
+      margin-block: 0.2rem 0.8rem;
+    }
+
+    .hero__card :global(.btn) {
+      min-height: 3rem;
+    }
+
+    .hero .rule {
+      margin-block: 1rem;
+    }
+
+    .hero__actions {
+      margin-top: 1.5rem;
+    }
+  }
+
+  /* On the shortest laptop screens the optional email field steps aside so
+     the strip of facts stays in view. The form at the foot of the page
+     still offers it. */
+  @media (min-width: 64rem) and (max-height: 44rem) {
+    .hero__card :global(.field:has(input[type='email'])) {
+      display: none;
+    }
+  }
+
+  /* The one authored moment: the photograph settles, then the words, the
+     form and the strip rise into place in turn. */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero :global(.hero__photo img) {
+      animation: hero-settle 3s var(--ease-out) both;
+    }
+
+    .hero__copy > :not(.hero__bg),
+    .hero__card,
+    .hero__strip {
+      animation: hero-rise 1.1s var(--ease-out) both;
+      animation-delay: calc(0.2s + var(--i, 0) * 0.09s);
+    }
+
+    .hero__copy > :nth-child(2) {
+      --i: 1;
+    }
+
+    .hero__copy > :nth-child(3) {
+      --i: 2;
+    }
+
+    .hero__copy > :nth-child(4) {
+      --i: 3;
+    }
+
+    .hero__copy > :nth-child(5) {
+      --i: 4;
+    }
+
+    .hero__copy > :nth-child(6) {
+      --i: 5;
+    }
+
+    .hero__card {
+      --i: 4;
+    }
+
+    .hero__strip {
+      --i: 6;
+    }
+  }
+
+  @keyframes hero-settle {
+    from {
+      transform: scale(1.09);
+    }
+    to {
+      transform: none;
+    }
+  }
+
+  @keyframes hero-rise {
+    from {
+      opacity: 0;
+      transform: translateY(1.25rem);
+    }
+    to {
+      opacity: 1;
+      transform: none;
+    }
+  }
+</style>

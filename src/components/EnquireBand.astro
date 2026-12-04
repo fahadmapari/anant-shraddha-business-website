@@ -1,9 +1,7 @@
 ---
-/* The band that closes every page: the dusk again, darker, with the phone
-   number and the enquiry card. Amber keeps to the rule, the numerals and the
-   one filled button. */
-import { project, site } from '../data/site';
-import ArtDusk from './art/ArtDusk.astro';
+/* The closing band on every page: why to leave a number, what happens next,
+   and the form itself. */
+import { brand, site } from '../data/site';
 import EnquiryForm from './EnquiryForm.astro';
 import Icon from './Icon.astro';
 import Media from './Media.astro';
@@ -13,31 +11,38 @@ const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIC
 ---
 
 <section class="band on-dark" aria-labelledby="band-title">
-  <Media name="hero-dusk" alt="" decorative still tag={false} class="band__media" sizes="100vw">
-    <ArtDusk seed={53} />
-  </Media>
-  <div class="band__scrim"></div>
+  <Media name="enquire-keys" alt="" decorative class="band__photo" sizes="100vw" tagAt="top" position="42% 50%" />
 
   <div class="wrap band__grid">
     <div class="band__copy">
-      <h2 id="band-title" data-reveal="title">Be the first to know about {project.name}.</h2>
+      <h2 id="band-title" data-reveal>{brand.enquire.heading}</h2>
       <span class="rule" data-reveal="rule"></span>
-      <p class="lede" data-reveal>
-        Leave your number and we will call you when there is news to share. Or speak to us today.
-      </p>
-      <div class="band__actions" data-reveal style="--delay: 0.15s">
+      <p class="lede" data-reveal>{brand.enquire.lede}</p>
+
+      <ol class="band__steps" data-reveal>
+        {
+          brand.enquire.steps.map((step) => (
+            <li>
+              <span>{step}</span>
+            </li>
+          ))
+        }
+      </ol>
+
+      <div class="band__actions" data-reveal>
         <a class="band__phone" href={`tel:+${site.contact.phoneDigits}`}>
-          <Icon name="phone" size={26} />
+          <Icon name="phone" size={22} />
           <Ph v={site.contact.phoneDisplay} />
         </a>
-        <a class="btn btn--ghost" href={whatsapp} rel="noopener" target="_blank">
-          <Icon name="chat" size={18} />
+        <a class="more" href={whatsapp} rel="noopener" target="_blank">
           <Ph v={site.contact.whatsappDigits}>WhatsApp us</Ph>
+          <Icon name="arrow" size={18} />
         </a>
       </div>
     </div>
-    <div class="band__form">
-      <EnquiryForm id="enquire" />
+
+    <div class="band__form" data-reveal style="--delay: 0.15s">
+      <EnquiryForm id="enquire" as="h3" />
     </div>
   </div>
 </section>
@@ -47,69 +52,100 @@ const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIC
     position: relative;
     isolation: isolate;
     padding-block: var(--section);
-    background: var(--navy-950);
     overflow: hidden;
   }
 
-  .band :global(.band__media),
-  .band__scrim {
+  .band :global(.band__photo) {
     position: absolute;
     inset: 0;
     z-index: -1;
   }
 
-  /* Heavier than the hero's scrim: this is a navy ground with the last of the
-     light on the horizon, not a second hero. */
-  .band__scrim {
-    background:
-      linear-gradient(90deg, rgba(3, 26, 38, 0.72) 0%, rgba(3, 26, 38, 0.3) 60%, rgba(3, 26, 38, 0.55) 100%),
-      linear-gradient(180deg, rgba(3, 26, 38, 0.96) 0%, rgba(3, 26, 38, 0.74) 48%, rgba(3, 26, 38, 0.6) 78%, rgba(3, 26, 38, 0.92) 100%);
+  .band :global(.media__tag) {
+    z-index: 1;
+  }
+
+  .band :global(.band__photo)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(3, 26, 38, 0.95) 0%, rgba(3, 26, 38, 0.8) 46%, rgba(3, 26, 38, 0.46) 100%);
   }
 
   .band__grid {
     display: grid;
     gap: 3rem;
-    align-items: center;
   }
 
-  .band h2 {
-    max-width: 14ch;
+  .band__copy h2 {
+    max-width: 15ch;
   }
 
-  .band .lede {
+  .band__copy .lede {
+    color: var(--white);
+  }
+
+  /* What happens next: three short lines, numbered in gold. */
+  .band__steps {
+    display: grid;
+    margin: 2rem 0 0;
+    padding: 0;
     max-width: 30rem;
+    list-style: none;
+    counter-reset: step;
+    border-bottom: 1px solid var(--hair-dark);
+  }
+
+  .band__steps li {
+    display: grid;
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    align-items: baseline;
+    padding-block: 0.85rem;
+    border-top: 1px solid var(--hair-dark);
+    color: var(--white);
+    counter-increment: step;
+  }
+
+  .band__steps li::before {
+    content: counter(step);
+    color: var(--gold);
+    font-family: var(--font-figures);
+    font-weight: 500;
+    font-size: var(--step-2);
+    line-height: 1;
   }
 
   .band__actions {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 1.25rem 2rem;
-    margin-top: 2rem;
+    gap: 1.25rem 2.25rem;
+    margin-top: 2.25rem;
   }
 
   .band__phone {
     display: inline-flex;
     align-items: center;
     gap: 0.75rem;
-    color: var(--amber-500);
-    font-family: var(--font-figures);
+    color: var(--gold);
+    font-size: var(--step-3);
     font-weight: 500;
     font-variant-numeric: lining-nums tabular-nums;
-    font-size: clamp(1.75rem, 3.6vw, 2.5rem);
     line-height: 1.1;
     text-decoration: none;
     white-space: nowrap;
+    transition: color 0.35s var(--ease-out);
   }
 
   .band__phone:hover {
-    color: var(--white);
+    color: var(--gold-300);
   }
 
-  @media (min-width: 60rem) {
+  @media (min-width: 64rem) {
     .band__grid {
       grid-template-columns: minmax(0, 1fr) 26rem;
-      gap: clamp(3rem, 7vw, 6rem);
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: center;
     }
   }
 </style>

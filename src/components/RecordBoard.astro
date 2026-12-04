@@ -1,0 +1,80 @@
+---
+/* The partners' record, as a short ledger: the figure first, then what it
+   counts. A figure the partners have supplied is set in gold. One they have
+   not is an empty outlined slot, so a placeholder can never be read as a
+   zero. What is known is listed first. */
+import { isPlaceholder, trackRecord } from '../data/site';
+
+const rows = [...trackRecord].sort((a, b) => Number(isPlaceholder(a.value)) - Number(isPlaceholder(b.value)));
+---
+
+<dl class="record" aria-label="The partners' record">
+  {
+    rows.map((item) => (
+      <div>
+        <dt>{item.label}</dt>
+        <dd>
+          {isPlaceholder(item.value) ? (
+            <span class="record__blank">
+              <span class="sr-only">Not yet supplied</span>
+            </span>
+          ) : (
+            item.value
+          )}
+        </dd>
+      </div>
+    ))
+  }
+</dl>
+
+<style>
+  /* Set for a light ground by default; on a dark one the inks swap. */
+  .record {
+    --record-hair: var(--line);
+    --record-figure: var(--navy);
+    --record-blank: var(--gold-700);
+    display: grid;
+    grid-template-columns: minmax(4.5rem, max-content) minmax(0, 1fr);
+    column-gap: clamp(1.1rem, 3vw, 2rem);
+    margin: 0;
+    border-bottom: 1px solid var(--record-hair);
+  }
+
+  :global(.on-dark) .record,
+  :global(.on-navy) .record {
+    --record-hair: var(--hair-dark);
+    --record-figure: var(--gold);
+    --record-blank: var(--gold-line);
+  }
+
+  .record div {
+    display: grid;
+    grid-template-columns: subgrid;
+    grid-column: 1 / -1;
+    align-items: center;
+    padding-block: 0.95rem;
+    border-top: 1px solid var(--record-hair);
+  }
+
+  .record dd {
+    order: -1;
+    margin: 0;
+    color: var(--record-figure);
+    font-family: var(--font-figures);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    font-size: var(--step-3);
+    line-height: 1.1;
+    white-space: nowrap;
+  }
+
+  .record dt {
+    line-height: 1.4;
+  }
+
+  .record__blank {
+    display: block;
+    height: 2.25rem;
+    border: 1px dashed var(--record-blank);
+  }
+</style>

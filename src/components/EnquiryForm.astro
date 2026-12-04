@@ -1,6 +1,8 @@
 ---
-/* The enquiry form. One script below drives every instance on the page. */
-import { legal, project, site } from '../data/site';
+/* The enquiry form: a white card with three fields and one button. It appears
+   in the first screen of the home and project pages, in the closing band of
+   every page, and on Contact. One script below drives every instance. */
+import { brand, legal, project, site } from '../data/site';
 import Icon from './Icon.astro';
 import Ph from './Ph.astro';
 
@@ -8,16 +10,18 @@ interface Props {
   /** Unique per form on a page; used to build field ids. */
   id: string;
   heading?: string;
+  intro?: string;
+  /** Heading level for the form's title. */
+  as?: 'h2' | 'h3';
   message?: boolean;
-  /** The card pinned in a first viewport: name, mobile, consent and the button. */
-  compact?: boolean;
 }
 
-const { id, heading = 'Register your interest', message = false, compact = false } = Astro.props;
+const { id, heading = brand.form.heading, intro = brand.form.intro, as: Title = 'h2', message = false } = Astro.props;
 const connected = site.form.accessKey.trim().length > 0;
+const where = `${project.name}, ${project.locality}`;
 ---
 
-<div class:list={['enquiry on-white', { 'enquiry--compact': compact }]} id={id}>
+<div class="enquiry on-white" id={id}>
   <form
     class="enquiry__form"
     action={site.form.endpoint}
@@ -25,22 +29,24 @@ const connected = site.form.accessKey.trim().length > 0;
     data-enquiry
     data-endpoint={site.form.endpoint}
     data-key={site.form.accessKey}
+    data-label={brand.form.submit}
+    data-sending={brand.form.sending}
   >
-    <h2 class="enquiry__title">{heading}</h2>
-    <p class="enquiry__sub">{project.name}, {project.locality}</p>
+    <Title class="enquiry__title">{heading}</Title>
+    <p class="enquiry__intro">{intro}</p>
 
     <input type="hidden" name="access_key" value={site.form.accessKey} />
-    <input type="hidden" name="subject" value={`New enquiry: ${project.name}, ${project.locality}`} />
+    <input type="hidden" name="subject" value={`New enquiry: ${where}`} />
     <input type="hidden" name="from_name" value={`${site.name} website`} />
-    <input type="hidden" name="project" value={`${project.name}, ${project.locality}`} />
+    <input type="hidden" name="project" value={where} />
     <input type="hidden" name="page" value={Astro.url.pathname} />
     <div class="enquiry__trap" aria-hidden="true">
       <label>Leave this empty <input type="checkbox" name="botcheck" tabindex="-1" autocomplete="off" /></label>
     </div>
 
     <div class="field">
-      <label for={`${id}-name`}>Full name</label>
-      <input id={`${id}-name`} name="name" type="text" autocomplete="name" required aria-describedby={`${id}-name-error`} />
+      <label for={`${id}-name`}>Name</label>
+      <input id={`${id}-name`} name="name" type="text" autocomplete="name" maxlength="60" required aria-describedby={`${id}-name-error`} />
       <p class="field__error" id={`${id}-name-error`} hidden></p>
     </div>
 
@@ -59,23 +65,19 @@ const connected = site.form.accessKey.trim().length > 0;
       <p class="field__error" id={`${id}-phone-error`} hidden></p>
     </div>
 
-    {
-      !compact && (
-        <div class="field">
-          <label for={`${id}-email`}>
-            Email <span class="field__optional">optional</span>
-          </label>
-          <input id={`${id}-email`} name="email" type="email" autocomplete="email" aria-describedby={`${id}-email-error`} />
-          <p class="field__error" id={`${id}-email-error`} hidden />
-        </div>
-      )
-    }
+    <div class="field">
+      <label for={`${id}-email`}>
+        Email <span class="field__optional">(optional)</span>
+      </label>
+      <input id={`${id}-email`} name="email" type="email" autocomplete="email" aria-describedby={`${id}-email-error`} />
+      <p class="field__error" id={`${id}-email-error`} hidden></p>
+    </div>
 
     {
       message && (
         <div class="field">
           <label for={`${id}-message`}>
-            Message <span class="field__optional">optional</span>
+            Message <span class="field__optional">(optional)</span>
           </label>
           <textarea id={`${id}-message`} name="message" rows="3" />
         </div>
@@ -88,24 +90,24 @@ const connected = site.form.accessKey.trim().length > 0;
       <p class="field__error" id={`${id}-consent-error`} hidden></p>
     </div>
 
-    <button class="btn btn--primary btn--block" type="submit" data-submit>
-      <span data-submit-label>Request a call back</span>
-      <Icon name="arrow" size={18} />
+    <button class="btn btn--navy btn--block" type="submit" data-submit>
+      <span data-submit-label>{brand.form.submit}</span>
     </button>
 
     <p class="enquiry__status" data-status role="status" aria-live="polite"></p>
+    <p class="enquiry__note">{brand.form.note}</p>
 
     {
       !connected && site.showPlaceholderMarks && (
-        <p class="enquiry__setup">Form not connected yet. Add the access key in src/data/site.ts.</p>
+        <p class="enquiry__setup">Form not connected yet. See the README.</p>
       )
     }
   </form>
 
   <div class="enquiry__done" data-done hidden tabindex="-1">
     <span class="enquiry__tick"><Icon name="check" size={26} /></span>
-    <h2 class="enquiry__title" data-done-title>Thank you.</h2>
-    <p>We have your number and will call you about {project.name}.</p>
+    <Title class="enquiry__title" data-done-title>Thank you.</Title>
+    <p>{brand.form.thanks}</p>
     <p class="enquiry__call">
       Prefer to talk now? <a href={`tel:+${site.contact.phoneDigits}`}><Ph v={site.contact.phoneDisplay} /></a>
     </p>
@@ -208,7 +210,7 @@ const connected = site.form.accessKey.trim().length > 0;
       }
 
       button.disabled = true;
-      label.textContent = 'Sending';
+      label.textContent = form.dataset.sending!;
       try {
         const response = await fetch(form.dataset.endpoint!, {
           method: 'POST',
@@ -221,7 +223,7 @@ const connected = site.form.accessKey.trim().length > 0;
         showFailure('That did not go through. Check your connection and try again, or call us.');
       } finally {
         button.disabled = false;
-        label.textContent = 'Request a call back';
+        label.textContent = form.dataset.label!;
       }
     });
   });
@@ -229,22 +231,30 @@ const connected = site.form.accessKey.trim().length > 0;
 
 <style>
   .enquiry {
-    padding: clamp(1.5rem, 3vw, 2.25rem);
-    border-top: 3px solid var(--amber-500);
+    padding: clamp(1.5rem, 2.6vw, 2rem);
     box-shadow: var(--shadow-card);
     scroll-margin-top: calc(var(--header-h) + 1.5rem);
   }
 
-  .enquiry__title {
-    font-size: 1.75rem;
-    color: var(--navy-800);
+  .enquiry :global(.enquiry__title) {
+    font-size: var(--step-2);
+    line-height: 1.2;
   }
 
-  .enquiry__sub {
+  .enquiry__intro {
     margin-top: 0.35rem;
-    margin-bottom: 1.25rem;
+    margin-bottom: 1.1rem;
     color: var(--ink-soft);
-    font-size: 0.9375rem;
+    font-size: var(--step--1);
+    line-height: 1.5;
+  }
+
+  .enquiry__form {
+    display: grid;
+  }
+
+  .enquiry__form[hidden] {
+    display: none;
   }
 
   .enquiry__trap {
@@ -256,37 +266,36 @@ const connected = site.form.accessKey.trim().length > 0;
   }
 
   .field {
-    margin-bottom: 1rem;
+    display: grid;
+    gap: 0.3rem;
+    margin-bottom: 0.8rem;
   }
 
   .field label {
-    display: block;
-    margin-bottom: 0.35rem;
-    font-size: 0.875rem;
+    font-size: var(--step--1);
     font-weight: 600;
-    color: var(--ink);
+    line-height: 1.35;
   }
 
   .field__optional {
-    font-weight: 400;
     color: var(--ink-soft);
+    font-weight: 400;
   }
 
-  .field input[type='text'],
-  .field input[type='tel'],
-  .field input[type='email'],
+  .field input:not([type='checkbox']),
   .field textarea {
     width: 100%;
     min-height: 3rem;
-    padding: 0.7rem 0.9rem;
-    border: 1px solid var(--steel-200);
-    border-radius: 2px;
+    padding: 0.6rem 0.85rem;
+    border: 1px solid var(--field-line);
+    border-radius: 0;
     background: var(--white);
     color: var(--ink);
     font: inherit;
+    line-height: 1.4;
     transition:
-      border-color 0.2s var(--ease-out),
-      box-shadow 0.2s var(--ease-out);
+      border-color 0.25s var(--ease-out),
+      box-shadow 0.25s var(--ease-out);
   }
 
   .field textarea {
@@ -294,53 +303,52 @@ const connected = site.form.accessKey.trim().length > 0;
   }
 
   .field input::placeholder {
-    color: #5b7482;
+    color: var(--ink-soft);
   }
 
-  .field input:hover,
+  .field input:not([type='checkbox']):hover,
   .field textarea:hover {
-    border-color: var(--steel-500);
+    border-color: var(--navy);
   }
 
-  .field input:focus-visible,
+  .field input:not([type='checkbox']):focus-visible,
   .field textarea:focus-visible {
     outline: none;
-    border-color: var(--navy-800);
-    box-shadow: 0 0 0 3px rgba(248, 168, 0, 0.45);
+    border-color: var(--navy);
+    box-shadow: inset 0 0 0 1px var(--navy), 0 0 0 3px var(--gold-line);
   }
 
   .field input[aria-invalid='true'] {
     border-color: var(--danger);
+    box-shadow: inset 0 0 0 1px var(--danger);
   }
 
   .field__error {
-    margin-top: 0.35rem;
     color: var(--danger);
-    font-size: 0.875rem;
+    font-size: var(--step--1);
+    font-weight: 500;
     line-height: 1.4;
   }
 
   .field--check {
-    display: grid;
-    grid-template-columns: auto 1fr;
-    column-gap: 0.7rem;
+    grid-template-columns: auto minmax(0, 1fr);
     align-items: start;
-    margin-bottom: 1.4rem;
+    gap: 0.3rem 0.75rem;
+    margin-block: 0.35rem 1.15rem;
   }
 
   .field--check input {
-    width: 1.15rem;
-    height: 1.15rem;
-    margin: 0.2rem 0 0;
-    accent-color: var(--navy-800);
+    width: 1.2rem;
+    height: 1.2rem;
+    margin: 0.15rem 0 0;
+    accent-color: var(--navy);
   }
 
   .field--check label {
-    margin: 0;
-    font-size: 0.8125rem;
+    color: var(--ink-soft);
+    font-size: var(--step--2);
     font-weight: 400;
     line-height: 1.5;
-    color: var(--ink-soft);
   }
 
   .field--check .field__error {
@@ -352,87 +360,87 @@ const connected = site.form.accessKey.trim().length > 0;
   }
 
   .enquiry__status {
-    margin-top: 0.9rem;
-    font-size: 0.9375rem;
+    margin-top: 0.85rem;
     color: var(--danger);
+    font-size: var(--step--1);
+    font-weight: 500;
+    line-height: 1.45;
+  }
+
+  .enquiry__note {
+    margin-top: 0.85rem;
+    color: var(--ink-soft);
+    font-size: var(--step--2);
+    line-height: 1.5;
   }
 
   .enquiry__setup {
-    margin-top: 0.9rem;
-    padding: 0.5rem 0.7rem;
-    border: 1px dashed var(--amber-600);
-    font-size: 0.8125rem;
+    margin-top: 0.5rem;
+    padding: 0.3rem 0.6rem;
+    border: 1px dashed var(--gold-700);
+    color: var(--ink);
+    font-size: var(--step--2);
     line-height: 1.45;
-    color: var(--ink-soft);
   }
 
+  /* Sent. */
   .enquiry__done {
-    padding-block: 1.5rem;
+    display: grid;
+    gap: 0.75rem;
+    padding-block: 0.5rem;
     outline: none;
   }
 
-  .enquiry__done p {
-    margin-top: 0.75rem;
-    color: var(--ink-soft);
+  .enquiry__done[hidden] {
+    display: none;
   }
 
   .enquiry__tick {
-    display: inline-grid;
+    display: grid;
     place-items: center;
     width: 3.25rem;
     height: 3.25rem;
-    margin-bottom: 1.25rem;
-    border-radius: 50%;
-    background: var(--navy-800);
-    color: var(--amber-500);
+    margin-bottom: 0.4rem;
+    border: 1px solid var(--gold-700);
+    color: var(--gold-700);
+  }
+
+  .enquiry__done p {
+    color: var(--ink-soft);
   }
 
   .enquiry__call a {
-    color: var(--navy-800);
+    color: var(--navy);
     font-weight: 600;
-    white-space: nowrap;
+    font-variant-numeric: lining-nums tabular-nums;
   }
 
-  /* A laptop screen is often only 620 to 700 pixels tall once the browser's
-     own bars are counted. The pinned card tightens so its button stays in view. */
-  @media (min-width: 60rem) and (max-height: 46rem) {
-    .enquiry--compact {
-      padding: 1.5rem;
+  @media (prefers-reduced-motion: no-preference) {
+    .enquiry__done:not([hidden]) > * {
+      animation: done-in 0.8s var(--ease-out) both;
     }
 
-    .enquiry--compact .enquiry__title {
-      font-size: 1.5rem;
+    .enquiry__done:not([hidden]) > :nth-child(2) {
+      animation-delay: 0.08s;
     }
 
-    .enquiry--compact .enquiry__sub {
-      margin-bottom: 0.9rem;
+    .enquiry__done:not([hidden]) > :nth-child(3) {
+      animation-delay: 0.16s;
     }
 
-    .enquiry--compact .field {
-      margin-bottom: 0.75rem;
+    .enquiry__done:not([hidden]) > :nth-child(4) {
+      animation-delay: 0.24s;
     }
+  }
 
-    .enquiry--compact .field label {
-      margin-bottom: 0.25rem;
+  @keyframes done-in {
+    from {
+      opacity: 0;
+      transform: translateY(0.75rem);
     }
-
-    .enquiry--compact .field input[type='text'],
-    .enquiry--compact .field input[type='tel'] {
-      min-height: 2.75rem;
-      padding-block: 0.55rem;
-    }
-
-    .enquiry--compact .field--check {
-      margin-bottom: 1rem;
-    }
-
-    .enquiry--compact :global(.btn) {
-      min-height: 3rem;
-    }
-
-    .enquiry--compact .enquiry__setup {
-      margin-top: 0.7rem;
-      padding: 0.4rem 0.6rem;
+    to {
+      opacity: 1;
+      transform: none;
     }
   }
 </style>

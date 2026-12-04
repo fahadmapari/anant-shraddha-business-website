@@ -17,25 +17,38 @@ Needs Node 22.12 or newer. Astro is pinned to 7.3.x because newer releases need 
 
 | Address | What it is |
 |---|---|
-| `/` | Home: the project, the company, a preview of past work |
-| `/anant-shradda/` | The project. Until a MahaRERA number is entered it shows only the name, the locality, "coming soon" and the enquiry form |
+| `/` | Home: the name over the city with the enquiry form beside it, what the name means, the company and its promises, Bhandup, a preview of past work, common questions |
+| `/anant-shradda/` | The project. Until a MahaRERA number is entered it shows only the name and what it means, the locality, "coming soon", what will be published on registration, and the enquiry form |
 | `/past-work/` | Projects the partners delivered through their earlier firms, and the partners |
 | `/contact/` | Phone, WhatsApp, email, office and the enquiry form |
 | `/disclaimer/` | Legal wording (a draft: have a lawyer review it) |
 
 ## Change the words
 
-Every piece of content is in **`src/data/site.ts`**: phone numbers, the track-record figures, partners, past projects, project details and legal lines.
+Every piece of content is in **`src/data/site.ts`**: phone numbers, the brand copy, the track-record figures, partners, past projects, project details, the Bhandup facts and the legal lines.
 
-Anything wrapped in `todo('...')` is a placeholder. On the site it has a dotted amber underline. Replace the text and remove the `todo( )` wrapper, and the underline goes away. When everything is filled in, set `showPlaceholderMarks` to `false`.
+Anything wrapped in `todo('...')` is a placeholder. On the site it has a dotted gold underline. Replace the text and remove the `todo( )` wrapper, and the underline goes away. The Call and WhatsApp links are placeholders too (`phoneDigits` and `whatsappDigits`). A track-record figure that is still a placeholder shows as an empty outlined slot, so it can never be read as a zero. When everything is filled in, set `showPlaceholderMarks` to `false`.
 
-The Call and WhatsApp links are placeholders too (`phoneDigits` and `whatsappDigits`), and so are the three "how we work" commitments on the home page: they are promises made in the partners' name, so keep the wrapper until the partners have agreed the wording.
+The brand copy (`brand` in the same file) is everything written in the partners' voice: the tagline "Faith finds its address in Bhandup.", what the two words of the name mean, the passage about the company, the three promises ("Registered first, sold second." and the others), the questions and answers, and the wording around the form. It makes no claim about the homes, but it speaks for the partners and makes promises in their name, so it carries its own switch: set `brand.approvedByPartners` to `true` once they have read and agreed it. Change any line freely first.
 
-As a safety net, `npm run build` stops with a list if `showPlaceholderMarks` is off while a placeholder is still on a page, or while the enquiry form has no access key. A made-up number cannot go live by accident.
+As a safety net, `npm run build` stops with a list if `showPlaceholderMarks` is off while any of these is true:
 
-## Add pictures and 3D
+- a placeholder is still on a page;
+- a past project still has a stock photograph standing in for the real one;
+- stock photographs are still standing in elsewhere and nobody has confirmed they may stay (`stockPhotosApproved`);
+- the brand copy is unapproved;
+- the Bhandup section is showing before registration and no one has decided whether it may (see below);
+- the enquiry form has no access key.
 
-Save files in `src/assets/media/` using the slot names listed in **`ASSETS.md`**, which also has the prompts for generating them. No code changes needed.
+So a made-up number, someone else's building or unapproved wording cannot go live by accident.
+
+## Pictures
+
+The site is built around photographs. Until Aditya Group supplies its own, free stock photographs stand in: they are in `src/assets/stock/`, with the photographers credited in `src/assets/stock/CREDITS.md`. While `showPlaceholderMarks` is on, each one carries a small "Stock photo" tag naming its slot.
+
+To replace a picture, save your own file in `src/assets/media/` using the slot name (for example `hero-city.jpg`). The site then uses yours. **`ASSETS.md`** lists every slot, the size to supply, and a prompt for generating a bespoke picture with an image model if you prefer that to a photograph. No code changes are needed.
+
+The six past-project slots (`past-01` to `past-06`) must be real photographs of the real buildings before launch; the build will not finish without them.
 
 ## Connect the enquiry form
 
@@ -43,22 +56,30 @@ The form posts to [Web3Forms](https://web3forms.com) by default. Create a free a
 
 Any service that accepts a JSON POST works: change `form.endpoint`.
 
+## The Bhandup section
+
+The home page and the Anant Shradda page include a section about Bhandup the suburb: its station, roads, the hills and lakes nearby, and what is being built. It describes the suburb, not the project, but shown beside a project that is not yet registered it can read as advertising. It is switched on so that you can see it. Ask your lawyer, then in `src/data/site.ts`:
+
+- if it may stay before registration, set `localityApprovedByLawyer` to `true`;
+- if not, set `showLocalityBeforeRegistration` to `false`. It returns by itself once the project is registered.
+
 ## Switch on the full project page
 
-Anant Shradda is not yet registered with MahaRERA, so the site shows only its name, its locality and "coming soon", and collects interest. This is deliberate. The map of Bhandup and the connectivity facts are part of the full page and stay off until then as well.
+Anant Shradda is not yet registered with MahaRERA, so the site shows only its name and what the name means, its locality and "coming soon", and collects interest. It says nothing about the homes themselves. This is deliberate.
 
 Once the project is registered:
 
 1. Enter the number in `project.rera.number` in `src/data/site.ts`.
 2. Save the MahaRERA QR code as `src/assets/media/rera-qr.png`.
-3. Fill in the project details just below it in the same file.
+3. Fill in the project details just below it in the same file, and supply the project pictures listed in `ASSETS.md`.
 
 The project page then shows the full version, with the registration number, MahaRERA's web address and the QR code at the top right, and the footer and disclaimer change to the registered wording. To prepare that page beforehand, run `npm run dev` and open `/preview/anant-shradda/`. That preview address does not exist on the live site.
 
 ## Before going live
 
-- Replace every placeholder and connect the enquiry form, then turn `showPlaceholderMarks` off. The build tells you if anything is still open.
+- Replace every placeholder, supply the past-project photographs and connect the enquiry form, then turn `showPlaceholderMarks` off. The build tells you if anything is still open.
 - Set `site` in `astro.config.mjs` to the live web address.
-- Have a lawyer confirm the pre-registration wording and the disclaimer page.
-- Confirm the three "how we work" commitments on the home page with the partners (`about.commitments`), then remove their `todo( )` wrappers.
-- Check the Bhandup distances against the actual site.
+- Have the partners read the brand copy and the three promises, then set `brand.approvedByPartners` to `true`.
+- Have a lawyer confirm the pre-registration pages as a whole and the disclaimer page, and decide the Bhandup section (above). The line at the top of the Anant Shradda page (`project.teaser`) gives only the name, the company and the locality. An earlier version added "a residential redevelopment"; put that back only if the lawyer agrees it can be said before registration.
+- Decide which stock photographs to keep, then set `stockPhotosApproved` to `true`. They are free to use commercially, but none of them shows Anant Shradda or any Aditya Group building, and the disclaimer says so. Look hardest at the skyline behind the name on the first screen: it is a general view of the city, and no tower in it is the project.
+- Check the Bhandup facts against the actual site, in particular "each about five to six kilometres away" for both Powai and Mulund.

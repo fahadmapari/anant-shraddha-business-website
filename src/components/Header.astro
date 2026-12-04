@@ -1,13 +1,19 @@
 ---
-import { site } from '../data/site';
+import { brand, site } from '../data/site';
 import Icon from './Icon.astro';
 import Ph from './Ph.astro';
 
+interface Props {
+  /** Where the Enquire button leads on this page. */
+  enquire?: string;
+}
+
+const { enquire = '#enquire' } = Astro.props;
 const path = Astro.url.pathname.replace(/\/$/, '') || '/';
 const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '') === path;
 ---
 
-<header class="site-header" data-header>
+<header class="site-header on-dark" data-header>
   <div class="wrap site-header__in">
     <a class="brand" href="/" aria-label="Aditya Group, home">
       <img src="/brand/lockup-on-dark.png" width="541" height="195" alt="Aditya Group" />
@@ -28,27 +34,30 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
         <Icon name="phone" size={18} />
         <Ph v={site.contact.phoneDisplay} />
       </a>
-      <a class="btn btn--primary site-header__btn" href="#enquire">Enquire</a>
+      <a class="btn btn--gold btn--small site-header__btn" href={enquire}>Enquire</a>
     </div>
 
     <button class="menu-btn" type="button" aria-expanded="false" aria-controls="mobile-menu" data-menu-btn>
-      <span class="menu-btn__open"><Icon name="menu" size={24} /></span>
-      <span class="menu-btn__close"><Icon name="close" size={24} /></span>
+      <span class="menu-btn__open"><Icon name="menu" size={26} /></span>
+      <span class="menu-btn__close"><Icon name="close" size={26} /></span>
       <span class="sr-only">Menu</span>
     </button>
   </div>
 </header>
 
-<div class="mobile-menu on-deep" id="mobile-menu" data-menu hidden>
+<div class="mobile-menu on-dark" id="mobile-menu" data-menu hidden>
   <nav class="wrap mobile-menu__nav" aria-label="Mobile">
     <a href="/">Home</a>
     {site.nav.map((item) => <a href={item.href}>{item.label}</a>)}
   </nav>
   <div class="wrap mobile-menu__foot">
-    <a class="btn btn--primary btn--block" href="#enquire">Register your interest</a>
-    <a class="btn btn--ghost btn--block" href={`tel:+${site.contact.phoneDigits}`}>
+    <a class="btn btn--gold btn--block" href={enquire}>
+      {brand.hero.action}
+      <Icon name="arrow" size={18} />
+    </a>
+    <a class="btn btn--line btn--block" href={`tel:+${site.contact.phoneDigits}`}>
       <Icon name="phone" size={18} />
-      <Ph v={site.contact.phoneDisplay} />
+      <span>Call <span class="figures"><Ph v={site.contact.phoneDisplay} /></span></span>
     </a>
   </div>
 </div>
@@ -80,34 +89,53 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
       button.focus();
     }
   });
-  window.matchMedia('(min-width: 60rem)').addEventListener('change', (event) => {
+  window.matchMedia('(min-width: 64rem)').addEventListener('change', (event) => {
     if (event.matches) setMenu(false);
   });
 </script>
 
 <style>
+  /* Every page opens on a dark photograph or band, so the header is always
+     light on dark. It is clear over the picture and turns to solid night once
+     the page moves under it. */
   .site-header {
     position: fixed;
     inset: 0 0 auto 0;
     z-index: 50;
     height: var(--header-h);
+    background: transparent;
     color: var(--white);
     border-bottom: 1px solid transparent;
     transition:
-      background-color 0.4s var(--ease-out),
-      border-color 0.4s var(--ease-out);
+      background-color 0.45s var(--ease-out),
+      border-color 0.45s var(--ease-out);
+  }
+
+  .site-header::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background: linear-gradient(to bottom, rgba(3, 26, 38, 0.74), rgba(3, 26, 38, 0));
+    pointer-events: none;
+    transition: opacity 0.45s var(--ease-out);
   }
 
   .site-header.is-solid,
   .site-header.is-open {
-    background: var(--navy-900);
-    border-bottom-color: rgba(157, 183, 196, 0.22);
+    background: var(--night);
+    border-bottom-color: var(--gold-line);
+  }
+
+  .site-header.is-solid::before,
+  .site-header.is-open::before {
+    opacity: 0;
   }
 
   .site-header__in {
     display: flex;
     align-items: center;
-    gap: 2rem;
+    gap: 2.5rem;
     height: 100%;
   }
 
@@ -123,18 +151,18 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
 
   .nav {
     display: none;
-    gap: clamp(1.25rem, 2.4vw, 2.5rem);
+    gap: clamp(1.5rem, 2.4vw, 2.5rem);
     margin-left: auto;
   }
 
   .nav a {
     position: relative;
-    padding-block: 0.5rem;
-    font-size: 0.875rem;
-    font-weight: 500;
-    letter-spacing: 0.12em;
-    text-transform: uppercase;
+    padding-block: 0.6rem;
+    font-family: var(--font-display);
+    font-size: var(--step--2);
+    letter-spacing: 0.16em;
     text-decoration: none;
+    text-transform: uppercase;
     white-space: nowrap;
   }
 
@@ -143,12 +171,12 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
     position: absolute;
     left: 0;
     right: 0;
-    bottom: 0;
+    bottom: 0.2rem;
     height: 1px;
-    background: var(--amber-500);
+    background: var(--gold);
     transform: scaleX(0);
     transform-origin: left;
-    transition: transform 0.4s var(--ease-out);
+    transition: transform 0.45s var(--ease-out);
   }
 
   .nav a:hover::after,
@@ -159,26 +187,37 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
   .site-header__cta {
     display: none;
     align-items: center;
-    gap: 1.5rem;
+    gap: 1.75rem;
   }
 
   .site-header__phone {
     display: inline-flex;
     align-items: center;
-    gap: 0.5rem;
+    gap: 0.55rem;
+    color: var(--gold);
     font-weight: 500;
     text-decoration: none;
     white-space: nowrap;
-    font-variant-numeric: tabular-nums;
+    font-variant-numeric: lining-nums tabular-nums;
+    transition: color 0.35s var(--ease-out);
   }
 
   .site-header__phone:hover {
-    color: var(--amber-500);
+    color: var(--gold-300);
   }
 
-  .site-header__btn {
-    min-height: 2.75rem;
-    padding-block: 0.6rem;
+  /* Over a picture the first screen already has its own gold button, so this
+     one waits as an outline and turns gold once the page has moved on. */
+  .site-header:not(.is-solid) .site-header__btn {
+    --btn-bg: transparent;
+    --btn-ink: var(--white);
+    --btn-line: var(--steel-300);
+  }
+
+  .site-header:not(.is-solid) .site-header__btn:hover {
+    --btn-bg: var(--white);
+    --btn-ink: var(--night);
+    --btn-line: var(--white);
   }
 
   .menu-btn {
@@ -210,7 +249,7 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
     display: flex;
     flex-direction: column;
     justify-content: space-between;
-    padding-block: 2rem calc(2rem + env(safe-area-inset-bottom));
+    padding-block: 1.5rem calc(2rem + env(safe-area-inset-bottom));
     overflow-y: auto;
   }
 
@@ -224,10 +263,10 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
 
   .mobile-menu__nav a {
     padding-block: 1rem;
-    border-bottom: 1px solid rgba(157, 183, 196, 0.2);
+    border-bottom: 1px solid var(--hair-dark);
     color: var(--white);
     font-family: var(--font-display);
-    font-size: 1.75rem;
+    font-size: var(--step-3);
     text-decoration: none;
   }
 
@@ -241,7 +280,7 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
     overflow: hidden;
   }
 
-  @media (min-width: 60rem) {
+  @media (min-width: 64rem) {
     .nav {
       display: flex;
     }
@@ -256,11 +295,11 @@ const isCurrent = (href: string) => !href.includes('#') && href.replace(/\/$/, '
     }
 
     .brand img {
-      height: 3.1rem;
+      height: 3.25rem;
     }
   }
 
-  @media (min-width: 60rem) and (max-width: 71.99rem) {
+  @media (min-width: 64rem) and (max-width: 74.99rem) {
     .site-header__phone {
       display: none;
     }

@@ -1,5 +1,6 @@
 ---
 import '@fontsource/marcellus/latin-400.css';
+import '@fontsource/rozha-one/devanagari-400.css';
 import '@fontsource/mukta/latin-400.css';
 import '@fontsource/mukta/latin-500.css';
 import '@fontsource/mukta/latin-600.css';
@@ -17,9 +18,12 @@ interface Props {
   description?: string;
   /** Show the closing enquiry band before the footer. */
   band?: boolean;
+  /** Where "Enquire" leads. Pages without a form send visitors to Contact. */
+  enquire?: string;
 }
 
 const { title, description = site.description, band = true } = Astro.props;
+const enquire = Astro.props.enquire ?? (band ? '#enquire' : '/contact/#enquire');
 
 assertReadyToLaunch();
 
@@ -37,7 +41,7 @@ const shareUrl = share && Astro.site ? new URL(share.src, Astro.site).href : und
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
     <title>{title}</title>
     <meta name="description" content={description} />
-    <meta name="theme-color" content="#04283b" />
+    <meta name="theme-color" content="#031a26" />
     <link rel="icon" type="image/png" href="/favicon.png" />
     {canonical && <link rel="canonical" href={canonical} />}
     <meta property="og:type" content="website" />
@@ -52,16 +56,16 @@ const shareUrl = share && Astro.site ? new URL(share.src, Astro.site).href : und
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
-    <Header />
+    <Header enquire={enquire} />
     <main id="main">
       <slot />
     </main>
     {band && <EnquireBand />}
     <Footer />
-    <ActionBar />
+    <ActionBar enquire={enquire} />
 
     <script>
-      // Quiet section arrivals. Everything is visible without this script.
+      // Section arrivals. Everything is visible without this script.
       const items = document.querySelectorAll<HTMLElement>('[data-reveal]');
       if ('IntersectionObserver' in window) {
         const observer = new IntersectionObserver(

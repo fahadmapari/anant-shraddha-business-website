@@ -29,7 +29,7 @@ Aditya Group is a new firm, but its partners bring collective real-estate experi
 - Anant Shradda is the firm's only project and it is upcoming. It is residential apartments and a redevelopment.
 - A separate portfolio / previous projects page presents the partners' earlier work.
 - The site is deliberately small: few sections, but it must not look empty. "Convey more with less."
-- 2D and 3D visual assets will be generated later by other models from prompts supplied with the build; the site ships with placeholders until they arrive.
+- Pictures: free stock photographs stand in until the firm supplies its own (user, 2026-12-04: "Free stock photos"). Prompts for bespoke replacements ship in ASSETS.md.
 
 ## Capabilities and Constraints
 
@@ -43,19 +43,20 @@ Aditya Group is a new firm, but its partners bring collective real-estate experi
 - Names, spelled as the user wrote them: "Aditya Group", "Anant Shradda".
 - Logo: `logo.png` (640x640 transparent PNG). A circular badge with the wordmark "aditya" in Latin letters hung from a Devanagari-style headline bar, "Group" beneath, and an A-shaped mark made of an amber stroke and a steel-blue wing.
 - The user asked for the design to use the logo's colours: deep teal-navy (about #003048), saffron amber (about #F8A800), steel blue (about #307088).
-- Visual direction (user, decision page, 2026-12-03): the category standard for Mumbai developers, played straight. A cinematic dark hero, a serif headline, a track-record strip and a pinned enquiry form, carried in the logo's navy and amber instead of black and gold (user confirmed the palette translation).
-- Quality bar: delegated to the builder ("you select"). Chosen: Lodha, Piramal Realty, Rustomjee.
-- Pre-registration posture (user, 2026-12-03): "name, locality, enquire". Until a MahaRERA number is added, the site shows only "Anant Shradda, Bhandup, coming soon" with an enquiry form addressed to Aditya Group. The full project page is built but stays switched off until the number is entered. The user was told this needs their lawyer's confirmation.
+- Visual direction (user, 2026-12-04, third and current): the category standard, played straight. History the same day: the first build "lacks marketing and there is no appeal"; the second (enamel name plates, a marigold toran and flat drawings on a blue wall) "looked drawn, not real" and "didn't feel premium". The user then saw three first-screen mock-ups built on real photographs and chose the classic premium one: navy and gold, photography first, the enquiry form in the first screen. This is a standing preference: familiar, premium and photographic over novel or illustrated.
+- Brand copy (builder, 2026-12-04, awaiting the partners): the user allowed all copy to be rewritten and did not want the earlier site's wording carried over. Tagline "Faith finds its address in Bhandup."; अनंत श्रद्धा, anant "without end", shradda "faith"; "New on the hoarding. Not new to the work."; Aditya as the Sanskrit name for the sun; three promises in the partners' name. Kept in `brand` in src/data/site.ts behind an approval switch.
+- Quality bar: delegated to the builder ("you select"). Chosen: Lodha, Piramal Realty, Rustomjee. With the category standard now the chosen direction, their craft level is the bar.
+- Pre-registration posture (user, 2026-12-03): "name, locality, enquire". Until a MahaRERA number is added, the site says nothing about the homes themselves: no configuration, price, plan, amenity, possession date, render or booking language. The full project page is built but stays switched off until the number is entered. The user was told this needs their lawyer's confirmation. The current build adds the meaning of the name, the company's story and promises, a list of what will be published on registration, and a section about Bhandup the suburb. That section is on so the user can see it, and the launch build stops until a lawyer has approved it or it is switched off.
 
 ## Evidence on Hand
 
-- The logo. Nothing else.
+- The logo, and free-licence stock photographs (credited in src/assets/stock/CREDITS.md). None shows the project or any building by the firm or its partners.
 - Absent, and not to be fabricated: years of experience, number of projects, area delivered, families housed, names or photos of past projects, partner names and biographies, testimonials, awards, RERA numbers, project renders, plans, prices and contact details. These ship as clearly marked placeholders.
 
 ## Product Principles
 
 1. The project is the headline; the company is the reason to believe it.
 2. Say only what is true today. A marked placeholder beats an invented claim.
-3. One action everywhere: call, or register interest.
+3. One action everywhere: call, or register your interest.
 4. Fewer sections, each one doing real work.
 5. Stay inside the pre-registration rules until MahaRERA says otherwise.

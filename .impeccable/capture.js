@@ -4,16 +4,30 @@ async (page) => {
   const still =
     'html{scrollbar-width:none}*,*::before,*::after{animation-duration:0s!important;animation-delay:0s!important;transition-duration:0s!important;transition-delay:0s!important}';
 
+  // Open a page with motion switched off, every arrival settled and every
+  // photograph loaded, scrolled back to the top.
   async function open(w, h, path) {
     await page.setViewportSize({ width: w, height: h });
-    await page.goto(base + path, { waitUntil: 'networkidle' });
+    await page.goto(base + path, { waitUntil: 'domcontentloaded', timeout: 60000 });
     await page.addStyleTag({ content: still });
-    await page.evaluate(() => {
+    await page.evaluate(async () => {
       document.querySelectorAll('[data-reveal]').forEach((e) => e.classList.add('is-in'));
+      document.querySelectorAll('img[loading="lazy"]').forEach((i) => {
+        i.loading = 'eager';
+      });
+      await document.fonts.ready;
+      await Promise.all(
+        [...document.images].map((i) =>
+          i.complete && i.naturalWidth
+            ? i.decode().catch(() => null)
+            : new Promise((res) => {
+                i.onload = i.onerror = res;
+              }),
+        ),
+      );
       window.scrollTo(0, 0);
-      return document.fonts.ready.then(() => true);
     });
-    await page.waitForTimeout(300);
+    await page.waitForTimeout(400);
   }
 
   const report = [];
@@ -21,14 +35,18 @@ async (page) => {
     ['desktop-first', 1440, 900, '/', false],
     ['laptop-first', 1366, 768, '/', false],
     ['laptop-short', 1366, 650, '/', false],
+    ['tablet-first', 1024, 768, '/', false],
+    ['mobile-first', 390, 844, '/', false],
     ['desktop', 1440, 900, '/', true],
     ['mobile', 390, 844, '/', true],
     ['project-desktop', 1440, 900, '/anant-shradda/', true],
-    ['project-laptop-short', 1366, 650, '/anant-shradda/', false],
     ['project-mobile', 390, 844, '/anant-shradda/', true],
     ['past-desktop', 1440, 900, '/past-work/', true],
+    ['past-mobile', 390, 844, '/past-work/', true],
     ['contact-desktop', 1440, 900, '/contact/', true],
     ['contact-mobile', 390, 844, '/contact/', true],
+    ['disclaimer-desktop', 1440, 900, '/disclaimer/', true],
+    ['notfound-desktop', 1440, 900, '/no-such-page/', false],
     ['full-desktop', 1440, 900, '/preview/anant-shradda/', true],
   ];
   for (const [name, w, h, path, full] of shots) {
@@ -36,45 +54,67 @@ async (page) => {
     const info = await page.evaluate(() => ({
       overflowX: document.documentElement.scrollWidth - document.documentElement.clientWidth,
       height: document.documentElement.scrollHeight,
+      broken: [...document.images].filter((i) => !i.naturalWidth).length,
     }));
     await page.screenshot({ path: out + name + '.png', fullPage: full });
     report.push({ name, ...info });
   }
 
-  // Close crops where digits carry meaning. The fixed header is hidden so it
-  // does not sit across the top of a crop.
+  // The hero form: errors, then sent.
+  await open(1440, 900, '/');
+  await page.click('#hero [data-submit]');
+  await page.waitForTimeout(150);
+  await page.screenshot({ path: out + 'state-form-errors.png' });
+  const errors = await page.$$eval('#hero .field__error:not([hidden])', (els) => els.map((e) => e.textContent));
+  await page.fill('#hero-name', 'Asha Kulkarni');
+  await page.fill('#hero-phone', '98200 12345');
+  await page.fill('#hero-email', 'not-an-email');
+  await page.check('#hero-consent');
+  await page.click('#hero [data-submit]');
+  await page.waitForTimeout(150);
+  const emailError = await page.$$eval('#hero .field__error:not([hidden])', (els) => els.map((e) => e.textContent));
+  await page.fill('#hero-email', '');
+  await page.click('#hero [data-submit]');
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: out + 'state-form-done.png' });
+  const doneText = await page.$eval('#hero [data-done]', (e) => (e.hidden ? 'HIDDEN' : e.innerText));
+  report.push({ name: 'form', errors, emailError, doneText });
+
+  // Focus on a field, and the keyboard ring in the header.
+  await open(1440, 900, '/');
+  await page.focus('#hero-name');
+  await page.locator('.hero__card').screenshot({ path: out + 'state-field-focus.png' });
+  await open(1440, 900, '/');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.keyboard.press('Tab');
+  await page.screenshot({ path: out + 'state-focus.png', clip: { x: 0, y: 0, width: 1440, height: 110 } });
+
+  // The header once the page has moved under it.
+  await open(1440, 900, '/');
+  await page.evaluate(() => window.scrollTo(0, 1500));
+  await page.waitForTimeout(250);
+  await page.screenshot({ path: out + 'state-header-solid.png' });
+
+  // Close crops of each home section.
   await open(1440, 900, '/');
   await page.addStyleTag({ content: '.site-header{visibility:hidden}' });
-  await page.locator('.hero .record').screenshot({ path: out + 'detail-record.png' });
-  await page.locator('.band').scrollIntoViewIfNeeded();
-  await page.locator('.band').screenshot({ path: out + 'detail-band.png' });
-  await page.locator('.commitments').scrollIntoViewIfNeeded();
-  await page.locator('.commitments').screenshot({ path: out + 'detail-commitments.png' });
-  await page.locator('.past__grid').scrollIntoViewIfNeeded();
-  await page.locator('.past__grid').screenshot({ path: out + 'detail-tiles.png' });
-
-  // Form: error state, then success state.
-  await open(1440, 900, '/');
-  await page.click('#hero-enquire [data-submit]');
-  await page.waitForTimeout(150);
-  await page.screenshot({ path: out + 'state-form-errors.png', clip: { x: 900, y: 80, width: 520, height: 820 } });
-  const errors = await page.$$eval('#hero-enquire .field__error:not([hidden])', (els) => els.map((e) => e.textContent));
-  await page.fill('#hero-enquire-name', 'Asha Kulkarni');
-  await page.fill('#hero-enquire-phone', '98200 12345');
-  await page.check('#hero-enquire-consent');
-  await page.click('#hero-enquire [data-submit]');
-  await page.waitForTimeout(200);
-  await page.screenshot({ path: out + 'state-form-done.png', clip: { x: 900, y: 80, width: 520, height: 820 } });
-  const doneText = await page.$eval('#hero-enquire [data-done]', (e) => (e.hidden ? 'HIDDEN' : e.innerText));
-  report.push({ name: 'form', errors, doneText });
-
-  // The longer form on the closing band still validates its optional email.
-  await page.locator('#enquire').scrollIntoViewIfNeeded();
-  await page.fill('#enquire-email', 'not-an-email');
-  await page.click('#enquire [data-submit]');
-  await page.waitForTimeout(150);
-  const bandErrors = await page.$$eval('#enquire .field__error:not([hidden])', (els) => els.map((e) => e.textContent));
-  report.push({ name: 'band-form', bandErrors });
+  for (const [name, sel] of [
+    ['detail-name', '#name'],
+    ['detail-about', '#about'],
+    ['detail-promises', '.promises'],
+    ['detail-bhandup', '#bhandup'],
+    ['detail-past', '.past'],
+    ['detail-faq', '.faq'],
+    ['detail-band', '.band'],
+  ]) {
+    const el = page.locator(sel).first();
+    if (await el.count()) {
+      await el.scrollIntoViewIfNeeded();
+      await page.waitForTimeout(150);
+      await el.screenshot({ path: out + name + '.png' });
+    } else report.push({ name, missing: true });
+  }
 
   // Phone menu open.
   await open(390, 844, '/');
@@ -90,27 +130,18 @@ async (page) => {
   const status = await page.$eval('[data-filter-status]', (e) => e.textContent);
   report.push({ name: 'filter', visible, status });
 
-  // Keyboard focus ring on the first header link.
-  await open(1440, 900, '/');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await page.keyboard.press('Tab');
-  await page.screenshot({ path: out + 'state-focus.png', clip: { x: 0, y: 0, width: 1440, height: 110 } });
-
-  // Motion is on by default here: the card must be visible at the first frame.
+  // Motion left on: the hero must be settled within a few seconds.
   await page.setViewportSize({ width: 1440, height: 900 });
-  await page.goto(base + '/', { waitUntil: 'commit' });
-  await page.waitForSelector('#hero-enquire');
-  const firstFrame = await page.evaluate(() => {
-    const card = document.querySelector('.hero__form');
-    const strip = document.querySelector('.hero .record');
-    return {
-      cardOpacity: getComputedStyle(card).opacity,
-      cardAnimation: getComputedStyle(card).animationName,
-      stripOpacity: getComputedStyle(strip).opacity,
-    };
+  await page.goto(base + '/', { waitUntil: 'domcontentloaded' });
+  await page.waitForSelector('.hero__copy');
+  await page.waitForTimeout(3600);
+  const settled = await page.evaluate(() => {
+    const copy = document.querySelector('.hero__copy h1');
+    const style = getComputedStyle(copy);
+    return { opacity: style.opacity, transform: style.transform };
   });
-  report.push({ name: 'first-frame', ...firstFrame });
+  await page.screenshot({ path: out + 'desktop-motion-settled.png' });
+  report.push({ name: 'hero-settled', ...settled });
 
   return report;
 }

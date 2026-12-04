@@ -1,0 +1,125 @@
+---
+/* Development-only artboard for the share picture (og-image). Run the site
+   locally, open /preview/share/og/ in a window 1200 x 630 and take a
+   screenshot to remake src/assets/media/og-image.png. This route is not built
+   for the live site: in a production build it produces no pages. Sizes here
+   are fixed pixels on purpose: the artboard is a picture, not a page. */
+import '@fontsource/marcellus/latin-400.css';
+import '@fontsource/rozha-one/devanagari-400.css';
+import '../../../styles/global.css';
+import Media from '../../../components/Media.astro';
+import { brand, project } from '../../../data/site';
+
+export function getStaticPaths() {
+  return import.meta.env.DEV ? [{ params: { card: 'og' } }] : [];
+}
+---
+
+<!doctype html>
+<html lang="en-IN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=1200" />
+    <meta name="robots" content="noindex" />
+    <title>Share picture artboard</title>
+  </head>
+  <body>
+    <div class="card">
+      <Media name="hero-city" alt="" decorative eager class="card__photo" sizes="1200px" tag={false} position="50% 42%" />
+      <div class="card__shade"></div>
+      <div class="card__in">
+        <p class="card__deva" lang="mr">{brand.devanagari}</p>
+        <p class="card__name">{project.name}</p>
+        <span class="card__rule"></span>
+        <p class="card__tag">{brand.hero.tagline}</p>
+        <div class="card__foot">
+          <span>{project.status} &middot; {project.locality}, {project.city}</span>
+          <img src="/brand/lockup-on-dark.png" width="541" height="195" alt="Aditya Group" />
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
+
+<style>
+  :global(body) {
+    padding: 0;
+    background: var(--night);
+  }
+
+  .card {
+    position: relative;
+    isolation: isolate;
+    width: 1200px;
+    height: 630px;
+    overflow: hidden;
+    color: var(--white);
+  }
+
+  .card :global(.card__photo) {
+    position: absolute;
+    inset: 0;
+    z-index: -2;
+  }
+
+  .card__shade {
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    background:
+      linear-gradient(to top, rgba(3, 26, 38, 0.96) 0%, rgba(3, 26, 38, 0.3) 45%, rgba(3, 26, 38, 0.5) 100%),
+      linear-gradient(90deg, rgba(3, 26, 38, 0.88) 0%, rgba(3, 26, 38, 0.45) 60%, rgba(3, 26, 38, 0.25) 100%);
+  }
+
+  .card__in {
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+    padding: 64px 72px 48px;
+  }
+
+  .card__deva {
+    color: var(--gold);
+    font-size: 44px;
+    line-height: 1.3;
+  }
+
+  .card__name {
+    font-family: var(--font-display);
+    font-size: 104px;
+    line-height: 1.05;
+    letter-spacing: 0.01em;
+  }
+
+  .card__rule {
+    display: block;
+    width: 84px;
+    height: 3px;
+    margin: 26px 0 24px;
+    background: var(--gold);
+  }
+
+  .card__tag {
+    font-family: var(--font-display);
+    font-size: 42px;
+    line-height: 1.2;
+  }
+
+  .card__foot {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    margin-top: auto;
+    padding-top: 22px;
+    border-top: 1px solid var(--gold-line);
+    font-family: var(--font-display);
+    font-size: 26px;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+  }
+
+  .card__foot img {
+    width: auto;
+    height: 72px;
+  }
+</style>

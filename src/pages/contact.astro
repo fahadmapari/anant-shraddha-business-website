@@ -1,8 +1,9 @@
 ---
 import EnquiryForm from '../components/EnquiryForm.astro';
 import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
 import Ph from '../components/Ph.astro';
-import { site } from '../data/site';
+import { brand, site } from '../data/site';
 import Base from '../layouts/Base.astro';
 
 const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIComponent(site.contact.whatsappMessage)}`;
@@ -12,43 +13,38 @@ const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIC
   title="Contact | Aditya Group"
   description="Call, WhatsApp or write to Aditya Group about Anant Shradda, Bhandup."
   band={false}
+  enquire="#enquire"
 >
-  <section class="page-head on-dark" aria-labelledby="contact-title">
-    <div class="wrap">
-      <h1 id="contact-title">Talk to us.</h1>
-      <span class="rule"></span>
-      <p class="lede">Call, message, or leave your number and we will call you back.</p>
-    </div>
-  </section>
+  <PageHead id="contact-title" title={brand.contact.heading} lede={brand.contact.lede} image="first-light" position="50% 30%" />
 
-  <section class="section on-light">
+  <section class="section on-mist">
     <div class="wrap contact">
       <ul class="ways">
         <li>
-          <span class="ways__icon"><Icon name="phone" size={22} /></span>
+          <Icon name="phone" size={24} />
           <div>
-            <h2>Call</h2>
+            <h2 class="caps">Call</h2>
             <a class="ways__big ways__big--figures" href={`tel:+${site.contact.phoneDigits}`}><Ph v={site.contact.phoneDisplay} /></a>
           </div>
         </li>
         <li>
-          <span class="ways__icon"><Icon name="chat" size={22} /></span>
+          <Icon name="chat" size={24} />
           <div>
-            <h2>WhatsApp</h2>
+            <h2 class="caps">WhatsApp</h2>
             <a class="ways__big" href={whatsapp} rel="noopener" target="_blank"><Ph v={site.contact.whatsappDigits}>Message us on WhatsApp</Ph></a>
           </div>
         </li>
         <li>
-          <span class="ways__icon"><Icon name="mail" size={22} /></span>
+          <Icon name="mail" size={24} />
           <div>
-            <h2>Email</h2>
+            <h2 class="caps">Email</h2>
             <a class="ways__big" href={`mailto:${site.contact.email}`}><Ph v={site.contact.email} /></a>
           </div>
         </li>
         <li>
-          <span class="ways__icon"><Icon name="pin" size={22} /></span>
+          <Icon name="pin" size={24} />
           <div>
-            <h2>Office</h2>
+            <h2 class="caps">Office</h2>
             <address>
               {
                 site.contact.officeAddress.map((line) => (
@@ -61,15 +57,15 @@ const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIC
           </div>
         </li>
         <li>
-          <span class="ways__icon"><Icon name="clock" size={22} /></span>
+          <Icon name="clock" size={24} />
           <div>
-            <h2>Hours</h2>
+            <h2 class="caps">Hours</h2>
             <p><Ph v={site.contact.hours} /></p>
           </div>
         </li>
       </ul>
 
-      <EnquiryForm id="enquire" message />
+      <EnquiryForm id="enquire" as="h2" message />
     </div>
   </section>
 </Base>
@@ -82,75 +78,62 @@ const whatsapp = `https://wa.me/${site.contact.whatsappDigits}?text=${encodeURIC
   }
 
   .ways {
+    display: grid;
     margin: 0;
     padding: 0;
     list-style: none;
+    border-bottom: 1px solid var(--line);
   }
 
   .ways li {
     display: grid;
-    grid-template-columns: auto 1fr;
+    grid-template-columns: auto minmax(0, 1fr);
     gap: 1.25rem;
-    padding-block: 1.4rem;
-    border-top: 1px solid var(--steel-200);
+    align-items: start;
+    padding-block: 1.5rem;
+    border-top: 1px solid var(--line);
   }
 
-  .ways li:last-child {
-    border-bottom: 1px solid var(--steel-200);
-  }
-
-  .ways__icon {
-    display: grid;
-    place-items: center;
-    width: 2.75rem;
-    height: 2.75rem;
-    background: var(--navy-800);
-    color: var(--amber-500);
+  .ways :global(svg) {
+    margin-top: 0.15rem;
+    color: var(--gold-700);
   }
 
   .ways h2 {
-    font-family: var(--font-body);
-    font-size: 0.8125rem;
-    font-weight: 600;
-    letter-spacing: 0.14em;
-    text-transform: uppercase;
+    margin-bottom: 0.4rem;
     color: var(--ink-soft);
   }
 
   .ways__big {
-    display: inline-block;
-    margin-top: 0.2rem;
+    color: var(--navy);
     font-family: var(--font-display);
-    font-size: clamp(1.35rem, 1.1rem + 1vw, 1.75rem);
-    line-height: 1.25;
-    color: var(--navy-800);
+    font-size: var(--step-2);
+    line-height: 1.3;
     text-decoration: none;
     overflow-wrap: anywhere;
+    transition: color 0.3s var(--ease-out);
+  }
+
+  .ways__big:hover {
+    color: var(--gold-700);
   }
 
   .ways__big--figures {
     font-family: var(--font-figures);
+    font-size: var(--step-3);
     font-weight: 500;
     font-variant-numeric: lining-nums tabular-nums;
   }
 
-  .ways__big:hover {
-    text-decoration: underline;
-    text-decoration-thickness: 1px;
-    text-decoration-color: var(--amber-600);
-  }
-
-  .ways address,
-  .ways p {
+  address {
     display: grid;
-    margin-top: 0.3rem;
+    gap: 0.15rem;
     font-style: normal;
-    font-size: 1.125rem;
   }
 
-  @media (min-width: 60rem) {
+  @media (min-width: 64rem) {
     .contact {
-      grid-template-columns: minmax(0, 1fr) 27rem;
+      grid-template-columns: minmax(0, 1fr) 26rem;
       gap: clamp(3rem, 7vw, 7rem);
     }
   }

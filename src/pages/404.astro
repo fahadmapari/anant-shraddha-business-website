@@ -1,30 +1,26 @@
 ---
 import Icon from '../components/Icon.astro';
+import PageHead from '../components/PageHead.astro';
 import Base from '../layouts/Base.astro';
 ---
 
 <Base title="Page not found | Aditya Group" band={false}>
-  <section class="page-head on-dark lost" aria-labelledby="lost-title">
-    <div class="wrap">
-      <h1 id="lost-title">This page is not here.</h1>
-      <span class="rule"></span>
-      <p class="lede">The address may be mistyped, or the page may have moved.</p>
-      <a class="btn btn--primary" href="/">
+  <div class="lost">
+    <PageHead id="lost-title" title="This page is not here." lede="The address may be mistyped, or the page may have moved." image="first-light" position="50% 30%">
+      <a class="btn btn--gold" href="/">
         Back to the home page
         <Icon name="arrow" size={18} />
       </a>
-    </div>
-  </section>
+    </PageHead>
+  </div>
 </Base>
 
 <style>
-  .lost {
-    min-height: 70svh;
-    display: flex;
-    align-items: center;
+  .lost :global(.page-head) {
+    min-height: 78svh;
   }
 
-  .lost .btn {
+  .lost :global(.btn) {
     margin-top: 2.25rem;
   }
 </style>

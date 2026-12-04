@@ -1,396 +1,444 @@
 ---
 name: Aditya Group
-description: A Mumbai developer's site in the logo's navy and amber, with the enquiry always in reach.
+description: Classic premium for a Mumbai residential developer. Navy and gold, photographs first, square corners, the enquiry form in the first screen.
 colors:
-  amber-500: "#f8a800"
-  amber-600: "#e09600"
-  amber-800: "#8a5b00"
-  navy-950: "#031a26"
-  navy-900: "#04283b"
-  navy-800: "#062f45"
+  night: "#031a26"
+  navy: "#062f45"
   navy-700: "#0b4160"
-  steel-500: "#307088"
-  steel-300: "#9db7c4"
-  steel-200: "#c5d6de"
-  steel-100: "#dce8ed"
-  mist: "#f2f6f7"
+  gold: "#e3b04b"
+  gold-300: "#edc778"
+  gold-700: "#8a6110"
   white: "#ffffff"
+  mist: "#f3f6f8"
+  line: "#d3dde3"
   ink: "#0a2533"
-  ink-soft: "#3e5a68"
+  ink-soft: "#40596a"
+  steel-100: "#dce8ed"
+  steel-300: "#a9c0cb"
   danger: "#b3261e"
-  danger-on-dark: "#ffb4a9"
+  gold-line: "rgba(227, 176, 75, 0.55)"
+  hair-dark: "rgba(255, 255, 255, 0.2)"
+  field-line: "#7f95a1"
 typography:
-  display:
-    fontFamily: "'Aditya Figures', 'Marcellus', 'Times New Roman', serif"
-    fontSize: "clamp(2.75rem, 1.2rem + 6.4vw, 6rem)"
+  name:
+    fontFamily: "Marcellus, 'Times New Roman', serif"
+    fontSize: "clamp(3rem, -0.5rem + 7.2vw, 6rem)"
     fontWeight: 400
-    lineHeight: 1.08
-    letterSpacing: "-0.01em"
+    lineHeight: 1.02
+    letterSpacing: "0.01em"
+  display:
+    fontFamily: "Marcellus, 'Times New Roman', serif"
+    fontSize: "clamp(2.5rem, 1.5rem + 4.2vw, 4.25rem)"
+    fontWeight: 400
+    lineHeight: 1.06
+    letterSpacing: "0"
   headline:
-    fontFamily: "'Aditya Figures', 'Marcellus', 'Times New Roman', serif"
+    fontFamily: "Marcellus, 'Times New Roman', serif"
     fontSize: "clamp(2rem, 1.4rem + 2.6vw, 3.25rem)"
     fontWeight: 400
-    lineHeight: 1.08
-    letterSpacing: "-0.01em"
-  title:
-    fontFamily: "'Aditya Figures', 'Marcellus', 'Times New Roman', serif"
-    fontSize: "clamp(1.5rem, 1.2rem + 1.2vw, 2rem)"
+    lineHeight: 1.12
+    letterSpacing: "0"
+  tagline:
+    fontFamily: "Marcellus, 'Times New Roman', serif"
+    fontSize: "clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem)"
     fontWeight: 400
-    lineHeight: 1.2
-    letterSpacing: "-0.01em"
+    lineHeight: 1.25
+  title:
+    fontFamily: "Marcellus, 'Times New Roman', serif"
+    fontSize: "clamp(1.35rem, 1.2rem + 0.7vw, 1.65rem)"
+    fontWeight: 400
+    lineHeight: 1.25
+  devanagari:
+    fontFamily: "'Rozha One', Marcellus, serif"
+    fontSize: "clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem)"
+    fontWeight: 400
+    lineHeight: 1.35
+    letterSpacing: "0"
   lede:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "Mukta, 'Segoe UI', system-ui, sans-serif"
     fontSize: "1.25rem"
     fontWeight: 400
     lineHeight: 1.55
   body:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "Mukta, 'Segoe UI', system-ui, sans-serif"
     fontSize: "1.0625rem"
     fontWeight: 400
     lineHeight: 1.65
-  small:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "0.875rem"
+  label:
+    fontFamily: "Mukta, 'Segoe UI', system-ui, sans-serif"
+    fontSize: "0.9375rem"
+    fontWeight: 600
+    lineHeight: 1.35
+  fine:
+    fontFamily: "Mukta, 'Segoe UI', system-ui, sans-serif"
+    fontSize: "0.8125rem"
+    fontWeight: 400
+    lineHeight: 1.5
+  caps:
+    fontFamily: "Marcellus, 'Times New Roman', serif"
+    fontSize: "0.8125rem"
     fontWeight: 400
     lineHeight: 1.4
-  label:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "0.8125rem"
-    fontWeight: 600
-    letterSpacing: "0.14em"
+    letterSpacing: "0.16em"
   button:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "0.875rem"
-    fontWeight: 600
-    lineHeight: 1.2
-    letterSpacing: "0.12em"
-  figures:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(1.9rem, 1.4rem + 1.5vw, 2.75rem)"
-    fontWeight: 500
-    lineHeight: 1.1
-    fontFeature: "'lnum', 'tnum'"
-  display-hero:
-    fontFamily: "'Aditya Figures', 'Marcellus', 'Times New Roman', serif"
-    fontSize: "clamp(2.75rem, 1rem + 6.2vw, 5.5rem)"
-    fontWeight: 400
-    lineHeight: 1.08
-    letterSpacing: "0"
-  display-feature:
-    fontFamily: "'Aditya Figures', 'Marcellus', 'Times New Roman', serif"
-    fontSize: "clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem)"
-    fontWeight: 400
-    lineHeight: 1.08
-    letterSpacing: "-0.01em"
-  item-title:
-    fontFamily: "'Aditya Figures', 'Marcellus', 'Times New Roman', serif"
-    fontSize: "1.75rem"
-    fontWeight: 400
-    lineHeight: 1.08
-    letterSpacing: "-0.01em"
-  contact-detail:
-    fontFamily: "'Aditya Figures', 'Marcellus', 'Times New Roman', serif"
-    fontSize: "clamp(1.35rem, 1.1rem + 1vw, 1.75rem)"
-    fontWeight: 400
-    lineHeight: 1.25
-  body-large:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "1.125rem"
-    fontWeight: 400
-    lineHeight: 1.65
-  note:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
+    fontFamily: "Marcellus, 'Times New Roman', serif"
     fontSize: "0.9375rem"
     fontWeight: 400
-    lineHeight: 1.65
-  tag:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "0.75rem"
-    fontWeight: 600
     lineHeight: 1.2
     letterSpacing: "0.14em"
-  placeholder-tag:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "0.6875rem"
-    fontWeight: 500
-    lineHeight: 1.3
-    letterSpacing: "0.08em"
-  figures-large:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(1.9rem, 1.4rem + 1.7vw, 3rem)"
-    fontWeight: 500
-    lineHeight: 1.1
-    fontFeature: "'lnum', 'tnum'"
-  figures-phone:
-    fontFamily: "'Mukta', 'Segoe UI', system-ui, sans-serif"
-    fontSize: "clamp(1.75rem, 3.6vw, 2.5rem)"
+  figure:
+    fontFamily: "Mukta, 'Segoe UI', system-ui, sans-serif"
+    fontSize: "clamp(1.6rem, 1.3rem + 1.4vw, 2.25rem)"
     fontWeight: 500
     lineHeight: 1.1
     fontFeature: "'lnum', 'tnum'"
 rounded:
   none: "0"
-  control: "2px"
 spacing:
-  gutter: "clamp(1.25rem, 4vw, 3rem)"
-  section: "clamp(4.5rem, 9vw, 8rem)"
-  wrap: "77.5rem"
-  measure: "38rem"
-  header-h: "4.75rem"
-  rule-width: "4.5rem"
-  rule-gap: "1.5rem"
+  gutter: "clamp(1.25rem, 5vw, 4.5rem)"
+  wrap: "80rem"
+  section: "clamp(4.5rem, 9vw, 8.5rem)"
+  split-gap: "clamp(3rem, 7vw, 7rem)"
+  stack-gap: "3rem"
+  header-h: "5.25rem"
+  header-h-phone: "4.25rem"
+  bar-h-phone: "3.75rem"
 components:
-  button-primary:
-    backgroundColor: "{colors.amber-500}"
-    textColor: "{colors.navy-950}"
+  button-gold:
+    backgroundColor: "{colors.gold}"
+    textColor: "{colors.night}"
     typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "0.85rem 1.6rem"
-    height: "3.25rem"
-  button-primary-hover:
-    backgroundColor: "{colors.amber-600}"
-    textColor: "{colors.navy-950}"
-  button-ghost:
-    backgroundColor: "rgba(3, 26, 38, 0.72)"
+    rounded: "{rounded.none}"
+    padding: "0.85rem 1.9rem"
+    height: "3.5rem"
+  button-gold-hover:
+    backgroundColor: "{colors.gold-300}"
+    textColor: "{colors.night}"
+  button-navy:
+    backgroundColor: "{colors.navy}"
     textColor: "{colors.white}"
     typography: "{typography.button}"
-    rounded: "{rounded.control}"
-    padding: "0.85rem 1.6rem"
-    height: "3.25rem"
-  button-ghost-hover:
-    backgroundColor: "rgba(3, 26, 38, 0.72)"
-    textColor: "{colors.amber-500}"
-  input:
+    rounded: "{rounded.none}"
+    padding: "0.85rem 1.9rem"
+    height: "3.5rem"
+  button-navy-hover:
+    backgroundColor: "{colors.navy-700}"
+    textColor: "{colors.white}"
+  button-line:
+    backgroundColor: "transparent"
+    textColor: "{colors.navy}"
+    typography: "{typography.button}"
+    rounded: "{rounded.none}"
+    padding: "0.85rem 1.9rem"
+    height: "3.5rem"
+  button-line-hover:
+    backgroundColor: "{colors.navy}"
+    textColor: "{colors.white}"
+  button-line-on-dark:
+    backgroundColor: "transparent"
+    textColor: "{colors.white}"
+    rounded: "{rounded.none}"
+  button-line-on-dark-hover:
     backgroundColor: "{colors.white}"
-    textColor: "{colors.ink}"
-    typography: "{typography.body}"
-    rounded: "{rounded.control}"
-    padding: "0.7rem 0.9rem"
-    height: "3rem"
+    textColor: "{colors.night}"
+  button-small:
+    typography: "{typography.caps}"
+    padding: "0.5rem 1.25rem"
+    height: "2.75rem"
+  more-link:
+    backgroundColor: "transparent"
+    textColor: "{colors.navy}"
+    typography: "{typography.button}"
+    padding: "0.5rem 0"
   enquiry-card:
     backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
     rounded: "{rounded.none}"
-    padding: "clamp(1.5rem, 3vw, 2.25rem)"
-    width: "24rem"
-  filter-chip:
-    backgroundColor: "transparent"
+    padding: "clamp(1.5rem, 2.6vw, 2rem)"
+  field:
+    backgroundColor: "{colors.white}"
     textColor: "{colors.ink}"
-    rounded: "{rounded.control}"
-    padding: "0.5rem 1.15rem"
-    height: "2.75rem"
-  filter-chip-selected:
-    backgroundColor: "{colors.navy-800}"
+    typography: "{typography.body}"
+    rounded: "{rounded.none}"
+    padding: "0.6rem 0.85rem"
+    height: "3rem"
+  action-bar:
+    backgroundColor: "{colors.night}"
     textColor: "{colors.white}"
-  status-tag:
-    backgroundColor: "transparent"
-    textColor: "{colors.amber-500}"
-    rounded: "{rounded.none}"
-    padding: "0.35rem 0.8rem"
-  icon-tile:
-    backgroundColor: "{colors.navy-800}"
-    textColor: "{colors.amber-500}"
-    rounded: "{rounded.none}"
-    size: "2.75rem"
+    typography: "{typography.caps}"
+    height: "3.75rem"
+  action-bar-main:
+    backgroundColor: "{colors.gold}"
+    textColor: "{colors.night}"
+  media-tag:
+    backgroundColor: "rgba(3, 26, 38, 0.82)"
+    textColor: "{colors.steel-100}"
+    typography: "{typography.fine}"
+    padding: "0.3rem 0.6rem"
 ---
 
 # Design System: Aditya Group
 
 ## Overview
 
-**Creative North Star: "The Foundation Stone at Dusk"**
+**Creative North Star: "The Category Standard, Played Straight"**
 
-This is the Mumbai developer site that buyers already know how to read, played straight and carried in the colours of the Aditya Group logo. A full-bleed dusk image sits under a navy scrim; the project name is cut into it in an inscription serif; a white enquiry card is already within reach. Where the category uses black and gold, this system uses deep teal-navy and saffron amber. Amber does gold's work and nothing else.
+This is the premium developer website Mumbai families already recognise, built to the craft level of Lodha, Piramal Realty and Rustomjee. Convention is the commitment here, chosen by the client after two rejected directions and three first-screen mock-ups: familiar, premium and photographic over novel or illustrated. Nothing in the system apologises for being conventional. Its work is to make a new firm look and sound established, and it does that with the materials the category trusts: deep navy, antique gold, real photographs, a classical serif in generous sizes, and an enquiry form that is ready before the visitor has scrolled.
 
-The system is quiet and formal. Dark navy bands alternate with cool white and mist bands. Headings are set in Marcellus at a single weight; reading text is Mukta. Corners are square, rules are hairlines, and almost nothing has a shadow. Motion is slow and happens once: an image settles, an amber rule is drawn, a heading rises out of a mask. Nothing bounces, loops or follows the pointer.
+The world is dark and photographic at its edges and plain in its middle. Every page opens on a night-navy band, usually with a photograph under a navy tint, and closes on another; between them sections alternate white and a cool mist. Gold is trim: a short rule under each heading, hairlines that open a strip, tracked capitals, and the main button on dark. Corners are square everywhere. There is one shadow. Structure is carried by hairline rules and wide margins, never by boxes.
 
-The system is also built to tell the truth while content is missing. Text the client has not supplied yet carries a dotted amber underline, and image slots show authored vector artwork with a "Placeholder art" tag. These marks are part of the system, not decoration, and the production build refuses to finish if the marks are switched off while placeholders remain.
+The one owned idea is the name and its meaning: अनंत श्रद्धा, set in Rozha One, beside "Anant Shradda" in Marcellus. Everything else is deliberately quiet so that the name, the photograph and the form are what a visitor remembers. Because the firm has not yet supplied its own numbers and pictures, the system also has an honest way of showing what is missing: dotted and dashed gold marks that can be switched off in one place.
 
 **Key Characteristics:**
-- Navy grounds, cool white sections between them, amber only as line, numeral and the one filled action.
-- Marcellus for words, Mukta for reading, and Mukta again for every number that carries meaning.
-- Square corners (0 on surfaces, 2px on controls), 1px hairlines, one shadow token.
-- The enquiry is always reachable: pinned card in a first viewport, closing band on every page, a fixed three-way bar on phones.
-- Five kinds of scroll arrival, each tied to a kind of content. Content is visible without scripting.
+
+- Night navy and antique gold, with white and mist for the reading sections.
+- Photographs first, always under a navy tint when words sit on them.
+- Square corners, hairline rules, one soft shadow.
+- Marcellus for headings and tracked capitals, Rozha One for Devanagari, Mukta for reading text and every number.
+- The enquiry form in the first screen; Call, WhatsApp and Enquire fixed to the bottom of a phone.
 - Missing content is marked, never invented.
+- Motion is an arrival, once: nothing loops, nothing moves on scroll after it has arrived.
 
 ## Colors
 
-The palette is drawn from the logo: three navies for grounds, a steel-blue family for secondary lines and quiet text, and one saffron amber.
+A two-note palette, navy and gold, held together by cool neutrals that all lean toward the navy's hue.
 
 ### Primary
-- **Saffron Amber** (`amber-500`): the brand's single accent on dark grounds. It draws the hairline rule under headings, the line the track-record figures stand on, the 1px top edge of the phone action bar and the 3px top edge of the enquiry card. It colours figures on navy (track-record numbers, the large phone number in the closing band). It fills exactly one kind of thing: the primary action. It is also the focus outline on dark grounds and the text selection colour.
-- **Deep Amber** (`amber-600`): amber's working form on light grounds, where `amber-500` is too pale to hold a line. Used for 2px rules on mist and white, row hairlines, the underline of arrow links, the dotted placeholder underline, and the hover state of the filled button.
-- **Amber Ink** (`amber-800`): the only amber that is legible as small text on a light ground. Used for small tracked labels on light sections (for example a partner's role).
+
+- **Night Navy** (`night`): the dark ground. Hero, page heads, the "about" and "partners" sections, the closing enquiry band, the footer, the solid header, the phone action bar, and the page canvas behind everything. Also the ink on gold buttons, and the colour of every photograph tint.
+- **Logo Navy** (`navy`): the brand's own navy, used as ink and fill on light grounds: every heading on white and mist, the navy button, the outlined button's line, the focus outline, checkbox accent, and the backing colour of a picture slot before its image loads.
+- **Navy Lift** (`navy-700`): hover state of the navy button, and the scrollbar thumb. Nothing else.
 
 ### Secondary
-- **Steel Blue** (`steel-500`): the logo's wing. Input border on hover, scrollbar thumb, and mid-tone fills inside the placeholder artwork and map.
-- **Pale Steel** (`steel-300`, `steel-200`, `steel-100`): quiet text on navy (`steel-300`), borders and dividers on light grounds (`steel-200`), and running text on navy (`steel-100`).
+
+- **Antique Gold** (`gold`): trim on dark grounds. The short rule under headings (on every ground), the Devanagari name, tracked-capital labels on dark, the phone number in the header and band, icons on dark, the fill of the primary button and of the "Enquire" cell in the action bar, text selection.
+- **Gold Highlight** (`gold-300`): hover only, for gold buttons and gold phone links.
+- **Deep Gold** (`gold-700`): gold that reads as text on white and mist. Tracked-capital labels on light, icons on light, the underline of the section exit link, the pressed filter, hover colour of FAQ questions, the caret, and every placeholder mark on light grounds.
+
+### Tertiary
+
+- **Signal Red** (`danger`): form errors only. Field border, inset line and message text.
 
 ### Neutral
-- **Night Navy** (`navy-950`): the page ground, the footer and closing band, the phone action bar, and the colour of every scrim. Also the text colour on the amber button.
-- **Harbour Navy** (`navy-900`): the header once it turns solid, and the ground behind hero imagery.
-- **Logo Navy** (`navy-800`): the standard dark section ground, the selected filter chip, icon tiles, card headings on white, and the focus outline on light grounds.
-- **Navy 700** (`navy-700`): used only inside artwork and the map.
-- **Mist** (`mist`) and **White** (`white`): the two light section grounds. White is also the enquiry card and all heading text on navy.
-- **Ink** (`ink`) and **Soft Ink** (`ink-soft`): body text and secondary text on light grounds.
-- **Danger** (`danger`, `danger-on-dark`): form errors only.
+
+- **White** (`white`): default section ground, the form card, headings and ledes on dark.
+- **Mist** (`mist`): the alternate light ground.
+- **Line** (`line`): hairlines between rows on light grounds.
+- **Ink** (`ink`): reading text on light grounds.
+- **Soft Ink** (`ink-soft`): secondary text on light grounds, field placeholders, the consent line.
+- **Steel 100** (`steel-100`): reading text on dark grounds.
+- **Steel 300** (`steel-300`): quiet text on dark grounds, and the line of the outlined button on dark.
+- **Gold Hairline** (`gold-line`): the 1px rule that opens a strip or band on dark: above the hero fact strip, under the solid header, above the footer and the action bar, the outer ring of a focused field.
+- **Dark Hairline** (`hair-dark`): rows and column dividers on dark grounds.
+- **Field Line** (`field-line`): the resting outline of a form field.
 
 ### Named Rules
-**The Line, Numeral, One Fill Rule.** Amber is linework, figures, and the fill of the single primary action. It is never a section ground, never a card ground, never a gradient. In the build its linework also includes small tracked labels on navy (footer column headings, fact labels), the outlined "Coming soon" tag, and icon strokes on navy tiles; all of these are amber as a line on navy, not amber as a surface.
 
-**The Two Ambers Rule.** `amber-500` belongs to dark grounds, `amber-600` to light ones. A rule under a heading is 1px `amber-500` on navy and 2px `amber-600` on mist or white. Amber text on a light ground uses `amber-800`.
+**The Gold Is Trim Rule.** Gold draws lines, sets capitals and fills one button. It is never a ground for a section and never the colour of a paragraph.
 
-**The Navy Scrim Rule.** Every scrim, wash and shadow is `navy-950` at an opacity (`rgba(3, 26, 38, a)`), never black.
+**The Two Golds Rule.** `gold` belongs to dark grounds; `gold-700` is the gold for text, icons and lines on white and mist. The only bright gold on a light ground is the 2px rule under a heading, which is a mark, not text.
+
+**The Navy Tint Rule.** Words never sit on a bare photograph. Every photograph that carries text is covered by a gradient of night navy (`rgba(3, 26, 38, a)`), heaviest where the words and the fact strip sit (0.84 to 0.97) and lightest where the picture should be seen (0.12 to 0.5).
+
+**The Gold Button Stays On Dark Rule.** The gold button appears only on night navy. On white and mist the main action is the navy button.
 
 ## Typography
 
-**Display Font:** Marcellus, weight 400 only (with Times New Roman, serif). Self-hosted through @fontsource.
-**Body Font:** Mukta, weights 400, 500 and 600 (with Segoe UI, system-ui, sans-serif). Self-hosted through @fontsource.
-**Figures:** Mukta 500 with lining tabular figures, through the `--font-figures` token.
+**Display Font:** Marcellus 400 (with Times New Roman, serif)
+**Devanagari Font:** Rozha One 400 (with Marcellus, serif), applied through `lang="mr"`
+**Body and Figure Font:** Mukta 400, 500, 600 (with Segoe UI, system-ui, sans-serif)
 
-**Character:** Marcellus reads like lettering cut into a foundation stone: classical capitals, one weight, no italics. Mukta is a plain, warm sans designed for Indian scripts and Latin together, and does all the reading and all the interface text.
+All three are self-hosted. Marcellus and Rozha One ship in a single weight, so hierarchy in headings comes from size and colour alone.
+
+**Character:** A Roman inscriptional serif over a warm Indian humanist sans. Marcellus gives the classical, established register the category expects; Mukta keeps long text and phone numbers plain and legible; Rozha One gives the Devanagari name real weight beside the Latin.
 
 ### Hierarchy
-Each entry below is a named step in the frontmatter. The first group is the token scale in the stylesheet; the second group is sizes the shipped pages set directly in their own styles, recorded here as built.
 
-- **Display** (`display`; 400, `clamp(2.75rem, 1.2rem + 6.4vw, 6rem)`, line-height 1.08, tracking -0.01em): page titles on inner pages and the pre-registration project page, capped at 12 to 14ch.
-- **Hero display** (`display-hero`; 400, `clamp(2.75rem, 1rem + 6.2vw, 5.5rem)`, tracking 0): the project name in the home hero, slightly smaller than Display so it shares the first viewport with the enquiry card.
-- **Feature display** (`display-feature`; 400, `clamp(2.5rem, 1.4rem + 4.4vw, 4.5rem)`): the project name when it heads a band lower on the page. Its 4.5rem ceiling is also where both first-viewport titles stop on short laptop screens (`(min-width: 60rem) and (max-height: 46rem)`), with a gentler slope (4.4vw to 4.6vw).
-- **Headline** (`headline`; 400, `clamp(2rem, 1.4rem + 2.6vw, 3.25rem)`, 1.08): section headings (`h2`).
-- **Title** (`title`; 400, `clamp(1.5rem, 1.2rem + 1.2vw, 2rem)`, 1.2): `h3`, and the locality line beneath a project name. Titles inside tiles and commitment rows sit at its 1.5rem floor.
-- **Item title** (`item-title`; Marcellus 400, 1.75rem): a heading inside a component rather than over a section: the enquiry card title, mobile menu links, partner names, disclaimer headings. It drops to 1.5rem in the compact card on short laptop screens.
-- **Contact detail** (`contact-detail`; Marcellus 400, `clamp(1.35rem, 1.1rem + 1vw, 1.75rem)`, 1.25): the email and address lines on the contact page; phone numbers at this size switch to the figures face.
-- **Lede** (`lede`; Mukta 400, 1.25rem, 1.55): the first paragraph under a heading, max width 38rem.
-- **Large body** (`body-large`; Mukta 400, 1.125rem): short factual lines that need a little more presence than body: contact address and hours, fact values and amenity rows on the full project page.
-- **Body** (`body`; Mukta 400, 1.0625rem, 1.65): running text, max width 38rem.
-- **Note** (`note`; Mukta 400, 0.9375rem): secondary lines: the card's project reference and status message, tile detail, the footer's base size, disclaimer notes.
-- **Small** (`small`; Mukta 400, 0.875rem): field labels (at weight 600), error messages, legal notes.
-- **Label** (`label`; Mukta 600, 0.8125rem, tracking 0.14em, uppercase): small tracked capitals inside components: footer column headings, city captions, fact labels, a partner's role. Captions and consent text use the same size at weight 400 without tracking.
-- **Button** (`button`; Mukta 600, 0.875rem, tracking 0.12em, uppercase): buttons, arrow links, navigation (navigation at weight 500), filter chips (tracking 0.1em).
-- **Tag** (`tag`; Mukta 600, 0.75rem, tracking 0.14em, uppercase): the outlined "Coming soon" status tag and the dashed setup notes on the full project page.
-- **Placeholder tag** (`placeholder-tag`; Mukta 500, 0.6875rem, tracking 0.08em, uppercase): the "Placeholder art" tag on an empty image slot. It exists only while placeholder marks are on and is the smallest text in the system; nothing a visitor needs to read is set this small.
-- **Figures** (`figures`; Mukta 500, lining tabular, `clamp(1.9rem, 1.4rem + 1.5vw, 2.75rem)`): the track-record strip in the home hero.
-- **Large figures** (`figures-large`; `clamp(1.9rem, 1.4rem + 1.7vw, 3rem)`): the same strip on the past-work page head, where it has more room.
-- **Phone figures** (`figures-phone`; `clamp(1.75rem, 3.6vw, 2.5rem)`): the phone number in the closing band. Phone numbers elsewhere are set at 1.25rem (the lede size) or at body size.
+Every size is a step on one ramp. Steps -2 to 1 are fixed; steps 2 to 5 and the name are fluid.
 
-**One-offs, recorded so the record matches the build.** `contact-detail` (its 1.35rem floor appears nowhere else) and `placeholder-tag` each serve a single component; a later tidy-up could fold the first into Title or Item title and the second into Tag. One size is deliberately not given a named step: the residence type in the full project page's table is set at 1.375rem in the figures face, once, on a page that is switched off until registration. It sits between Lede (1.25rem) and the Title floor (1.5rem) and should be folded into one of them rather than reused.
+- **Name** (`typography.name`, step-name, line-height 1.02, +0.01em): "Anant Shradda" in the first screen only. Six rem is the ceiling. Kept on one line from the desktop breakpoint.
+- **Display** (`typography.display`, step 5, line-height 1.06): the page heading on inner pages (max 16ch), and the large Devanagari words in the name gloss and the "Aditya" passage (line-height 1.3).
+- **Headline** (`typography.headline`, step 4, line-height 1.12, balanced): every section heading, usually held to 14 to 16ch.
+- **Tagline** (`typography.tagline`, step 3, line-height 1.25): the hero line, partner names, links in the phone menu, the Devanagari name above the Latin one.
+- **Title** (`typography.title`, step 2, line-height 1.25): item headings, the form title, FAQ questions, the hero fact-strip titles, Marcellus statements inside a list.
+- **Lede** (`typography.lede`, step 1, line-height 1.55, max 36rem): one opening paragraph per section.
+- **Body** (`typography.body`, step 0, line-height 1.65, max 34rem): reading text. Step 0 lifts from 1.0625rem to 1.125rem from 64rem wide, so a line holds about seventy characters at the measure.
+- **Label** (`typography.label`, step -1): field labels (600), error text (500), captions and secondary lines (400).
+- **Fine** (`typography.fine`, step -2): consent text, legal lines, notes, placeholder tags.
+- **Caps** (`typography.caps`, step -2, +0.16em, uppercase): navigation, small labels, table column heads, footer column heads.
+- **Button** (`typography.button`, step -1, +0.14em, uppercase): buttons, the section exit link, the city filter. The small button and the action bar drop to step -2.
+- **Figure** (`typography.figure`, Mukta 500, lining tabular numerals): ledger figures, the phone number at display size, travel times. Inline figures inside capitals take +0.04em.
 
 ### Named Rules
-**The Numbers Are Never Marcellus Rule.** Marcellus draws 1 like a capital I and 0 like a capital O, so a phone number set in it cannot be read. Phone numbers, counts, areas and times are set with `--font-figures` (Mukta 500, `font-variant-numeric: lining-nums tabular-nums`). A digit that falls inside a Marcellus heading is caught by "Aditya Figures", a unicode-range face (U+0030 to 0039, Mukta 400, `size-adjust: 109%`) that sits first in `--font-display`.
 
-**The One Weight Rule.** Marcellus has one weight and is never faked bold or italic. Emphasis inside headings comes from size and colour, not weight.
+**The Mukta Figures Rule.** Phone numbers, counts, areas, years and times are always set in Mukta with lining tabular numerals. The zero in Marcellus reads as a capital O, so a figure is never set in it. A number that falls inside a line of Marcellus capitals is wrapped and switched to the figure face.
 
-**The Balanced Heading Rule.** Headings use `text-wrap: balance`; paragraphs use `text-wrap: pretty`.
+**The Step Rule.** A font size is always one of the ramp steps. No component declares a size of its own.
+
+**The Capitals Label Things Rule.** Tracked capitals name a control or a datum: a navigation item, a button, a term in a definition list, a column. A section opens with its heading and the gold rule beneath it, with nothing set above the heading.
+
+**The One Weight Rule.** Headings are never bold; Marcellus has one weight and is not synthesised. Emphasis inside reading text comes from Mukta 500 or 600.
 
 ## Layout
 
-Content sits in a centred wrap of `min(100% - 2 * gutter, 77.5rem)` with a fluid gutter of `clamp(1.25rem, 4vw, 3rem)`. Sections are full-bleed colour bands with vertical padding of `clamp(4.5rem, 9vw, 8rem)`; each band declares its ground with one of four classes (dark `navy-800`, deep `navy-950`, light `mist`, white) and the text colours follow from it. Dark and light bands alternate down the page.
+A single centred column (`wrap`, 80rem) with fluid side margins (`gutter`), and sections separated by generous vertical padding (`section`). Photographs and dark bands break out to the full width of the screen; text never does.
 
-Inside a band the usual arrangement is two unequal columns at 60rem and above (5fr / 6fr, 5fr / 7fr, or fluid copy beside a fixed 24rem to 26rem enquiry card), collapsing to a single column below. Grids of tiles go 1, then 2 columns at 40rem, then 3 at 60rem. Column gaps are fluid (`clamp(2.5rem, 5vw, 5rem)` to `clamp(3rem, 7vw, 6.5rem)`); stacked gaps are 2.5rem to 3rem.
+**Section rhythm.** A section is: heading, the short gold rule (4.5rem by 2px, 1.6rem above and below), then a lede or a list. Where a section has both a heading and a lede, from 64rem they sit side by side with the lede aligned to the foot of the heading.
 
-A heading block has a fixed order: heading, then the amber rule (4.5rem wide, 1.5rem above and below), then the lede.
+**The split.** The recurring desktop composition is two columns in a 5 to 6 ratio with a wide fluid gap (`split-gap`), text on one side and a photograph or a list on the other, centred on each other. Variants are 4 to 7 (questions) and 7 to 4 (locality facts beside a tall photograph). Where a form is one of the columns it takes a fixed width of about 26rem and the text takes the rest. Below 64rem every split stacks with a 3rem gap.
 
-Breakpoints: 34rem (hero buttons stack full width below it), 40rem (two-column tile grids), 48rem (phone action bar disappears; footer becomes four columns), 60rem (desktop navigation, two-column bands, pinned enquiry card beside the hero copy), 72rem (header phone number appears).
+**Grids.** Tiles and lists run one column on a phone, two from 40rem, three from 64rem.
 
-**The First Viewport Rule.** A first viewport holds the project name, the contact actions and the enquiry card's submit button together. The hero is at least `max(36rem, 100svh)` tall. At `(min-width: 60rem) and (max-height: 46rem)`, the short-laptop case, the title, rule spacing, card padding and field heights all tighten so the button stays in view.
+**Photograph proportions.** A photograph beside text is 4:3 when stacked and turns to a tall 4:5 from 64rem. Tiles stay 4:3. The Bhandup photograph is a full-bleed band (15rem to 34rem high).
 
-**The Always In Reach Rule.** The header is fixed (4.75rem, 4rem on phones), transparent over imagery and solid `navy-900` after 24px of scroll. Below 48rem a fixed bar (3.75rem plus the safe-area inset) carries Call, WhatsApp and Enquire, and the body reserves its height. Every page except the pre-registration project page ends with the closing enquiry band.
+**Rows, not boxes.** Lists of facts, promises, questions, partners and contact routes are hairline-ruled rows: a 1px line above each row and one closing line beneath the list. Fact strips on dark open with a gold hairline and divide their columns with dark hairlines.
+
+**Grounds.** The sequence alternates: dark photograph, white, night, mist, white, mist, white, dark photograph, footer. Two light sections may follow each other only if one is white and the other mist.
+
+**Breakpoints.** 40rem (two columns; fact strip goes three across), 48rem (the phone action bar leaves, the hero buttons return, the footer goes four across), 64rem (desktop: full navigation, the splits, the full-screen hero), 75rem (the phone number joins the header).
+
+**Responsive behaviour of the first screen.** From 64rem the photograph fills the whole screen (at least 100svh), the words sit left, the form card right, and the three-fact strip closes the screen; words and form hang from the same line so nothing shifts when the form shows an error. Below 64rem the photograph sits behind the words only and fades into night navy, and the form and strip follow on the plain dark ground. On laptop screens under 50rem tall the form tightens (smaller padding, 2.6rem fields, 3rem button) so its button stays in view; under 44rem tall the optional email field steps aside in the hero form only.
+
+**Phones.** A fixed bar at the foot of the screen carries Call, WhatsApp and Enquire, and the body reserves its height. Because the bar is always there, the hero's own two buttons are hidden below 48rem. The header shrinks to 4.25rem and the navigation moves into a full-screen night-navy menu.
+
+### Named Rules
+
+**The Form In The First Screen Rule.** The home page and the project page open with a working enquiry form beside the name. Every other page ends with one, or is the contact page.
+
+**The One Action Rule.** Every screen offers the same thing: call, WhatsApp, or leave a number. No page introduces a competing call to action.
 
 ## Elevation & Depth
 
-The system is flat. Depth comes from tonal layering: navy bands against light bands, and photographs under navy scrims. There is one shadow token, used only for an object that floats over imagery or a contrasting ground.
+Flat. Depth comes from photographs under navy tints and from the alternation of dark and light grounds. Hairlines do the separating that shadows would do elsewhere.
 
 ### Shadow Vocabulary
-- **Card shadow** (`box-shadow: 0 1.5rem 3.5rem -1.25rem rgba(3, 26, 38, 0.55)`): the enquiry card, and the map panel on the full project page. Nothing else.
-- **Field focus ring** (`box-shadow: 0 0 0 3px rgba(248, 168, 0, 0.45)` with a `navy-800` border): text inputs on focus. A state, not an elevation.
 
-### Scrims
-Imagery is always full-bleed beneath a scrim built from one or two linear gradients of `rgba(3, 26, 38, a)`: dark at the top (0.8 or more, so the header reads), light through the middle (0.2 to 0.3, so the picture shows), dark again at the bottom (0.9 or more, so figures and the next band meet cleanly). The closing band's scrim is heavier throughout (0.6 to 0.96): it is a navy ground with a trace of light, not a second hero. The short-laptop hero deepens its middle stops (0.46 to 0.56) because the title drops onto the horizon glow.
+- **Card lift** (`box-shadow: 0 2.2rem 4rem -2.2rem rgba(3, 26, 38, 0.6)`): a soft, downward, navy-tinted shadow under a white card that sits on a photograph. Used by the enquiry card and by the MahaRERA registration card on the project page.
+- **Focus ring** (`box-shadow: inset 0 0 0 1px navy, 0 0 0 3px gold-line`): the focused form field. A ring, not a depth cue.
+- **Error line** (`box-shadow: inset 0 0 0 1px danger`): thickens an invalid field's border to 2px.
 
 ### Named Rules
-**The One Shadow Rule.** Only an object that floats over a picture or a contrasting band gets `--shadow-card`. Tiles, list rows, buttons and sections have no shadow at rest or on hover.
+
+**The One Shadow Rule.** There is one depth shadow in the system and it means "the white form card, lifted off whatever it sits on" (a photograph, or the mist ground on Contact). Nothing else is raised: no shadow on buttons, tiles, the header or the action bar.
 
 ## Shapes
 
-Corners are square. Surfaces, images, cards, tags and icon tiles have no radius; controls (buttons, inputs, filter chips) have 2px, just enough to stop the corner looking sharp on a screen. The only round form is the 3.25rem tick disc on the enquiry success state.
+Square. No element in the system has a rounded corner: buttons, fields, cards, photographs, tags, the action bar and the confirmation tick box are all right-angled, and the system defines no radius scale. The only curves are inside the line icons and the native checkbox.
 
-Lines are hairlines: 1px on navy, 2px on light grounds where amber needs the weight. A list row sits under a hairline drawn above it, with its colour and weight set per list (`--hair`, `--hair-weight`). Images are clipped to plain rectangles at fixed ratios (4:3 for project tiles and galleries, 4:5 for the project feature image).
+Lines are 1px, with two exceptions: the gold rule under a heading (2px) and the dotted underline of placeholder text (2px). Solid lines are structure. Dashed and dotted lines are reserved for content that has not been supplied.
 
-Icons are one family: a 24px grid, 1.5 stroke, round caps and joins, drawn in `currentColor`, shown at 18px inside buttons and 24px to 26px elsewhere.
+Photographs are plain rectangles cropped by their frame, never masked, framed or bordered.
+
+### Named Rules
+
+**The Square Corner Rule.** Radius is zero, everywhere.
+
+**The Dashed Means Missing Rule.** A dashed or dotted gold line always says "this is not real yet". It is never used as decoration.
 
 ## Components
 
-Components are restrained and formal: square, tracked, and quiet in every state.
+Refined and restrained: controls are flat, square and generously sized (at least 2.75rem tall), and they change colour on hover instead of moving.
 
 ### Buttons
-- **Shape:** near-square (2px radius), minimum height 3.25rem, padding 0.85rem by 1.6rem, uppercase label at 0.875rem with 0.12em tracking, optional 18px icon with a 0.65rem gap.
-- **Primary:** `amber-500` fill with `navy-950` text. The one filled action in any view: "Request a call back", "Register your interest", "Enquire".
-- **Ghost:** 1px border of white at 45%, `navy-950` wash at 72% (`rgba(3, 26, 38, 0.72)`), white text. Ghost buttons sit on photographs, and the wash keeps the label readable over any part of the picture. Used for Call and WhatsApp.
-- **Hover / Focus:** primary darkens to `amber-600`; ghost turns its border and text `amber-500`; an arrow icon slides 4px to the right. Transitions are 0.25s (colour) and 0.35s (arrow) on `cubic-bezier(0.16, 1, 0.3, 1)`. Focus is a 2px outline offset 3px: `amber-500` on dark grounds, `navy-800` on light ones.
-- **Disabled / sending:** 60% opacity with a progress cursor; the label reads "Sending".
-- **Arrow link:** the text alternative to a button. Same uppercase label, no box, a 1px `amber-600` underline rule and an arrow that slides 4px on hover.
 
-### Chips
-- **Filter chip:** 2.75rem high, 2px radius, 1px `steel-200` border, transparent ground, `ink` uppercase label. Hover darkens the border to `navy-800`. Selected (`aria-pressed="true"`) fills `navy-800` with white text. Selection is navy, not amber.
-- **Status tag:** a square 1px `amber-500` outline with `amber-500` uppercase text at 0.75rem, set beside the locality on navy. Used for "Coming soon".
+- **Shape:** square, 1px border in the button's own colour, at least 3.5rem tall, padding 0.85rem by 1.9rem, Marcellus capitals tracked +0.14em. An icon may sit either side with a 0.75rem gap.
+- **Gold (primary on dark):** gold fill, night-navy text. Hover lifts to the gold highlight.
+- **Navy (primary on light):** navy fill, white text. Hover lifts to navy 700. This is the submit button inside the white form card.
+- **Outlined:** transparent with a navy line on light, a steel line and white text on dark. Hover fills solid (navy on light, white with night text on dark).
+- **Small:** 2.75rem tall, step -2. Used for "Enquire" in the header, which waits as an outline while the header is clear over a photograph and turns gold once the header is solid.
+- **Motion:** colour and border ease over 0.35s; an arrow icon slides 4px to the right on hover. Buttons do not scale, lift or cast a shadow.
+- **Disabled / sending:** 70% opacity with a progress cursor; the label changes to the sending text.
+- **Focus:** a 2px outline offset 3px, navy on light grounds and gold on dark.
 
-### Cards / Containers
-- **Enquiry card:** the signature object. White ground, square corners, a 3px `amber-500` top edge, the card shadow, padding `clamp(1.5rem, 3vw, 2.25rem)`. Heading in Marcellus at 1.75rem in `navy-800`, a one-line project reference beneath in `ink-soft`. It never animates in: it is present from the first frame.
-- **Project tile:** not a card. A 4:3 image on `navy-800`, then a text block under a 2px `amber-600` hairline: name in Marcellus at 1.5rem, place and year at weight 500, a quiet detail line. No border, no shadow, no hover lift.
-- **Icon tile:** a 2.75rem square of `navy-800` holding an `amber-500` line icon, used beside contact methods and locality facts.
+### Section Exit Link
 
-### Inputs / Fields
-- **Style:** white ground, 1px `steel-200` border, 2px radius, minimum height 3rem, label above at 0.875rem weight 600. Optional fields say "optional" in `ink-soft` at weight 400.
-- **Hover / Focus:** border turns `steel-500` on hover; on focus the border turns `navy-800` with a 3px amber ring at 45%.
-- **Error:** border turns `danger`; a message in `danger` at 0.875rem appears beneath the field and is tied to it with `aria-describedby`. Errors clear as the visitor types.
-- **Consent:** a native checkbox with `accent-color: navy-800` beside the consent sentence at 0.8125rem in `ink-soft`.
-- **Compact variant:** for a first viewport: name, mobile, consent and the button only. The full variant adds optional email and, where asked for, a message.
-- **Success:** the form is replaced by a navy tick disc with an amber tick, "Thank you, [first name]." and a phone number for those who would rather call now.
+Marcellus capitals over a 1px gold underline (deep gold on light, gold on dark) with an arrow that slides 4px on hover. One per section at most, as the quiet way onward.
+
+### Enquiry Card
+
+The signature component. A square white card with the card-lift shadow: a title (step 2), one line of introduction, Name, Mobile number, optional Email (and an optional Message on Contact), a consent checkbox with fine-print text, a full-width navy button, and a one-line note that this is not a booking.
+
+- **Fields:** white, 1px field-line outline, at least 3rem tall, label above in Mukta 600 at step -1. Hover darkens the outline to navy; focus adds the focus ring.
+- **Errors:** validated on submit, not while typing. The field takes a red border and inset line; the message appears beneath in red Mukta 500 and clears as soon as the visitor edits the field. Focus moves to the first invalid field.
+- **Sent:** the form is replaced in place by a square gold-outlined tick, "Thank you, <first name>.", a line of what happens next and the phone number. The four pieces rise in turn (0.8s, 0.08s apart).
 
 ### Navigation
-- **Header:** fixed, transparent over imagery, solid `navy-900` with a faint steel bottom border after 24px of scroll. Logo lockup at the left (2.75rem high, 3.1rem from 60rem). Links are white, uppercase, 0.875rem at weight 500 with 0.12em tracking; a 1px amber underline draws from the left on hover and stays on the current page. At the right: the phone number (from 72rem) and a shorter primary button.
-- **Mobile menu:** below 60rem a full-height `navy-950` panel. Links in Marcellus at 1.75rem separated by faint steel hairlines; a primary and a ghost button pinned at the bottom.
-- **Phone action bar:** below 48rem, a fixed bottom bar on `navy-950` with a 1px amber top edge and three cells: Call, WhatsApp, and Enquire. Enquire is the amber-filled cell.
 
-### Track-record strip
-Four figures on an amber hairline: each figure in Mukta 500 lining tabular numerals in `amber-500`, with a small `steel-100` caption beneath. Two columns on phones, four from 60rem. The figures are present from the first frame; only the hairline is drawn.
+- **Header:** fixed, always light on dark. Clear over the opening photograph with a soft navy gradient behind it; after 24px of scroll it turns solid night navy with a gold hairline beneath. Logo left, tracked-capital links, the phone number in gold Mukta 500, a small button.
+- **Links:** a 1px gold line draws from the left under a link on hover and stays under the current page.
+- **Phone menu:** below 64rem a full-screen night-navy sheet under the header: links at step 3 in Marcellus as hairline rows, then a full-width gold button and an outlined call button.
+- **Action bar:** phones only. Three cells on night navy under a gold hairline: Call and WhatsApp with icons in tracked capitals, and a wider gold "Enquire" cell.
+- **Footer:** night navy, opened by a gold hairline. Logo and a line, then three columns headed in gold tracked capitals, then legal fine print above a dark hairline.
 
-### Closing enquiry band
-The dusk image again under the heavier scrim: a heading, the amber rule, a lede, the phone number at `clamp(1.75rem, 3.6vw, 2.5rem)` in amber figures, a ghost WhatsApp button, and the full enquiry card on the right.
+### Page Head
 
-### Placeholder marks
-- **Text:** content still to be supplied is wrapped in `todo()` in the content file and rendered with a 2px dotted `amber-600` underline and a help cursor.
-- **Images:** an empty asset slot shows authored vector artwork in the palette (dusk skyline, three city blocks, facade, locality map) with a small dashed-amber "Placeholder art" tag naming the slot.
-- **Switch:** both are controlled by one setting, `showPlaceholderMarks`. A production build stops with a list of what is missing if the marks are off while placeholders remain or the form has no destination.
+How an inner page opens: a night-navy band with the page title at step 5, the gold rule and one lede in white, aligned to the foot of the band. With a photograph it is at least 24rem tall and tinted; without one (the disclaimer) it collapses to the text.
 
-### Scroll arrivals
-Content is visible by default. Motion is added only when scripting is available and the visitor has not asked for reduced motion. Each kind of content arrives in its own way, all on `cubic-bezier(0.16, 1, 0.3, 1)`:
-- **Title:** the line rises 0.4em out of a clip mask (1.1s).
-- **Rule:** the amber hairline is drawn from the left (1.2s, after 0.35s).
-- **Image:** the picture is uncovered from the top (1.3s) while it settles from 1.1 scale (2s).
-- **Row:** the hairline above the row is drawn (1.1s), then the row's content fades in (0.9s, 0.3s later).
-- **Plain:** running text fades in (1s) and does not travel.
+### Fact Strip and Ledgers
 
-Siblings stagger by 0.1s to 0.14s. In a first viewport the image settles from 1.07 scale over 2.8s and the rule is drawn once; the enquiry card and the figures do not animate.
+- **Fact strip:** three or four columns across the foot of an opening band, opened by a gold hairline. A Marcellus title (or a gold tracked-capital label) with one line beneath.
+- **Record ledger:** the figure first in Mukta 500 at step 3 (gold on dark, navy on light), then what it counts, in hairline rows. Supplied figures sort to the top.
+- **Register:** a gold tracked-capital term in a fixed 7.5rem column and its value in Marcellus at step 2.
+
+### Picture Slot
+
+Every picture is a named slot that shows the best thing it has: the firm's own picture; else a stock photograph standing in; else a labelled empty panel. The slot's backing is logo navy.
+
+### Placeholders
+
+- **Placeholder text:** a 2px dotted underline (deep gold on light, gold on dark) with a help cursor and a tooltip naming where to replace it.
+- **Unsupplied figure:** an empty dashed gold box, 2.25rem tall, where the number would be, with "Not yet supplied" for screen readers and a note that an empty slot is not a zero.
+- **Stand-in photograph:** a small tag in a corner of the picture, "Stock photo · <slot name>", on 82% night navy with a dashed gold border.
+- **Empty picture slot:** a navy panel with a dashed gold-hairline border, "Photograph to come" in tracked capitals and the slot name beneath.
+- **Draft notices:** a dashed deep-gold box at fine-print size (form not connected, draft legal wording).
+
+All of these are governed by one switch in the content model, and the production build refuses to run with the marks off while placeholders remain.
+
+### Questions
+
+Native disclosure rows between hairlines: the question in Marcellus at step 2, a deep-gold plus that rotates 45 degrees when open, the answer in soft ink at the body measure. The first is open. On desktop the heading column stays fixed beside the list.
+
+### Motion
+
+One easing for everything: `cubic-bezier(0.16, 1, 0.3, 1)`.
+
+- **Opening bands.** The photograph settles from a 1.09 scale over 3s while the words, the form and the strip rise 1.25rem and fade in, staggered 0.09s apart. Inner page heads do the same more briefly (2.8s; 1s rises 0.1s apart). These are plain CSS and play once on load.
+- **Arrivals on scroll.** Text rises 1.4rem as it fades in (0.9s fade, 1.1s move). The gold rule draws from the left (1.2s, 0.2s after its heading). A photograph is uncovered from the top (1.3s) while it settles from a 1.08 scale (1.9s). Items in a list follow each other by 0.06 to 0.12s. Each element arrives once and is then left alone.
+- **States.** Colour changes take 0.25 to 0.45s. Arrows slide 4px. Nothing bounces or overshoots.
+
+### Named Rules
+
+**The Honest Placeholder Rule.** A placeholder figure is never printed as a number, a stand-in photograph is always tagged, and an empty slot says it is empty. A marked gap beats an invented claim.
+
+**The Visible First Rule.** Content is visible without scripting; scroll arrivals are added only when scripting is present and the visitor has not asked for reduced motion. Under `prefers-reduced-motion` every animation and transition is cut to nothing, smooth scrolling is off, and ambient video does not autoplay.
 
 ## Do's and Don'ts
 
 ### Do:
-- **Do** keep amber to linework, numerals and the single filled action. Use `amber-500` on navy, `amber-600` on light grounds, `amber-800` for small amber text on light grounds.
-- **Do** set every phone number, count, area and time with `--font-figures` (Mukta 500, lining tabular figures).
-- **Do** put a navy scrim (`rgba(3, 26, 38, a)`) between any photograph and any text, and give ghost buttons their 72% navy wash.
-- **Do** follow the heading order: heading, amber rule (4.5rem), lede. One rule per heading block.
-- **Do** keep an enquiry route visible: the pinned card in a first viewport, the closing band, and the phone action bar below 48rem.
-- **Do** keep content visible without scripting and add arrivals only under `prefers-reduced-motion: no-preference`, using the arrival that matches the kind of content.
-- **Do** mark anything not yet supplied with `todo()` so it shows the dotted amber underline; use authored placeholder art with its tag for empty image slots.
-- **Do** switch project detail on `project.rera.number`: before registration, show only the name, the locality, "Coming soon" and the enquiry form.
+
+- **Do** open every page on a night-navy band, with a tinted photograph where the page has one, and keep the header light on dark.
+- **Do** begin a section with its heading and the 4.5rem by 2px gold rule, then one lede.
+- **Do** put the gold button on dark grounds and the navy button on light ones.
+- **Do** use `gold-700` for any gold text, icon or line on white or mist.
+- **Do** set every number in Mukta 500 with lining tabular numerals, including a number inside a Marcellus line.
+- **Do** take every font size from the ramp, and hold reading text to 34rem and ledes to 36rem.
+- **Do** separate rows with 1px hairlines (`line` on light, `hair-dark` on dark) and open strips on dark with `gold-line`.
+- **Do** lay a night-navy gradient over any photograph that carries words.
+- **Do** show missing content with the placeholder marks: dotted underline, dashed empty slot, stock tag, labelled empty panel.
+- **Do** keep controls at least 2.75rem tall and give every interactive element the 2px focus outline (navy on light, gold on dark).
+- **Do** let an element arrive once and then stay still, and leave everything visible without scripting.
 
 ### Don't:
-- **Don't** use amber as a section, card or band ground, or as a gradient.
-- **Don't** set digits in Marcellus, and don't fake a bold or italic Marcellus.
-- **Don't** use black for scrims, shadows or grounds; the darkest colour is `navy-950`.
-- **Don't** add shadows to tiles, rows, buttons or sections. `--shadow-card` is for an object floating over imagery or a contrasting band.
-- **Don't** round corners beyond 2px, and don't round surfaces at all.
-- **Don't** animate the enquiry card in, and don't make any arrival loop, bounce or travel far.
-- **Don't** show an unverified number, a price, a plan, a unit count or a possession date as if it were real. An unmarked placeholder is a defect.
-- **Don't** place more than one filled amber action in a single view.
+
+- **Don't** round a corner. There is no radius in this system.
+- **Don't** add a shadow to anything but a white card sitting on a photograph.
+- **Don't** set a figure in Marcellus; its zero reads as a capital O.
+- **Don't** use bright `gold` for text on white or mist, or make gold the ground of a section.
+- **Don't** put words on a photograph without the navy tint.
+- **Don't** box content into cards on a flat ground; use hairline rows and the split.
+- **Don't** use a dashed or dotted line as decoration; it means "not supplied yet".
+- **Don't** print a placeholder as if it were a real number, name or photograph.
+- **Don't** replace photographs with drawn or illustrated artwork. The client rejected a drawn world on 2026-12-04 because it "looked drawn, not real" and "didn't feel premium".
+- **Don't** embolden or letter-space headings; Marcellus runs at one weight with zero tracking (the name alone takes +0.01em).
+- **Don't** add looping, parallax or scroll-linked motion, or move a button on hover.
+- **Don't** introduce a second accent colour. Red is for form errors only.

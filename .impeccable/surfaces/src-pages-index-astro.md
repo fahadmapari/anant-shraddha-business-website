@@ -9,22 +9,26 @@ related_targets: ["src/pages/anant-shradda.astro","src/pages/past-work.astro","s
 
 Scope: home page, Anant Shradda project page, past work, contact, disclaimer. Visitor mode: Persuade.
 
-Audience and job: someone who has heard of Anant Shradda in Bhandup and wants to know who Aditya Group is and how to reach them. Action: call, WhatsApp, or leave a number in the enquiry form. Proof on hand: none beyond the logo; the partners' record across Thane, Kalyan and Mumbai ships as marked placeholders. Constraint: the project is not MahaRERA registered, so only name, locality and "coming soon" are shown; the full project page exists but is switched off until a registration number is entered.
+Audience and job: someone who has heard of Anant Shradda in Bhandup, mostly on a phone, asking who Aditya Group is and whether to trust them with a home. Action: register interest through the form in the first screen, call, or WhatsApp. Proof on hand: the logo, and free-licence stock photographs standing in until the firm supplies its own; the partners' record across Thane, Kalyan and Mumbai ships as marked placeholders. Constraint: the project is not MahaRERA registered, so the site says nothing about the homes themselves: no configuration, price, plan, amenity, possession date, render or booking language. The full project page exists but is switched off until a registration number is entered.
 
-Memorable moment: the project name in an inscription serif over a dusk skyline, with the enquiry card already in reach.
+History (user): the first build "lacks marketing and there is no appeal" (2026-12-04). The second, enamel name plates and flat drawings on a blue wall, was rejected the same day: it "looked drawn, not real" and "didn't feel premium". The user then asked for free stock photographs in the picture spaces, allowed all copy to be rewritten, and chose the category standard from three first-screen mock-ups.
 
-Unresolved: real hero imagery, track-record numbers, partner names, past project photos, phone and WhatsApp numbers, form service key, RERA number and QR.
+Marketing idea: a new developer earns a hearing by looking and sounding established. The name carries the feeling: अनंत श्रद्धा, faith without end. "Faith finds its address in Bhandup."
+
+Memorable moment: the first screen itself: the name over a city at first light, with the form ready beside it.
+
+Unresolved: the firm's own photographs, track-record numbers, partner names, past project photos, phone and WhatsApp numbers, form service key, RERA number and QR, partner sign-off on the brand copy, lawyer sign-off on the pre-registration pages and on showing the Bhandup section before registration.
 
 ## Direction contract
 
-THESIS: The Mumbai developer site buyers already trust, played straight in the logo's navy and amber. It keeps the whole category arrangement and refuses only the category's invented claims: no unverified numbers and no project specifics before MahaRERA registration.
+THESIS: The premium developer website Mumbai families already recognise, executed at the level of Lodha, Piramal Realty and Rustomjee: photography first, a classical navy-and-gold dress, the enquiry form working in the first screen. Convention is the commitment here, by the user's choice; the one owned idea is the name and its meaning.
 
-OWN-WORLD: Deep teal-navy grounds (#062F45, #04283B, #031A26) with saffron amber (#F8A800) doing gold's job: hairline rules, numerals and the one filled button. Steel blue (#307088) for secondary lines and quiet text. Cool white sections between the dark ones. Marcellus headings, like a foundation-stone inscription; Mukta for reading text. Square-cornered buttons with tracked uppercase labels, thin amber rules, full-bleed imagery under navy scrims.
+OWN-WORLD: Night navy (#031a26) and logo navy (#062f45) grounds alternating with white and a cool mist (#f3f6f8); antique gold (#e3b04b) for rules, tracked capitals and the primary button, a deeper gold for gold text on light. Photographs run full-bleed under navy tints. Square corners, hairline gold rules, wide margins. Marcellus for headings and tracked capitals, Rozha One for the Devanagari name, Mukta for reading text.
 
-STORY: The visitor learns that Anant Shradda is coming to Bhandup, believes the people behind it have built before across Thane, Kalyan and Mumbai, and calls or leaves a number.
+STORY: The visitor sees a developer that looks established, learns what the name means, meets the people and their record, sees Bhandup, and registers interest or calls.
 
-FIRST VIEWPORT: Full-bleed dusk image under a navy scrim. In the left two-thirds, centred: "Anant Shradda" in Marcellus at display size, "Coming soon to Bhandup, Mumbai" beneath it, then Call and WhatsApp. A four-figure track-record strip sits on an amber hairline along the bottom of that zone. On the right, a white enquiry card is pinned: name, mobile, consent and an amber "Request a call back" button.
+FIRST VIEWPORT: A full-bleed photograph of the city at first light under a navy tint. Header: white logo left, tracked-capital navigation, the phone number in gold. Left: अनंत श्रद्धा in gold, "Anant Shradda" in Marcellus at display size, a short gold rule, "Faith finds its address in Bhandup.", a two-line lede, a gold "Register your interest" button and an outlined "Call us". Right: a white enquiry card with name, mobile, email and a navy "Request a call back" button. Bottom: a gold-ruled strip of three facts: Coming soon, Aditya Group, MahaRERA status. On phones the card follows the copy and a fixed bar carries Call, WhatsApp and Enquire.
 
-FORM: The category standard (canon), chosen by the user on the decision page as the standing exit; it is not on the grounded list. Quality bar: Lodha, Piramal Realty, Rustomjee. Signature interaction: the enquiry stays in reach everywhere, pinned in the hero, repeated before the footer, and as a Call / WhatsApp / Enquire bar on phones. Motion grammar: the hero image settles slowly, one amber rule draws once, sections arrive quietly. seed: none (unavailable)
+FORM: The category standard, played straight: the standing exit, taken by the user after seeing three directions; the quality bar on file is Lodha, Piramal Realty and Rustomjee. Signature interaction: the enquiry form itself, working in the first screen and confirming courteously by name. Motion grammar: the hero photograph settles slowly on arrival, sections rise a few pixels as they enter, gold rules draw in; nothing else moves. seed: none (unavailable)
 
 FINISH: unreviewed and undocumented is unfinished; this build ends with the finish review, the verdict, DESIGN.md, and every shipping raster carrying its provenance
