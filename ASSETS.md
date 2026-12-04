@@ -54,10 +54,10 @@ These slots are filled with stock photographs. They can stay, but a picture made
 
 > Photograph of a building under construction in an Indian city at dusk, seen from a neighbouring roof. Five or six workers and an engineer in helmets stand talking on an open floor slab, in silhouette against a soft pink-amber sky, with steel bars and scaffolding rising behind them. No faces can be made out. Quiet, dignified, end of the working day. No text, no logos, no hoardings. 4:5.
 
-### `bhandup-lake` and `bhandup-water` — the Bhandup section
+### `bhandup-lake` — the Bhandup section
 
-- **Size:** `bhandup-lake` 2400 x 1500 px (16:10); `bhandup-water` 1600 x 2000 px (4:5).
-- **Now:** an aerial view of a lake and hills beside the city, by Zoshua Colah; a tree-lined lake at dusk, by Amit Jaiswar.
+- **Size:** 2400 x 1500 px (16:10).
+- **Now:** an aerial view of a lake and hills beside the city, by Zoshua Colah.
 - **Best replaced with real photographs** of the hills, lakes and streets around Bhandup, taken for Aditya Group. A generated picture of a named place is a poor substitute; if you do generate, keep it general:
 
 > Aerial photograph, early morning, of the green eastern edge of a large Indian city: a broad lake in the middle distance, forested hills rising behind it in blue haze, and a spread of mid-rise and high-rise homes in the foreground with a road curving between them. Clear blue sky, soft low sun from the right. No recognisable landmark, no text. 16:10.

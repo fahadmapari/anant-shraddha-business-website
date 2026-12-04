@@ -342,19 +342,81 @@ export const reraRegistered = project.rera.number.trim().length > 0;
 /** Whether the Bhandup section is on the pages a visitor sees today. */
 export const showLocality = reraRegistered || site.showLocalityBeforeRegistration;
 
-/** Facts about the suburb itself, checked in December 2026. Not claims about the project. */
-export const bhandup = {
+type LocalityIcon = 'train' | 'road' | 'metro' | 'pin';
+interface LocalityItem {
+  title: string;
+  text?: string;
+  /** A short status tag, for works still being built. */
+  status?: string;
+  /** Distance by road from Bhandup station, e.g. '6 km'. */
+  km?: string;
+}
+interface LocalityGroup {
+  label: string;
+  icon: LocalityIcon;
+  items: LocalityItem[];
+}
+
+/**
+ * Facts about the suburb itself, checked in December 2026. Not claims about the project.
+ * Every distance is by road from Bhandup station, never from the plot.
+ * Refresh the status tags as the works progress, and the month in the caption with them.
+ */
+export const bhandup: { eyebrow: string; heading: string; intro: string; groups: LocalityGroup[]; caption: string } = {
+  eyebrow: 'Bhandup, Mumbai',
   heading: 'A forest at its back. The city at its door.',
   intro:
-    'Bhandup is one of Mumbai’s older suburbs, set between the hills of Sanjay Gandhi National Park and Thane Creek. The factories along LBS Marg have steadily given way to homes, and the roads and metro of the next decade are already being built.',
-  facts: [
-    { icon: 'train', title: 'On the Central line', text: 'Bhandup station sits between Kanjur Marg and Nahur.' },
-    { icon: 'road', title: 'Two arterial roads', text: 'LBS Marg to the west and the Eastern Express Highway to the east.' },
-    { icon: 'pin', title: 'Powai and Mulund', text: 'Each about five to six kilometres away.' },
-    { icon: 'metro', title: 'Being built', text: 'Metro Line 4 along LBS Marg and the Goregaon-Mulund Link Road are under construction.' },
+    'Bhandup sits between the hills of Sanjay Gandhi National Park and Thane Creek, on the Central line and between Mumbai’s two eastern arteries. The metro and the roads of the next decade are already being built through it.',
+  groups: [
+    {
+      label: 'By rail',
+      icon: 'train',
+      items: [
+        { title: 'Bhandup station', text: 'Central line, between Kanjurmarg and Nahur.' },
+        { title: 'Nahur station', text: 'The next stop north, towards Mulund and Thane.' },
+        { title: 'Ghatkopar', text: 'Three stops south. Metro Line 1 to Andheri.' },
+      ],
+    },
+    {
+      label: 'By road',
+      icon: 'road',
+      items: [
+        { title: 'LBS Marg', text: 'Kurla to Thane, through the west of the suburb.' },
+        { title: 'Eastern Express Highway', text: 'Sion to Thane, along its eastern edge.' },
+        { title: 'Mulund–Airoli bridge', text: 'Across the creek to Navi Mumbai.' },
+      ],
+    },
+    {
+      label: 'Being built',
+      icon: 'metro',
+      items: [
+        { title: 'Metro Line 4', text: 'Wadala to Thane, along LBS Marg.', status: 'Thane first · Bhandup to follow' },
+        {
+          title: 'Goregaon–Mulund Link Road',
+          text: 'Twin tunnels under the national park to the western suburbs.',
+          status: 'Tunnelling · target 2028–29',
+        },
+        { title: 'Eastern Freeway extension', text: 'Elevated, Ghatkopar to Thane.', status: 'Under construction' },
+      ],
+    },
+    {
+      /* Measured on 5 December 2026 with OpenStreetMap routing, by road from
+         Bhandup station, rounded to the nearest kilometre. */
+      label: 'Within reach',
+      icon: 'pin',
+      items: [
+        { title: 'Powai', km: '5 km' },
+        { title: 'Vikhroli', km: '6 km' },
+        { title: 'Mulund', km: '7 km' },
+        { title: 'Thane', km: '8 km' },
+        { title: 'Airoli', km: '12 km' },
+        { title: 'Airport', km: '13 km' },
+        { title: 'BKC', km: '17 km' },
+      ],
+    },
   ],
   caption:
-    'Photographs are representative. Facts about the suburb come from public sources and are not a description of the project.',
+    'Distances are approximate, by road from Bhandup station. Status of public works as reported in December 2026. Photographs are representative. Facts about the suburb come from public sources and are not a description of the project.',
 };
 
 export const legal = {

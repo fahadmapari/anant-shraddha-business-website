@@ -1,17 +1,17 @@
 ---
-/* Bhandup: what is true of the suburb, with two photographs. The wide one runs
-   from edge to edge of the screen. These are facts about the suburb, not about
-   the project. Place this directly inside a section, not inside a .wrap. */
+/* Bhandup: what is true of the suburb, as four groups (rail, road, what is
+   being built, and distances) under one wide photograph that runs from edge to
+   edge of the screen. These are facts about the suburb, not about the
+   project. Place this directly inside a section, not inside a .wrap. */
 import { bhandup } from '../data/site';
 import Icon from './Icon.astro';
 import Media from './Media.astro';
-
-type IconName = 'train' | 'road' | 'pin' | 'metro';
 ---
 
 <div class="locality">
   <div class="wrap locality__head">
     <div>
+      <p class="caps locality__eyebrow" data-reveal>{bhandup.eyebrow}</p>
       <h2 data-reveal>{bhandup.heading}</h2>
       <span class="rule" data-reveal="rule"></span>
     </div>
@@ -28,22 +28,35 @@ type IconName = 'train' | 'road' | 'pin' | 'metro';
     />
   </figure>
 
-  <div class="wrap locality__lower">
-    <ul class="locality__facts">
+  <div class="wrap">
+    <ul class="locality__groups">
       {
-        bhandup.facts.map((fact, i) => (
+        bhandup.groups.map((group, i) => (
           <li data-reveal style={`--delay: ${i * 0.08}s`}>
-            <Icon name={fact.icon as IconName} size={26} />
-            <h3>{fact.title}</h3>
-            <p>{fact.text}</p>
+            <p class="caps locality__label">
+              <Icon name={group.icon} size={22} />
+              {group.label}
+            </p>
+            <ul class="locality__items">
+              {group.items.map((item) =>
+                item.km ? (
+                  <li class="locality__reach">
+                    <h3>{item.title}</h3>
+                    <span class="locality__km">{item.km}</span>
+                  </li>
+                ) : (
+                  <li>
+                    <h3>{item.title}</h3>
+                    {item.text && <p>{item.text}</p>}
+                    {item.status && <span class="locality__status">{item.status}</span>}
+                  </li>
+                ),
+              )}
+            </ul>
           </li>
         ))
       }
     </ul>
-
-    <figure class="locality__tall" data-reveal="image">
-      <Media name="bhandup-water" alt="A tree-lined lake at dusk" class="locality__image" sizes="(min-width: 64rem) 34vw, 92vw" />
-    </figure>
 
     <p class="locality__caption quiet">{bhandup.caption}</p>
   </div>
@@ -53,6 +66,11 @@ type IconName = 'train' | 'road' | 'pin' | 'metro';
   .locality__head {
     display: grid;
     gap: 0.5rem;
+  }
+
+  .locality__eyebrow {
+    margin-bottom: 1.1rem;
+    color: var(--gold-700);
   }
 
   .locality__head h2 {
@@ -76,51 +94,91 @@ type IconName = 'train' | 'road' | 'pin' | 'metro';
     height: clamp(15rem, 40vw, 34rem);
   }
 
-  .locality__lower {
-    display: grid;
-    gap: 2.5rem;
-  }
-
-  .locality__facts {
-    display: grid;
-    align-content: start;
+  .locality__groups,
+  .locality__items {
     margin: 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--line);
   }
 
-  .locality__facts li {
-    padding-block: 1.4rem;
-    border-top: 1px solid var(--line);
+  .locality__groups {
+    display: grid;
+    column-gap: clamp(2rem, 4vw, 3.5rem);
+    row-gap: 2.5rem;
   }
 
-  .locality__facts :global(svg) {
-    margin-bottom: 0.9rem;
+  .locality__label {
+    display: flex;
+    align-items: center;
+    gap: 0.7rem;
+    margin: 0;
+    padding-bottom: 1rem;
+    border-bottom: 1px solid var(--gold-700);
     color: var(--gold-700);
   }
 
-  .locality__facts h3 {
-    margin-bottom: 0.35rem;
+  .locality__label :global(svg) {
+    flex: none;
   }
 
-  .locality__facts p {
+  .locality__items li {
+    padding-block: 1.1rem;
+    border-bottom: 1px solid var(--line);
+  }
+
+  .locality__items h3 {
+    margin-bottom: 0.25rem;
+    font-size: 1.3rem;
+  }
+
+  .locality__items p {
     color: var(--ink-soft);
+    font-size: var(--step--1);
+    line-height: 1.5;
   }
 
-  .locality :global(.locality__image) {
-    aspect-ratio: 4 / 3;
+  .locality__status {
+    display: inline-block;
+    margin-top: 0.55rem;
+    padding: 0.2rem 0.6rem;
+    border: 1px solid var(--gold-700);
+    color: var(--gold-700);
+    font-family: var(--font-display);
+    font-size: 0.72rem;
+    letter-spacing: 0.14em;
+    line-height: 1.5;
+    text-transform: uppercase;
+  }
+
+  .locality__items .locality__reach {
+    display: flex;
+    justify-content: space-between;
+    align-items: baseline;
+    gap: 1rem;
+  }
+
+  .locality__reach h3 {
+    margin: 0;
+  }
+
+  .locality__km {
+    color: var(--navy);
+    font-family: var(--font-figures);
+    font-size: var(--step-2);
+    font-weight: 500;
+    font-variant-numeric: lining-nums tabular-nums;
+    white-space: nowrap;
   }
 
   .locality__caption {
-    max-width: 46rem;
+    max-width: 52rem;
+    margin-top: 2rem;
     font-size: var(--step--2);
   }
 
   @media (min-width: 40rem) {
-    .locality__facts {
+    .locality__groups {
       grid-template-columns: repeat(2, minmax(0, 1fr));
-      column-gap: clamp(2rem, 4vw, 3.5rem);
     }
   }
 
@@ -135,19 +193,8 @@ type IconName = 'train' | 'road' | 'pin' | 'metro';
       padding-bottom: 1.6rem;
     }
 
-    .locality__lower {
-      grid-template-columns: minmax(0, 7fr) minmax(0, 4fr);
-      column-gap: clamp(3rem, 7vw, 7rem);
-      row-gap: 1.75rem;
-      align-items: start;
-    }
-
-    .locality :global(.locality__image) {
-      aspect-ratio: 1 / 1;
-    }
-
-    .locality__caption {
-      grid-column: 1 / -1;
+    .locality__groups {
+      grid-template-columns: repeat(4, minmax(0, 1fr));
     }
   }
 </style>

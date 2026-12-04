@@ -14,8 +14,7 @@ The site then uses yours and ignores the file in this folder. See ASSETS.md.
 | `people-hands.jpg` | About, beside "Years of building homes, under one name." | A hand drawing a plan beside a scale rule | Daniel McCullough | https://unsplash.com/photos/person-drafting-on-blueprint--FPFq_trr2Y |
 | `people-site.jpg` | Beside "What our name commits us to." | Builders on a scaffold at dusk | Abhishek Kirloskar | https://unsplash.com/photos/silhouette-of-people-standing-on-building-during-sunset-ncqwTBV5qCA |
 | `first-light.jpg` | Top of the Contact page and the "page not found" page | Sunrise over hills | Manu Kumar | https://unsplash.com/photos/the-sun-is-setting-over-the-mountains-in-the-distance-eHIGFgiQmj4 |
-| `bhandup-lake.jpg` | Bhandup section, wide picture | A lake and forested hills beside a city, from the air | Zoshua Colah | https://unsplash.com/photos/an-aerial-view-of-a-city-and-a-lake--PocQJe11iU |
-| `bhandup-water.jpg` | Bhandup section, tall picture | A tree-lined lake at dusk | Amit Jaiswar | https://unsplash.com/photos/a-body-of-water-surrounded-by-trees-and-a-bridge-mhj7wwFvJRY |
+| `bhandup-lake.jpg` | Bhandup section | A lake and forested hills beside a city, from the air | Zoshua Colah | https://unsplash.com/photos/an-aerial-view-of-a-city-and-a-lake--PocQJe11iU |
 | `enquire-keys.jpg` | Behind the closing enquiry band on every page | A hand holding keys by an open door | Jakub Żerdzicki | https://unsplash.com/photos/a-hand-holds-a-keyring-near-an-open-door-z8OGyY0v24w |
 | `head-past.jpg` | Top of the Past Work page | Cranes against a low sun | Gena Okami | https://unsplash.com/photos/the-sun-is-setting-behind-some-cranes-in-a-city-xwofCn3BY9w |
 | `past-01.jpg` | Past project 1 (stand-in only) | Sunlight on a terracotta wall | Firas Wardhana | https://unsplash.com/photos/a-room-with-a-white-wall-and-a-window-L1V_yukrdao |
