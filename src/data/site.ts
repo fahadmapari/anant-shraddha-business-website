@@ -404,16 +404,17 @@ export const bhandup: { eyebrow: string; heading: string; intro: string; groups:
     },
     {
       /* Measured on 5 December 2026 with OpenStreetMap routing, by road from
-         Bhandup station, rounded to the nearest kilometre. */
+         Bhandup station, rounded to the nearest kilometre. Mulund is left out:
+         the routing gave 7 km for a 3.6 km straight-line gap, which could not
+         be trusted. Add it back once checked on Google Maps. */
       label: 'Within reach',
       icon: 'pin',
       items: [
         { title: 'Powai', km: '5 km' },
         { title: 'Vikhroli', km: '6 km' },
-        { title: 'Mulund', km: '7 km' },
         { title: 'Thane', km: '8 km' },
         { title: 'Airoli', km: '12 km' },
-        { title: 'Airport', km: '13 km' },
+        { title: 'Mumbai airport (T2)', km: '13 km' },
         { title: 'BKC', km: '17 km' },
       ],
     },
