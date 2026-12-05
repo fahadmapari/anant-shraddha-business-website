@@ -38,7 +38,8 @@ Aditya Group's partners bring collective real-estate experience across Thane, Ka
 - Pages: home (company plus project in focus), the Anant Shraddha project, previous projects / portfolio, and a way to enquire and call from everywhere.
 - **MahaRERA: not applied yet (user, 2026-12-03).** Until a registration number exists the site treats Anant Shraddha as coming soon: it collects "register your interest" only, and shows no prices, floor plans, unit counts, possession promises or booking language. A pre-registration disclaimer is shown. Slots for the MahaRERA number and QR code are reserved so the full project details can be switched on later.
 - The site is hosted on Netlify and the enquiry form is collected by Netlify Forms (form detection and the email notification are set in the Netlify dashboard). The phone number and email are the real ones (user, 2026-12-04); WhatsApp uses the same number until told otherwise.
-- Undecided / not yet supplied: office address and hours, project address and plot details, configurations, storeys, possession date, deploy target, form service.
+- Address (user, 2026-12-06): the project stands at Plot No. 8, Friends Colony, CTS No. 1033 of Village Bhandup, B. V. Juvekar Marg, Bhandup (East), Mumbai 400 042, and the same address is Aditya Group's office. The site shows it without the CTS number, which is a land-record reference, not part of a postal address. The plot is in Bhandup East, not West.
+- Undecided / not yet supplied: office hours, configurations, storeys, possession date, deploy target, form service.
 
 ## Brand Commitments
 

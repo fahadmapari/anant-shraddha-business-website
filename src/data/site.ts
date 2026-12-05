@@ -34,7 +34,9 @@ export const site = {
     whatsappDigits: '919820806099',
     whatsappMessage: 'Hello Aditya Group, I would like to know more about Anant Shraddha, Bhandup.',
     email: 'adityagroup1919@gmail.com',
-    officeAddress: [todo('Office address, line one'), todo('Area, City, PIN code')],
+    /** The project's own address (user, 6 December 2026). The non-breaking
+     *  spaces keep "B. V." and the PIN code from splitting across lines. */
+    officeAddress: ['Plot No. 8, Friends Colony', 'B. V. Juvekar Marg, Bhandup (East)', 'Mumbai 400 042'],
     hours: todo('Monday to Saturday, 10 am to 7 pm'),
   },
 
@@ -300,7 +302,7 @@ export const project = {
   /* ---- Everything from here down is shown only after registration. ---- */
   headline: todo('One line that says what living here is like.'),
   facts: [
-    { label: 'Location', value: todo('Bhandup (West), Mumbai 400078') },
+    { label: 'Location', value: 'Bhandup (East), Mumbai 400 042' },
     { label: 'Configuration', value: todo('0 and 0 BHK') },
     { label: 'Built form', value: todo('Ground + 00 storeys') },
     { label: 'Possession', value: todo('Month 20XX') },
