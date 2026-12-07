@@ -89,7 +89,7 @@ const where = `${project.name}, ${project.locality}`;
     }
 
     <div class="field field--check">
-      <input id={`${id}-consent`} name="consent" type="checkbox" value="yes" required aria-describedby={`${id}-consent-error`} />
+      <input id={`${id}-consent`} name="consent" type="checkbox" value="yes" checked required aria-describedby={`${id}-consent-error`} />
       <label for={`${id}-consent`}>{legal.consent}</label>
       <p class="field__error" id={`${id}-consent-error`} hidden></p>
     </div>
