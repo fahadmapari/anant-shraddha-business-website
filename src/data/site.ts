@@ -139,22 +139,29 @@ export const brand = {
     },
   },
 
+  /* Revised on 7 December 2026: registration and plain-language paperwork are
+     what any buyer expects, so they moved to the "As standard" strip. The
+     three promises are about how the homes are built and handed over. */
   promises: {
     heading: 'What our name commits us to.',
     items: [
       {
-        title: 'Registered first, sold second.',
-        text: 'We accept a booking only after a project carries its MahaRERA number, and that number appears wherever the project is named.',
+        title: 'No corners cut. Anywhere.',
+        text: 'What we specify is what goes in. The same care goes into the parts you will never see: the structure, the waterproofing, the wiring behind the walls.',
       },
       {
-        title: 'Nothing left to the fine print.',
-        text: 'Approvals, areas and agreements are explained in plain language before you sign, with time to read them.',
+        title: 'Your keys on the date we give.',
+        text: 'Our partners have spent their working lives handing over homes across Thane, Kalyan and Mumbai. We name a possession date only when we know we can keep it, and then we build to it.',
       },
       {
         title: 'A partner picks up.',
         text: 'From the first call to the handover, you can reach the people whose names stand behind the company.',
       },
     ],
+    standard: {
+      label: 'As standard',
+      items: ['MahaRERA registration before any booking', 'Clear title and 100% paperwork', 'Agreements explained in plain language'],
+    },
   },
 
   past: {
