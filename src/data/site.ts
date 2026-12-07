@@ -139,23 +139,39 @@ export const brand = {
     },
   },
 
-  /* Revised on 7 December 2026: registration and plain-language paperwork are
-     what any buyer expects, so they moved to the "As standard" strip. The
-     three promises are about how the homes are built and handed over. */
+  /* Revised on 7 December 2026, twice. Registration and plain-language
+     paperwork are what any buyer expects, so they sit in the "As standard"
+     strip. The six commitments are about how the homes are built, handed over
+     and stood behind. `line` is the one sentence set over the photograph. The
+     non-breaking space keeps "No corners cut." on one line. */
   promises: {
     heading: 'What our name commits us to.',
+    lede: 'Six commitments, made in the partners’ own names. Hold us to every one.',
+    line: 'A home is judged in its tenth monsoon, not on the day of handover.',
     items: [
       {
-        title: 'No corners cut. Anywhere.',
+        title: 'No corners cut. Anywhere.',
         text: 'What we specify is what goes in. The same care goes into the parts you will never see: the structure, the waterproofing, the wiring behind the walls.',
       },
       {
+        title: 'Built by people who have done it before.',
+        text: 'Our partners have spent their working lives building homes across Thane, Kalyan and Mumbai. Every call on site is made by someone who has made it before.',
+      },
+      {
         title: 'Your keys on the date we give.',
-        text: 'Our partners have spent their working lives handing over homes across Thane, Kalyan and Mumbai. We name a possession date only when we know we can keep it, and then we build to it.',
+        text: 'We name a possession date only when we know we can keep it. Then every month of the work is planned around that date.',
+      },
+      {
+        title: 'What you sign for is what we build.',
+        text: 'The plan in your agreement is the plan on site. No changes behind your back, and no surprises at the door.',
       },
       {
         title: 'A partner picks up.',
         text: 'From the first call to the handover, you can reach the people whose names stand behind the company.',
+      },
+      {
+        title: 'We come back and put it right.',
+        text: 'Handing over the keys is not where our part ends. If something we built needs attention, the people who built it return and see to it.',
       },
     ],
     standard: {
@@ -484,7 +500,7 @@ export function launchBlockers(): string[] {
     );
   }
   if (!brand.approvedByPartners) {
-    blockers.push('brand.approvedByPartners is false: the partners have not confirmed the brand copy and the three promises');
+    blockers.push('brand.approvedByPartners is false: the partners have not confirmed the brand copy and the six commitments');
   }
   if (!reraRegistered && site.showLocalityBeforeRegistration && !site.localityApprovedByLawyer) {
     blockers.push(

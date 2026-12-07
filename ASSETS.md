@@ -47,12 +47,12 @@ These slots are filled with stock photographs. They can stay, but a picture made
 
 > Close photograph of an older man's hands at a wooden desk, drawing on a large sheet of architectural drawings with a pencil, a triangular scale rule and a rolled drawing beside him. Shirt sleeves rolled, a plain watch, no face in frame. Soft window light from the left, deep blue shadow on the right. The drawings are out of focus enough that no plan can be read. Calm, exact, lived-in. No text, no logos. 3:2.
 
-### `people-site` — beside "What our name commits us to."
+### `people-site` — behind the commitments, under "What our name commits us to."
 
-- **Size:** 1600 x 2000 px (4:5), subject in the centre.
+- **Size:** 2400 x 1600 px (3:2). It runs edge to edge under a navy tint, cropped wide on a desktop and tall on a phone, so keep the people in the centre. A line of white text sits over its lower left.
 - **Now:** builders on a scaffold at dusk, by Abhishek Kirloskar.
 
-> Photograph of a building under construction in an Indian city at dusk, seen from a neighbouring roof. Five or six workers and an engineer in helmets stand talking on an open floor slab, in silhouette against a soft pink-amber sky, with steel bars and scaffolding rising behind them. No faces can be made out. Quiet, dignified, end of the working day. No text, no logos, no hoardings. 4:5.
+> Photograph of a building under construction in an Indian city at dusk, seen from a neighbouring roof. Five or six workers and an engineer in helmets stand talking on an open floor slab, in silhouette against a soft pink-amber sky, with steel bars and scaffolding rising behind them. No faces can be made out. Quiet, dignified, end of the working day. No text, no logos, no hoardings. 3:2.
 
 ### `bhandup-lake` — the Bhandup section
 

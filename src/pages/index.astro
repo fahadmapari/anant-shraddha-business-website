@@ -64,26 +64,30 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
     </div>
   </section>
 
-  <!-- What the name commits the company to -->
-  <section class="section promises on-mist" aria-labelledby="promises-title">
-    <div class="wrap promises__grid">
-      <figure class="promises__photo" data-reveal="image">
-        <Media
-          name="people-site"
-          alt="Builders standing on a scaffold at dusk"
-          class="promises__image"
-          sizes="(min-width: 64rem) 40vw, 92vw"
-          position="55% 60%"
-        />
-      </figure>
+  <!-- What the name commits the company to. The heading stays on the light
+       ground; the commitments sit in one dark block that opens on the
+       photograph and its line, and closes on what comes as standard. -->
+  <section class="promises" aria-labelledby="promises-title">
+    <div class="promises__top on-mist">
+      <div class="wrap promises__head">
+        <div>
+          <h2 id="promises-title" data-reveal>{brand.promises.heading}</h2>
+          <span class="rule" data-reveal="rule"></span>
+        </div>
+        <p class="lede" data-reveal>{brand.promises.lede}</p>
+      </div>
+    </div>
 
-      <div>
-        <h2 id="promises-title" data-reveal>{brand.promises.heading}</h2>
-        <span class="rule" data-reveal="rule"></span>
+    <div class="promises__block on-dark">
+      <Media name="people-site" alt="" decorative class="promises__photo" sizes="100vw" tagAt="top" position="50% 52%" />
+
+      <div class="wrap">
+        <p class="promises__line" data-reveal>{brand.promises.line}</p>
+
         <ul class="promises__list">
           {
-            brand.promises.items.map((item, i) => (
-              <li data-reveal style={`--delay: ${i * 0.1}s`}>
+            brand.promises.items.map((item) => (
+              <li data-reveal>
                 <h3>{item.title}</h3>
                 <p>{item.text}</p>
               </li>
@@ -92,12 +96,12 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
         </ul>
 
         <div class="promises__standard" data-reveal>
-          <p class="caps promises__label">{brand.promises.standard.label}</p>
+          <p class="caps">{brand.promises.standard.label}</p>
           <ul>
             {
               brand.promises.standard.items.map((text) => (
                 <li>
-                  <Icon name="check" size={20} />
+                  <Icon name="check" size={22} />
                   <span>{text}</span>
                 </li>
               ))
@@ -208,54 +212,106 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
   }
 
   /* ---------- Promises ---------- */
-  .promises__grid {
+  .promises__top {
+    padding-block: var(--section) clamp(2.5rem, 5vw, 4rem);
+  }
+
+  .promises__head {
     display: grid;
-    gap: 3rem;
+    gap: 0.5rem;
   }
 
-  .promises__photo {
-    margin: 0;
+  .promises__head h2 {
+    max-width: 14ch;
   }
 
-  .promises :global(.promises__image) {
-    aspect-ratio: 4 / 3;
+  .promises__head .lede {
+    color: var(--ink-soft);
+  }
+
+  .promises__block {
+    position: relative;
+    isolation: isolate;
+    padding-bottom: clamp(2.5rem, 5vw, 4rem);
+    overflow: hidden;
+  }
+
+  /* The photograph fills the top of the block and sinks into the night ground. */
+  .promises__block :global(.promises__photo) {
+    position: absolute;
+    inset: 0 0 auto;
+    z-index: -1;
+    height: clamp(30rem, 58vw, 46rem);
+    background: var(--night);
+  }
+
+  .promises__block :global(.promises__photo)::after {
+    content: '';
+    position: absolute;
+    inset: 0;
+    background:
+      linear-gradient(90deg, rgba(3, 26, 38, 0.66) 0%, rgba(3, 26, 38, 0.3) 55%, rgba(3, 26, 38, 0) 100%),
+      linear-gradient(180deg, rgba(3, 26, 38, 0.24) 0%, rgba(3, 26, 38, 0.6) 55%, rgba(3, 26, 38, 1) 100%);
+  }
+
+  .promises__block :global(.media__tag) {
+    z-index: 1;
+  }
+
+  /* The one line set over the photograph. */
+  .promises__line {
+    max-width: 19ch;
+    padding-top: clamp(11rem, 26vw, 21rem);
+    color: var(--white);
+    font-family: var(--font-display);
+    font-size: var(--step-5);
+    line-height: 1.1;
+    text-wrap: balance;
   }
 
   .promises__list {
-    display: grid;
-    margin: 0.5rem 0 0;
+    margin: clamp(3rem, 6vw, 5rem) 0 0;
     padding: 0;
     list-style: none;
-    border-bottom: 1px solid var(--line);
+    border-top: 1px solid var(--gold-line);
   }
 
   .promises__list li {
-    padding-block: 1.5rem;
-    border-top: 1px solid var(--line);
+    display: grid;
+    gap: 0.6rem;
+    padding-block: clamp(1.6rem, 3vw, 2.4rem);
+    border-bottom: 1px solid var(--hair-dark);
+  }
+
+  .promises__list li:last-child {
+    border-bottom: 0;
+  }
+
+  .promises__list h3 {
+    font-size: var(--step-3);
+    line-height: 1.2;
   }
 
   .promises__list p {
     max-width: 34rem;
-    margin-top: 0.45rem;
-    color: var(--ink-soft);
+    color: var(--steel-100);
   }
 
   /* What any buyer should expect, stated once and kept short. */
   .promises__standard {
-    margin-top: 2rem;
-    padding: 1.25rem 1.5rem 1.4rem;
-    border-top: 2px solid var(--gold);
-    background: var(--white);
+    display: grid;
+    gap: 1rem;
+    padding-block: 1.5rem 0.5rem;
+    border-top: 1px solid var(--gold-line);
   }
 
-  .promises__label {
-    margin-bottom: 0.9rem;
-    color: var(--gold-700);
+  .promises__standard .caps {
+    color: var(--gold);
   }
 
   .promises__standard ul {
     display: grid;
-    gap: 0.75rem 1.5rem;
+    gap: 0.85rem;
     margin: 0;
     padding: 0;
     list-style: none;
@@ -263,28 +319,17 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
 
   .promises__standard li {
     display: flex;
-    gap: 0.6rem;
+    gap: 0.7rem;
     align-items: flex-start;
-    color: var(--ink);
-    font-size: var(--step--1);
-    line-height: 1.4;
+    color: var(--white);
+    font-size: var(--step-1);
+    line-height: 1.35;
   }
 
   .promises__standard li :global(svg) {
     flex: none;
-    margin-top: 0.05rem;
-    color: var(--gold-700);
-  }
-
-  /* Three across only when the box itself is wide enough; stacked otherwise. */
-  .promises__standard {
-    container-type: inline-size;
-  }
-
-  @container (min-width: 34rem) {
-    .promises__standard ul {
-      grid-template-columns: repeat(3, minmax(0, 1fr));
-    }
+    margin-top: 0.15rem;
+    color: var(--gold);
   }
 
   /* ---------- Past work ---------- */
@@ -330,14 +375,39 @@ const recordPending = trackRecord.some((item) => isPlaceholder(item.value));
       align-items: start;
     }
 
-    .promises__grid {
+    .promises__head {
       grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
       gap: clamp(3rem, 7vw, 7rem);
-      align-items: center;
+      align-items: end;
     }
 
-    .promises :global(.promises__image) {
-      aspect-ratio: 4 / 5;
+    .promises__head .lede {
+      padding-bottom: 1.6rem;
+    }
+
+    .promises__list li {
+      grid-template-columns: minmax(0, 5fr) minmax(0, 6fr);
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: baseline;
+    }
+
+    .promises__list h3 {
+      max-width: 16ch;
+    }
+
+    .promises__standard {
+      grid-template-columns: 9rem minmax(0, 1fr);
+      gap: 2rem;
+      align-items: start;
+    }
+
+    .promises__standard .caps {
+      padding-top: 0.35rem;
+    }
+
+    .promises__standard ul {
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 2.5rem;
     }
 
     .past__head {

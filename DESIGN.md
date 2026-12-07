@@ -289,11 +289,11 @@ A single centred column (`wrap`, 80rem) with fluid side margins (`gutter`), and 
 
 **Grids.** Tiles and lists run one column on a phone, two from 40rem, three from 64rem.
 
-**Photograph proportions.** A photograph beside text is 4:3 when stacked and turns to a tall 4:5 from 64rem. Tiles stay 4:3. The Bhandup photograph is a full-bleed band (15rem to 34rem high).
+**Photograph proportions.** A photograph beside text is 4:3 when stacked and turns to a tall 4:5 from 64rem. Tiles stay 4:3. The Bhandup photograph is a full-bleed band (15rem to 34rem high). The commitments photograph fills the top 30rem to 46rem of its dark block and fades into the night ground beneath it.
 
 **Rows, not boxes.** Lists of facts, promises, questions, firms and contact routes are hairline-ruled rows: a 1px line above each row and one closing line beneath the list. Fact strips on dark open with a gold hairline and divide their columns with dark hairlines.
 
-**Grounds.** The sequence alternates: dark photograph, white, night, mist, white, mist, white, dark photograph, footer. Two light sections may follow each other only if one is white and the other mist.
+**Grounds.** The sequence alternates: dark photograph, white, night, mist, white, mist, white, dark photograph, footer. Two light sections may follow each other only if one is white and the other mist. One section holds two grounds: the commitments open with their heading on mist and continue as a dark photograph block, so a light strip always separates that block from the night section before it.
 
 **Breakpoints.** 40rem (two columns; fact strip goes three across), 48rem (the phone action bar leaves, the hero buttons return, the footer goes four across), 64rem (desktop: full navigation, the splits, the full-screen hero), 75rem (the phone number joins the header).
 
@@ -379,6 +379,10 @@ How an inner page opens: a night-navy band with the page title at step 5, the go
 - **Fact strip:** three or four columns across the foot of an opening band, opened by a gold hairline. A Marcellus title (or a gold tracked-capital label) with one line beneath.
 - **Record ledger:** the figure first in Mukta 500 at step 3 (gold on dark, navy on light), then what it counts, in hairline rows. Supplied figures sort to the top.
 - **Register:** a gold tracked-capital term in a fixed 7.5rem column and its value in Marcellus at step 2.
+
+### Commitments Block
+
+The home page's peak (chosen by the user from rendered options, 2026-12-07). The section heading and one lede sit on mist. Below them one full-bleed night block opens on a tinted photograph carrying a single line at step 5 (max 19ch), then the six commitments as rows: the statement in Marcellus at step 3 in white on the left, its explanation in steel 100 on the right, dark hairlines between rows and a gold hairline above the first. It closes on the "As standard" strip: a gold hairline, a gold tracked-capital label, and three ticked lines in white at step 1. Below 64rem each row stacks and the strip lists downward.
 
 ### Picture Slot
 
